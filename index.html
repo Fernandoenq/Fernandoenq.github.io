@@ -1,330 +1,20 @@
 <!doctype html>
-<html lang="en" data-type="software">
+<html lang="pt-BR" data-type="software">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Fernando Filho — Systems, Cloud &amp; Real-Time 3D Engineer</title>
-  <meta name="description" content="Independent Software Engineer &amp; Architect building native desktop tools in Rust, async Python/FastAPI cloud systems, and real-time 3D WebGL &amp; Unity engines." />
+  <title>Fernando Filho — Engenharia de Sistemas, Cloud, Games &amp; 3D</title>
+  <meta name="description" content="Portfólio completo de Fernando Almeida da Silva Filho: softwares open-source em Rust (~6 MB), motores CAD 3D WebGL, jogos e engines na Unity Asset Store, plataformas B2B em nuvem, liderança DevOps em megaeventos (Rock in Rio, Lollapalooza, The Town), BTG Pactual e Campeão Nacional da OBR." />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="software" />
   <meta name="theme-color" content="#080b12" />
-  <meta property="og:title" content="Fernando Filho — Systems, Cloud &amp; Real-Time 3D Engineer" />
-  <meta property="og:description" content="Native Rust desktop software, async Python/FastAPI cloud backends, and standalone 3D CAD/WebGL &amp; Unity engines." />
+  <meta property="og:title" content="Fernando Filho — Systems, Cloud, Games &amp; Real-Time 3D Engineer" />
+  <meta property="og:description" content="Native Rust desktop software, Zero-DLL 3D WebGL CAD studios, commercial Unity engines, B2B cloud platforms &amp; mega-festival architectures." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://fernandoenq.github.io/" />
   <meta property="og:image" content="https://fernandoenq.github.io/assets/share.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <style>
-    :root {
-      --bg: #080b12;
-      --bg-elev: #0d121d;
-      --surface: #111827;
-      --border: #1e293b;
-      --border-hi: #334155;
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --dim: #64748b;
-      --cyan: #22d3ee;
-      --emerald: #34d399;
-      --indigo: #818cf8;
-      --rust: #fb923c;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      --mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, ui-monospace, monospace;
-      --edge: clamp(20px, 4vw, 48px);
-      --max: 1200px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
-    body {
-      background:
-        radial-gradient(circle at 16% 8%, rgba(34, 211, 238, 0.08), transparent 36%),
-        radial-gradient(circle at 84% 18%, rgba(129, 140, 248, 0.08), transparent 40%),
-        var(--bg);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 var(--edge);
-    }
-
-    /* Top Navigation */
-    .nav {
-      position: sticky; top: 0; z-index: 50;
-      height: 64px;
-      background: rgba(8, 11, 18, 0.84);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(30, 41, 59, 0.8);
-    }
-    .nav-inner {
-      height: 100%;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px;
-      letter-spacing: -0.01em;
-    }
-    .brand-mark {
-      width: 26px; height: 26px; border-radius: 7px;
-      background: linear-gradient(135deg, #22d3ee, #6366f1);
-      display: grid; place-items: center;
-      color: #080b12; font-family: var(--mono); font-weight: 800; font-size: 13px;
-    }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500;
-      transition: color 0.18s ease;
-    }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-cta {
-      padding: 7px 14px; border-radius: 8px;
-      background: #111827; border: 1px solid var(--border-hi);
-      color: var(--ink) !important; font-family: var(--mono); font-size: 12px !important;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease !important;
-    }
-    .nav-cta:hover { border-color: var(--cyan); background: #162033; transform: translateY(-1px); }
-
-    /* Hero Section */
-    .hero {
-      min-height: calc(100vh - 64px);
-      display: flex; align-items: center;
-      padding: 56px 0 64px;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-    }
-    @keyframes enterUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .enter-1 { animation: enterUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .enter-2 { animation: enterUp 0.55s 0.09s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .enter-3 { animation: enterUp 0.55s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 6px 13px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
-      font-family: var(--mono); font-size: 11.5px; color: #cbd5e1;
-      margin-bottom: 22px;
-    }
-    .status-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-    }
-    .hero h1 {
-      font-size: clamp(36px, 5vw, 58px);
-      font-weight: 800; line-height: 1.06; letter-spacing: -0.035em;
-      margin-bottom: 20px;
-    }
-    .hero h1 span {
-      background: linear-gradient(90deg, #22d3ee 0%, #818cf8 60%, #fb923c 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero-lead {
-      font-size: clamp(16px, 1.35vw, 18.5px);
-      color: var(--muted); max-width: 58ch; margin-bottom: 30px;
-    }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 38px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      height: 44px; padding: 0 20px; border-radius: 9px;
-      font-size: 14px; font-weight: 600; text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-      cursor: pointer;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary {
-      background: var(--cyan); color: #06101a;
-      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.2);
-    }
-    .btn-primary:hover { background: #38bdf8; }
-    .btn-ghost {
-      background: var(--bg-elev); color: var(--ink);
-      border: 1px solid var(--border-hi);
-    }
-    .btn-ghost:hover { border-color: var(--muted); background: #131c2e; }
-
-    .metrics-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 16px; padding-top: 24px; border-top: 1px solid var(--border);
-    }
-    .metric-val {
-      font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--ink);
-    }
-    .metric-lbl { font-size: 12.5px; color: var(--dim); margin-top: 2px; }
-
-    /* Interactive 3D CAD Stage Card in Hero */
-    .stage-card {
-      background: linear-gradient(160deg, #0b101b 0%, #0f172a 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-    }
-    .stage-bar {
-      height: 38px; padding: 0 14px;
-      background: #090d16; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      font-family: var(--mono); font-size: 11.5px; color: var(--dim);
-    }
-    .dots { display: flex; gap: 6px; }
-    .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
-    #brep-canvas {
-      display: block; width: 100%; height: 340px; cursor: grab;
-    }
-    #brep-canvas:active { cursor: grabbing; }
-    .stage-foot {
-      padding: 10px 14px; border-top: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      font-family: var(--mono); font-size: 11px; color: var(--muted);
-      background: rgba(9, 13, 22, 0.7);
-    }
-
-    /* Section Scaffold */
-    .section { padding: 88px 0; border-bottom: 1px solid var(--border); }
-    .sec-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 24px; margin-bottom: 42px; flex-wrap: wrap;
-    }
-    .eyebrow {
-      font-family: var(--mono); font-size: 12px; font-weight: 700;
-      color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .sec-head h2 {
-      font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; letter-spacing: -0.025em;
-    }
-    .sec-sub { color: var(--muted); max-width: 52ch; font-size: 15.5px; }
-
-    /* Flagship Software Grid */
-    .projects-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;
-    }
-    .proj-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex; flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .proj-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-hi);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
-    }
-    .proj-shot {
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: #070a10;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    }
-    .proj-shot img {
-      width: 100%; height: 100%; object-fit: cover; object-position: top center;
-      display: block;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .proj-card:hover .proj-shot img { transform: scale(1.025); }
-    .proj-body {
-      padding: 24px; display: flex; flex-direction: column; flex: 1; gap: 12px;
-    }
-    .proj-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .proj-top h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
-    .release-tag {
-      font-family: var(--mono); font-size: 11px; font-weight: 700;
-      padding: 3px 9px; border-radius: 999px;
-      background: #111827; border: 1px solid var(--border-hi); color: var(--cyan);
-    }
-    .proj-desc { color: var(--muted); font-size: 14.5px; flex: 1; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .tag {
-      font-family: var(--mono); font-size: 11px; color: #cbd5e1;
-      padding: 3px 8px; border-radius: 6px; background: #131c2e; border: 1px solid #1e293b;
-    }
-    .proj-actions {
-      display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px;
-      border-top: 1px solid var(--border); margin-top: 4px;
-    }
-    .act-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 13px; font-weight: 600; text-decoration: none;
-      padding: 7px 13px; border-radius: 7px;
-      transition: transform 0.14s ease, background 0.14s ease;
-    }
-    .act-link:hover { transform: translateY(-1px); }
-    .act-primary { background: #16243b; color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35); }
-    .act-primary:hover { background: #1d3150; }
-    .act-secondary { background: #111827; color: #e2e8f0; border: 1px solid var(--border); }
-    .act-secondary:hover { background: #1a2436; }
-
-    /* Engineering Domains Section */
-    .pillars-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
-    }
-    .pillar {
-      background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 14px; padding: 26px;
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .pillar-num {
-      font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--cyan);
-    }
-    .pillar h3 { font-size: 18.5px; font-weight: 700; }
-    .pillar p { color: var(--muted); font-size: 14px; }
-    .pillar-list {
-      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
-      font-family: var(--mono); font-size: 12px; color: #cbd5e1;
-    }
-
-    /* Footer & Profiles */
-    .footer { padding: 56px 0 64px; }
-    .footer-box {
-      background: linear-gradient(135deg, #0d1322 0%, #0b101b 100%);
-      border: 1px solid var(--border); border-radius: 16px;
-      padding: 36px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 24px; flex-wrap: wrap;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .soc-btn {
-      padding: 9px 15px; border-radius: 8px;
-      background: #111827; border: 1px solid var(--border-hi);
-      color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 600;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .soc-btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
-    .copy-line {
-      margin-top: 28px; display: flex; justify-content: space-between; flex-wrap: wrap;
-      gap: 12px; font-size: 12.5px; color: var(--dim); font-family: var(--mono);
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid, .projects-grid, .pillars-grid { grid-template-columns: 1fr; }
-      .hero { min-height: auto; padding: 40px 0 52px; }
-    }
-    @media (max-width: 600px) {
-      .nav-links a:not(.nav-cta) { display: none; }
-      .metrics-bar { grid-template-columns: 1fr; gap: 12px; }
-      .footer-box { padding: 24px; }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
   <header class="nav">
@@ -334,48 +24,49 @@
         <span>Fernando Filho</span>
       </a>
       <nav class="nav-links">
-        <a href="#software">Open-Source Suite</a>
-        <a href="#architecture">Architecture</a>
-        <a href="https://fernandoenq.github.io/skape/" target="_blank" rel="noopener">Live 3D Engine</a>
-        <a class="nav-cta" href="https://github.com/Fernandoenq" target="_blank" rel="noopener">github.com/Fernandoenq →</a>
+        <a href="#software" id="nav-software">Open Source</a>
+        <a href="#games" id="nav-games">Games &amp; Unity</a>
+        <a href="#projects" id="nav-projects">Projetos &amp; Festivais</a>
+        <a href="#career" id="nav-career">Carreira</a>
+        <a href="#robotics" id="nav-robotics">Robótica &amp; Formação</a>
       </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language Selector">
+          <button class="lang-btn active" data-lang="pt" type="button">PT</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+        <a class="nav-cta" id="nav-gh" href="https://github.com/Fernandoenq" target="_blank" rel="noopener">github.com/Fernandoenq →</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
+    <!-- 1. HERO -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
           <div class="status-pill enter-1">
             <span class="status-dot"></span>
-            <span>SYSTEMS · CLOUD ARCHITECTURE · REAL-TIME 3D</span>
+            <span id="hero-pill">ENGENHARIA DE SISTEMAS · ARQUITETURA CLOUD · 3D, GAMES &amp; IOT</span>
           </div>
-          <h1 class="enter-1">Native desktop software, resilient cloud APIs &amp; <span>real-time 3D engines.</span></h1>
-          <p class="hero-lead enter-2">
-            Independent Software Engineer and Systems Architect shipping ~6 MB cross-platform Rust desktop suites, async Python/FastAPI cloud backends, and standalone B-Rep CAD/WebGL &amp; Unity 3D tools.
+          <h1 class="enter-1" id="hero-h1">
+            Software nativo, plataformas B2B em nuvem &amp; <span>motores 3D e jogos em tempo real.</span>
+          </h1>
+          <p class="hero-lead enter-2" id="hero-lead">
+            Arquiteto de Software, ex-DevOps Tech Lead em megaeventos (Rock in Rio, Lollapalooza, The Town), Publisher na Unity Asset Store, ex-BTG Pactual e Campeão Nacional da Olimpíada Brasileira de Robótica (OBR).
           </p>
           <div class="btn-row enter-2">
-            <a class="btn btn-primary" href="https://fernandoenq.github.io/skape/" target="_blank" rel="noopener">
-              Launch Skape 3D WebGL Studio →
+            <a class="btn btn-primary" id="hero-cta1" href="https://fernandoenq.github.io/skape/" target="_blank" rel="noopener">
+              🌐 Abrir Skape 3D WebGL Studio →
             </a>
-            <a class="btn btn-ghost" href="#software">
-              Explore Shipped Releases
+            <a class="btn btn-ghost" id="hero-cta2" href="#games">
+              Explorar Jogos &amp; Sistemas
+            </a>
+            <a class="btn btn-ghost" id="hero-cta3" href="#career">
+              Trajetória &amp; Contato
             </a>
           </div>
-          <div class="metrics-bar enter-3">
-            <div>
-              <div class="metric-val">~6 MB</div>
-              <div class="metric-lbl">Native LTO Rust desktop binaries</div>
-            </div>
-            <div>
-              <div class="metric-val">1000 Hz</div>
-              <div class="metric-lbl">Zero-bloat HID hardware polling</div>
-            </div>
-            <div>
-              <div class="metric-val">Zero-DLL</div>
-              <div class="metric-lbl">Pure Python .skp 3D B-Rep kernel</div>
-            </div>
-          </div>
+          <div class="metrics-bar enter-3" id="hero-metrics"></div>
         </div>
 
         <div class="stage-card enter-3">
@@ -385,313 +76,158 @@
               <i style="background:#f59e0b"></i>
               <i style="background:#10b981"></i>
             </div>
-            <span>interactive-brep-topology.webgl</span>
+            <div class="stage-tabs" id="stage-tabs"></div>
           </div>
-          <canvas id="brep-canvas" width="520" height="340" aria-label="Interactive 3D B-Rep CAD Wireframe"></canvas>
+          <canvas id="brep-canvas" width="520" height="350" aria-label="Interactive 3D Viewport"></canvas>
           <div class="stage-foot">
-            <span>Drag to orbit B-Rep solid</span>
-            <span id="fps-readout" style="color:#34d399;">60 FPS · Manifold Solid</span>
+            <span id="stage-drag">Arraste para orbitar o modelo 3D</span>
+            <span id="fps-readout" style="color:#34d399;">60 FPS · Geometria Interativa</span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 2. FLAGSHIP OPEN-SOURCE SUITE -->
     <section class="section" id="software">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="eyebrow">Shipped Open-Source Software</div>
-            <h2>Flagship Systems &amp; 3D Suite</h2>
+            <div class="eyebrow" id="sw-eyebrow">Softwares Open-Source em Produção</div>
+            <h2 id="sw-title">Suíte Flagship de Sistemas &amp; 3D (v1.0.0)</h2>
           </div>
-          <p class="sec-sub">Production-ready standalone desktop applications and 3D CAD engines published under the MIT License with prebuilt Windows &amp; Linux binaries.</p>
+          <p class="sec-sub" id="sw-sub"></p>
         </div>
-
-        <div class="projects-grid">
-          <!-- 1. Skape -->
-          <article class="proj-card">
-            <div class="proj-shot">
-              <img src="./assets/shots/skape.png" alt="Skape 3D WebGL CAD/BIM Studio interface" loading="eager" />
-            </div>
-            <div class="proj-body">
-              <div class="proj-top">
-                <h3>Skape 3D Studio</h3>
-                <span class="release-tag">v1.0.0 · WebGL + Desktop</span>
-              </div>
-              <p class="proj-desc">Standalone 3D .skp binary reader/writer, B-Rep solid topology kernel (540+ geometry tests), FastAPI sidecar, and interactive Three.js WebGL CAD/BIM workspace with Outliner, Tags, gizmos, and OBJ/DXF/IFC export.</p>
-              <div class="tag-row">
-                <span class="tag">Python 3.12</span>
-                <span class="tag">Zero-DLL B-Rep</span>
-                <span class="tag">ctypes</span>
-                <span class="tag">FastAPI</span>
-                <span class="tag">Three.js WebGL</span>
-              </div>
-              <div class="proj-actions">
-                <a class="act-link act-primary" href="https://fernandoenq.github.io/skape/" target="_blank" rel="noopener">🌐 Live 3D WebGL Demo</a>
-                <a class="act-link act-secondary" href="https://github.com/Fernandoenq/skape/releases/tag/v1.0.0" target="_blank" rel="noopener">⬇ Release v1.0.0</a>
-                <a class="act-link act-secondary" href="https://github.com/Fernandoenq/skape" target="_blank" rel="noopener">Source →</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 2. SenseDeck -->
-          <article class="proj-card">
-            <div class="proj-shot">
-              <img src="./assets/shots/sensedeck.png" alt="SenseDeck 1000Hz DualSense Driver interface" loading="eager" />
-            </div>
-            <div class="proj-body">
-              <div class="proj-top">
-                <h3>SenseDeck</h3>
-                <span class="release-tag">v1.0.0 · 6.03 MB Binary</span>
-              </div>
-              <p class="proj-desc">Ultra-lightweight 1000Hz PlayStation DualSense, DualSense Edge, DS4 &amp; DS3 driver, 21-mode adaptive-trigger studio, UDP mod telemetry bridge, Steam profile auto-switcher, and ViGEm/uinput virtual gamepad emulator.</p>
-              <div class="tag-row">
-                <span class="tag">Rust</span>
-                <span class="tag">egui</span>
-                <span class="tag">1000Hz HID</span>
-                <span class="tag">ViGEmBus / uinput</span>
-                <span class="tag">Windows &amp; Linux</span>
-              </div>
-              <div class="proj-actions">
-                <a class="act-link act-primary" href="https://github.com/Fernandoenq/sensedeck/releases/tag/v1.0.0" target="_blank" rel="noopener">⬇ Download v1.0.0 (.exe)</a>
-                <a class="act-link act-secondary" href="https://github.com/Fernandoenq/sensedeck" target="_blank" rel="noopener">Source &amp; Protocol Study →</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. Media Catcher Studio -->
-          <article class="proj-card">
-            <div class="proj-shot">
-              <img src="./assets/shots/media-catcher.png" alt="Media Catcher Studio native Rust application interface" loading="lazy" />
-            </div>
-            <div class="proj-body">
-              <div class="proj-top">
-                <h3>Media Catcher Studio</h3>
-                <span class="release-tag">v1.0.0 · 7.84 MB Binary</span>
-              </div>
-              <p class="proj-desc">Native cross-platform media downloader, 23-profile FFmpeg converter, Shorts/Reels cropper, hardware screen/audio/webcam recorder, local GGML Whisper AI transcription, and native TTS studio with zero Electron overhead.</p>
-              <div class="tag-row">
-                <span class="tag">Rust</span>
-                <span class="tag">egui</span>
-                <span class="tag">FFmpeg</span>
-                <span class="tag">Whisper AI</span>
-                <span class="tag">uTP / LEDBAT</span>
-              </div>
-              <div class="proj-actions">
-                <a class="act-link act-primary" href="https://github.com/Fernandoenq/media-catcher-studio/releases/tag/v1.0.0" target="_blank" rel="noopener">⬇ Download v1.0.0 (Win/Linux)</a>
-                <a class="act-link act-secondary" href="https://github.com/Fernandoenq/media-catcher-studio" target="_blank" rel="noopener">Source →</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4. HEIC & Video Converter -->
-          <article class="proj-card">
-            <div class="proj-shot">
-              <img src="./assets/shots/heic-converter.png" alt="HEIC and Video Converter Pro Dark Mode interface" loading="lazy" />
-            </div>
-            <div class="proj-body">
-              <div class="proj-top">
-                <h3>HEIC &amp; Video Converter Pro</h3>
-                <span class="release-tag">v1.0.0 · 6.36 MB Binary</span>
-              </div>
-              <p class="proj-desc">Offline multi-core batch converter for Apple HEIC/HEIF photos and HEVC videos with pure-Rust ISOBMFF/TIFF parser, in-place forensic GPS metadata stripping, real 8-bit PLTE PNG quantization, and recursive DCIM scanning.</p>
-              <div class="tag-row">
-                <span class="tag">Rust</span>
-                <span class="tag">egui</span>
-                <span class="tag">ISOBMFF / EXIF</span>
-                <span class="tag">Strip GPS</span>
-                <span class="tag">WinRT + Linux</span>
-              </div>
-              <div class="proj-actions">
-                <a class="act-link act-primary" href="https://github.com/Fernandoenq/heic-video-converter/releases/tag/v1.0.0" target="_blank" rel="noopener">⬇ Download v1.0.0 (Win/Linux)</a>
-                <a class="act-link act-secondary" href="https://github.com/Fernandoenq/heic-video-converter" target="_blank" rel="noopener">Source →</a>
-              </div>
-            </div>
-          </article>
-        </div>
+        <div class="projects-grid" id="flagships-grid"></div>
       </div>
     </section>
 
-    <section class="section" id="architecture">
+    <!-- 3. GAMES, UNITY ASSET STORE & 3D MODELING -->
+    <section class="section" id="games">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="eyebrow">Core Disciplines</div>
-            <h2>Engineering Stack &amp; Domains</h2>
+            <div class="eyebrow" id="gm-eyebrow">Game Development · Unity Asset Store · Arte 3D</div>
+            <h2 id="gm-title">Jogos Autorais, Engines Comerciais &amp; Modelagem 3D</h2>
           </div>
-          <p class="sec-sub">End-to-end ownership from binary reverse engineering and native hardware drivers to multi-tenant cloud APIs and interactive 3D graphics.</p>
+          <p class="sec-sub" id="gm-sub"></p>
         </div>
 
-        <div class="pillars-grid">
-          <div class="pillar">
-            <span class="pillar-num">[01] NATIVE SYSTEMS &amp; DESKTOP</span>
-            <h3>Zero-Bloat Rust Applications</h3>
-            <p>Single-executable cross-platform desktop software on Windows and Linux with sub-10 MB footprints, custom vector UIs, multi-threaded media pipelines, and raw USB/Bluetooth HID protocols.</p>
-            <div class="pillar-list">Rust · egui/eframe · HID · FFmpeg · Win32 &amp; Linux</div>
-          </div>
+        <div class="filter-bar" id="games-filters"></div>
+        <div class="games-visual-grid" id="games-visual-grid"></div>
 
-          <div class="pillar">
-            <span class="pillar-num">[02] BACKEND &amp; CLOUD INFRASTRUCTURE</span>
-            <h3>Layered Async Platforms</h3>
-            <p>Clean layered service architectures (route → controller → service → repository), async SQLAlchemy 2 + PostgreSQL data modeling, strict security baselines, and containerized VPS deployments.</p>
-            <div class="pillar-list">Python · FastAPI · Next.js · TypeScript · PostgreSQL · Docker</div>
-          </div>
-
-          <div class="pillar">
-            <span class="pillar-num">[03] REAL-TIME 3D, CAD &amp; ENGINES</span>
-            <h3>Interactive Geometry &amp; Games</h3>
-            <p>Half-edge B-Rep solid modeling kernels, custom binary format parsers, browser-based CAD/BIM workspaces in Three.js WebGL, and commercial interactive 3D games and tools in Unity 6 / C#.</p>
-            <div class="pillar-list">Unity / C# · Three.js / WebGL · B-Rep Topology · Blender</div>
+        <div class="sub-divider">
+          <h3 id="gm-indie-heading">Jogos Publicados no itch.io, Google Play &amp; Acervo 3D</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="act-link act-secondary" href="https://ferdnando.itch.io/" target="_blank" rel="noopener">itch.io Hub →</a>
+            <a class="act-link act-secondary" href="https://sketchfab.com/fernandoasfilho74" target="_blank" rel="noopener">Sketchfab (24 3D Models) →</a>
+            <a class="act-link act-secondary" href="https://www.artstation.com/ferdinandofilho" target="_blank" rel="noopener">ArtStation →</a>
           </div>
         </div>
+        <div class="cases-grid" id="indie-3d-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. ENTERPRISE B2B PLATFORMS & FESTIVAL ACTIVATIONS -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" id="pr-eyebrow">Engenharia B2B, IA Generativa, IoT &amp; Megaeventos</div>
+            <h2 id="pr-title">Plataformas Corporativas &amp; Ativações em Festivais</h2>
+          </div>
+          <p class="sec-sub" id="pr-sub"></p>
+        </div>
+
+        <div class="filter-bar" id="projects-filters"></div>
+        <div class="cases-grid" id="cases-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. COMPLETE WORK EXPERIENCE & CAREER TIMELINE -->
+    <section class="section" id="career">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" id="ca-eyebrow">Trajetória Profissional</div>
+            <h2 id="ca-title">Experiência &amp; Liderança Técnica</h2>
+          </div>
+          <p class="sec-sub" id="ca-sub"></p>
+        </div>
+
+        <div class="timeline" id="career-timeline"></div>
+      </div>
+    </section>
+
+    <!-- 6. ROBOTICS CHAMPIONSHIP, DEGREE & 4-DOMAIN STACK -->
+    <section class="section" id="robotics">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" id="rb-eyebrow">Origens na Engenharia, Academia &amp; Stack Completa</div>
+            <h2 id="rb-title">Robótica Competitiva, Formação &amp; Domínios Técnicos</h2>
+          </div>
+          <p class="sec-sub" id="rb-sub"></p>
+        </div>
+
+        <div class="cred-grid">
+          <article class="cred-box">
+            <span class="trophy-badge" id="rob-badge"></span>
+            <h3 id="rob-h3"></h3>
+            <p id="rob-p1"></p>
+            <p id="rob-p2"></p>
+            <div class="mini-steps" id="rob-steps"></div>
+          </article>
+
+          <article class="cred-box">
+            <span class="trophy-badge" style="color:#22d3ee;border-color:rgba(34,211,238,0.45);background:rgba(34,211,238,0.12);" id="edu-badge"></span>
+            <h3 id="edu-h3"></h3>
+            <p id="edu-p1"></p>
+            <p id="edu-p2"></p>
+            <div class="mini-steps" id="edu-steps"></div>
+          </article>
+        </div>
+
+        <div class="pillars-grid" id="pillars-grid"></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="contact">
     <div class="wrap">
       <div class="footer-box">
         <div>
-          <div class="eyebrow">Connect &amp; Portfolios</div>
-          <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;">Engineering, 3D Art &amp; Interactive Releases</h2>
+          <div class="eyebrow" id="ft-eyebrow">Contato &amp; Perfis Oficiais</div>
+          <h2 id="ft-title" style="font-size:24px;font-weight:800;letter-spacing:-0.02em;max-width:34ch;">
+            Disponível para Arquitetura de Software, Projetos 3D &amp; Consultoria PJ
+          </h2>
         </div>
         <div class="footer-links">
           <a class="soc-btn" href="https://github.com/Fernandoenq" target="_blank" rel="noopener">GitHub</a>
           <a class="soc-btn" href="https://www.linkedin.com/in/fernandofilho-9047a21a0/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="soc-btn" href="https://ferdnando.itch.io/" target="_blank" rel="noopener">itch.io Games</a>
           <a class="soc-btn" href="https://www.artstation.com/ferdinandofilho" target="_blank" rel="noopener">ArtStation 3D</a>
-          <a class="soc-btn" href="https://sketchfab.com/fernandoasfilho74" target="_blank" rel="noopener">Sketchfab</a>
-          <a class="soc-btn" href="mailto:fernandoasfilho74@gmail.com">Email Contact</a>
+          <a class="soc-btn" href="https://sketchfab.com/fernandoasfilho74" target="_blank" rel="noopener">Sketchfab (24 Models)</a>
+          <a class="soc-btn" href="mailto:fernandoasfilho74@gmail.com">fernandoasfilho74@gmail.com</a>
         </div>
       </div>
       <div class="copy-line">
-        <span>© Fernando Filho · Systems, Cloud &amp; 3D Engineering</span>
-        <span>Built with zero external trackers · Hosted on GitHub Pages</span>
+        <span id="ft-left">© Fernando Almeida da Silva Filho · Engenharia de Sistemas, Cloud &amp; 3D</span>
+        <span id="ft-right">Zero rastreadores externos · Hospedado no GitHub Pages</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    // Interactive 60fps 3D B-Rep Architectural Solid Projection on Canvas (zero external dependencies)
-    (() => {
-      const canvas = document.getElementById("brep-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
+  <!-- Full-Resolution Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lb-title">Preview</span>
+        <button class="lightbox-close" id="lb-close" type="button">ESC ✕</button>
+      </div>
+      <img id="lb-img" src="" alt="Full resolution preview" />
+    </div>
+  </div>
 
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      resize();
-      window.addEventListener("resize", resize);
-
-      // Stepped architectural L-pavilion B-Rep vertices
-      const verts = [
-        [-1.6, -0.9, -1.2], [ 1.6, -0.9, -1.2], [ 1.6, -0.9,  1.2], [-1.6, -0.9,  1.2], // base bottom
-        [-1.6, -0.6, -1.2], [ 1.6, -0.6, -1.2], [ 1.6, -0.6,  1.2], [-1.6, -0.6,  1.2], // base top
-        [-1.4,  0.85,-1.0], [ 1.4,  0.85,-1.0], [ 1.4,  0.85, 1.0], [-1.4,  0.85, 1.0], // roof bottom
-        [-1.7,  1.05,-1.3], [ 1.7,  1.05,-1.3], [ 1.7,  1.05, 1.3], [-1.7,  1.05, 1.3], // roof cantilever
-        [-0.3, -0.6, -0.8], [ 1.1, -0.6, -0.8], [ 1.1, -0.6,  0.6], [-0.3, -0.6,  0.6], // core bottom
-        [-0.3,  0.85,-0.8], [ 1.1,  0.85,-0.8], [ 1.1,  0.85, 0.6], [-0.3,  0.85, 0.6]  // core top
-      ];
-
-      const edges = [
-        [0,1],[1,2],[2,3],[3,0], [4,5],[5,6],[6,7],[7,4], [0,4],[1,5],[2,6],[3,7],
-        [8,9],[9,10],[10,11],[11,8], [12,13],[13,14],[14,15],[15,12], [8,12],[9,13],[10,14],[11,15],
-        [4,8],[5,9],[6,10],[7,11],
-        [16,17],[17,18],[18,19],[19,16], [20,21],[21,22],[22,23],[23,20], [16,20],[17,21],[18,22],[19,23]
-      ];
-
-      const faces = [
-        { idx: [4,5,6,7], fill: "rgba(34, 211, 238, 0.08)" },
-        { idx: [12,13,14,15], fill: "rgba(129, 140, 248, 0.13)" },
-        { idx: [16,17,21,20], fill: "rgba(52, 211, 153, 0.14)" },
-        { idx: [17,18,22,21], fill: "rgba(52, 211, 153, 0.10)" }
-      ];
-
-      let yaw = 0.62, pitch = 0.36;
-      let dragging = false, lx = 0, ly = 0;
-
-      canvas.addEventListener("pointerdown", (e) => {
-        dragging = true; lx = e.clientX; ly = e.clientY;
-        canvas.setPointerCapture(e.pointerId);
-      });
-      canvas.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
-        yaw += (e.clientX - lx) * 0.009;
-        pitch = Math.max(-1.1, Math.min(1.1, pitch + (e.clientY - ly) * 0.009));
-        lx = e.clientX; ly = e.clientY;
-      });
-      canvas.addEventListener("pointerup", () => { dragging = false; });
-
-      function project([x, y, z], w, h) {
-        const cy = Math.cos(yaw), sy = Math.sin(yaw);
-        const cp = Math.cos(pitch), sp = Math.sin(pitch);
-        const x1 = x * cy - z * sy;
-        const z1 = x * sy + z * cy;
-        const y2 = y * cp - z1 * sp;
-        const z2 = y * sp + z1 * cp + 5.4;
-        const scale = (Math.min(w, h) * 0.72) / z2;
-        return [w / 2 + x1 * scale, h / 2 - y2 * scale, z2];
-      }
-
-      function draw() {
-        if (!dragging) yaw += 0.0045;
-        const rect = canvas.getBoundingClientRect();
-        const w = rect.width, h = rect.height;
-        ctx.clearRect(0, 0, w, h);
-
-        // Subtle blueprint grid
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
-        ctx.lineWidth = 1;
-        for (let gx = 0; gx < w; gx += 28) {
-          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
-        }
-        for (let gy = 0; gy < h; gy += 28) {
-          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
-        }
-
-        const pts = verts.map((v) => project(v, w, h));
-
-        // Translucent B-Rep faces
-        for (const f of faces) {
-          ctx.fillStyle = f.fill;
-          ctx.beginPath();
-          f.idx.forEach((vi, i) => {
-            const [px, py] = pts[vi];
-            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          });
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        // Crisp manifold edges
-        for (const [a, b] of edges) {
-          const pa = pts[a], pb = pts[b];
-          const isCore = a >= 16 && b >= 16;
-          ctx.strokeStyle = isCore ? "rgba(52, 211, 153, 0.85)" : "rgba(56, 189, 248, 0.68)";
-          ctx.lineWidth = isCore ? 1.7 : 1.3;
-          ctx.beginPath();
-          ctx.moveTo(pa[0], pa[1]);
-          ctx.lineTo(pb[0], pb[1]);
-          ctx.stroke();
-        }
-
-        // Vertex nodes
-        for (let i = 0; i < pts.length; i++) {
-          const [px, py] = pts[i];
-          ctx.fillStyle = i >= 16 ? "#34d399" : "#22d3ee";
-          ctx.beginPath();
-          ctx.arc(px, py, 2.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        requestAnimationFrame(draw);
-      }
-      draw();
-    })();
-  </script>
+  <script type="module" src="./assets/app.js"></script>
 </body>
 </html>
