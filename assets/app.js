@@ -37,6 +37,7 @@ function renderAll() {
   setText("nav-gh", t.nav.gh);
 
   // Hero
+  setText("hero-loc", t.hero.loc);
   setText("hero-pill", t.hero.pill);
   document.getElementById("hero-h1").innerHTML = `${t.hero.h1_a}<span>${t.hero.h1_b}</span>`;
   setText("hero-lead", t.hero.lead);
@@ -179,6 +180,18 @@ function renderAll() {
   setText("pr-title", t.secProjects.title);
   setText("pr-sub", t.secProjects.sub);
 
+  const festStrip = document.getElementById("festival-photos-strip");
+  if (festStrip) {
+    festStrip.innerHTML = "";
+    (PORTFOLIO_DATA.festivalStrip || []).forEach((ph) => {
+      const tile = document.createElement("div");
+      tile.className = "photo-tile";
+      tile.innerHTML = `<img src="${ph.src}" alt="${ph.title}" loading="eager" />`;
+      tile.addEventListener("click", () => openLightbox(ph.src, ph.title));
+      festStrip.appendChild(tile);
+    });
+  }
+
   const prFilters = document.getElementById("projects-filters");
   prFilters.innerHTML = "";
   t.secProjects.filters.forEach((f) => {
@@ -193,25 +206,38 @@ function renderAll() {
   });
 
   const prGrid = document.getElementById("cases-grid");
-  prGrid.innerHTML = PORTFOLIO_DATA.cases
+  prGrid.innerHTML = "";
+  PORTFOLIO_DATA.cases
     .filter((c) => state.caseFilter === "all" || c.cat === state.caseFilter)
-    .map((c) => {
+    .forEach((c) => {
       const meta = L === "pt" ? c.metaPt : c.metaEn;
       const title = L === "pt" ? c.titlePt : c.titleEn;
       const desc = L === "pt" ? c.descPt : c.descEn;
       const imp = L === "pt" ? c.impactPt : c.impactEn;
       const tagsHtml = c.tags.map((x) => `<span class="tag">${x}</span>`).join("");
-      return `
-        <article class="case-card">
-          <div class="case-meta"><span class="${c.badgeClass}">${meta}</span></div>
-          <h4>${title}</h4>
-          <p>${desc}</p>
-          <div class="case-impact">${imp}</div>
-          <div class="tag-row">${tagsHtml}</div>
-        </article>
+      const card = document.createElement("article");
+      card.className = "case-card";
+      card.innerHTML = `
+        <div class="case-meta"><span class="${c.badgeClass}">${meta}</span></div>
+        <h4>${title}</h4>
+        <p>${desc}</p>
+        <div class="case-impact">${imp}</div>
+        <div class="tag-row">${tagsHtml}</div>
       `;
-    })
-    .join("");
+      if (c.photos && c.photos.length) {
+        const strip = document.createElement("div");
+        strip.className = "inline-thumbs";
+        c.photos.forEach((ph) => {
+          const th = document.createElement("div");
+          th.className = "inline-thumb";
+          th.innerHTML = `<img src="${ph.src}" alt="${ph.title}" style="${ph.pos ? `object-position:${ph.pos}` : ""}" loading="eager" />`;
+          th.addEventListener("click", () => openLightbox(ph.src, ph.title));
+          strip.appendChild(th);
+        });
+        card.appendChild(strip);
+      }
+      prGrid.appendChild(card);
+    });
 
   // Section 5: Career Timeline
   setText("ca-eyebrow", t.secCareer.eyebrow);
@@ -219,29 +245,41 @@ function renderAll() {
   setText("ca-sub", t.secCareer.sub);
 
   const tlWrap = document.getElementById("career-timeline");
-  tlWrap.innerHTML = PORTFOLIO_DATA.career
-    .map((c) => {
-      const role = L === "pt" ? c.rolePt : c.roleEn;
-      const period = L === "pt" ? c.periodPt : c.periodEn;
-      const comp = L === "pt" ? c.companyPt : c.companyEn;
-      const desc = L === "pt" ? c.descPt : c.descEn;
-      const tagsHtml = c.tags.map((x) => `<span class="tag">${x}</span>`).join("");
-      return `
-        <div class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-top">
-              <h3 class="tl-role">${role}</h3>
-              <span class="tl-period">${period}</span>
-            </div>
-            <div class="tl-company">${comp}</div>
-            <p class="tl-desc">${desc}</p>
-            <div class="tag-row">${tagsHtml}</div>
-          </div>
+  tlWrap.innerHTML = "";
+  PORTFOLIO_DATA.career.forEach((c) => {
+    const role = L === "pt" ? c.rolePt : c.roleEn;
+    const period = L === "pt" ? c.periodPt : c.periodEn;
+    const comp = L === "pt" ? c.companyPt : c.companyEn;
+    const desc = L === "pt" ? c.descPt : c.descEn;
+    const tagsHtml = c.tags.map((x) => `<span class="tag">${x}</span>`).join("");
+    const item = document.createElement("div");
+    item.className = "tl-item";
+    item.innerHTML = `
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <h3 class="tl-role">${role}</h3>
+          <span class="tl-period">${period}</span>
         </div>
-      `;
-    })
-    .join("");
+        <div class="tl-company">${comp}</div>
+        <p class="tl-desc">${desc}</p>
+        <div class="tag-row">${tagsHtml}</div>
+      </div>
+    `;
+    if (c.photos && c.photos.length) {
+      const strip = document.createElement("div");
+      strip.className = "inline-thumbs";
+      c.photos.forEach((ph) => {
+        const th = document.createElement("div");
+        th.className = "inline-thumb";
+        th.innerHTML = `<img src="${ph.src}" alt="${ph.title}" loading="eager" />`;
+        th.addEventListener("click", () => openLightbox(ph.src, ph.title));
+        strip.appendChild(th);
+      });
+      item.querySelector(".tl-card").appendChild(strip);
+    }
+    tlWrap.appendChild(item);
+  });
 
   // Section 6: Robotics, Degree & Stack
   setText("rb-eyebrow", t.secRobotics.eyebrow);
@@ -262,6 +300,19 @@ function renderAll() {
   document.getElementById("edu-steps").innerHTML = t.secRobotics.eduSteps
     .map((s) => `<div class="mini-step"><strong>${s.k}</strong><span>${s.v}</span></div>`)
     .join("");
+
+  setText("rob-gallery-heading", t.secRobotics.robGalleryHeading);
+  const robGrid = document.getElementById("robotics-photos-grid");
+  if (robGrid) {
+    robGrid.innerHTML = "";
+    (PORTFOLIO_DATA.roboticsGallery || []).forEach((ph) => {
+      const tile = document.createElement("div");
+      tile.className = "photo-tile";
+      tile.innerHTML = `<img src="${ph.src}" alt="${ph.title}" loading="eager" />`;
+      tile.addEventListener("click", () => openLightbox(ph.src, ph.title));
+      robGrid.appendChild(tile);
+    });
+  }
 
   document.getElementById("pillars-grid").innerHTML = PORTFOLIO_DATA.pillars
     .map((p) => {
@@ -303,6 +354,11 @@ lb.addEventListener("click", (e) => {
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") lb.classList.remove("open");
 });
+
+const avatarBox = document.getElementById("hero-avatar-box");
+if (avatarBox) {
+  avatarBox.addEventListener("click", () => openLightbox("./assets/photos/profile.jpg", "Fernando Almeida da Silva Filho"));
+}
 
 renderAll();
 if (window.location.hash) {

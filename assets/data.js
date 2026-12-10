@@ -10,6 +10,7 @@ export const PORTFOLIO_DATA = {
         gh: "github.com/Fernandoenq →"
       },
       hero: {
+        loc: "Franca & São Paulo, SP — Brasil · B2B / PJ & Open Source",
         pill: "ENGENHARIA DE SISTEMAS · ARQUITETURA CLOUD · 3D, GAMES & IOT",
         h1_a: "Software nativo, plataformas B2B em nuvem & ",
         h1_b: "motores 3D e jogos em tempo real.",
@@ -76,6 +77,7 @@ export const PORTFOLIO_DATA = {
           { k: "Monitoria 3D", v: "Monitor oficial de Modelagem 3D na Oficina de Robótica SESI" },
           { k: "Técnico OBR", v: "Anos depois, retornei preparando novas gerações de alunos" }
         ],
+        robGalleryHeading: "Troféus, Robô de Resgate Fran Robots & Pódio Nacional (OBR 2019)",
         eduBadge: "🎓 FORMAÇÃO ACADÊMICA & MÉRITO",
         eduTitle: "Tecnólogo em Análise e Desenvolvimento de Sistemas — FATEC Franca",
         eduP1: "Graduado pela Faculdade de Tecnologia de Franca (CEETEPS, 2020–2024). Selecionado no Edital do Programa de Intercâmbio Cultural do Centro Paula Souza (2022) por índice de rendimento acadêmico de topo.",
@@ -104,6 +106,7 @@ export const PORTFOLIO_DATA = {
         gh: "github.com/Fernandoenq →"
       },
       hero: {
+        loc: "São Paulo, Brazil · Independent Software Architect & Creator",
         pill: "SYSTEMS ENGINEERING · CLOUD ARCHITECTURE · REAL-TIME 3D, GAMES & IOT",
         h1_a: "Native software, resilient B2B cloud platforms & ",
         h1_b: "real-time 3D engines and games.",
@@ -170,6 +173,7 @@ export const PORTFOLIO_DATA = {
           { k: "3D Teaching Fellow", v: "3D Modeling Teaching Assistant at SESI Robotics Lab" },
           { k: "OBR Coach", v: "Returned years later coaching new student robotics teams" }
         ],
+        robGalleryHeading: "Championship Trophies, Fran Robots Rescue Rover & National Podium (OBR 2019)",
         eduBadge: "🎓 ACADEMIC DEGREE & HONORS",
         eduTitle: "B.Tech in Systems Analysis & Development — FATEC Franca",
         eduP1: "Graduated from FATEC Franca / CEETEPS (2020–2024). Awarded placement in the CEETEPS Cultural Exchange Program (2022) for top-tier academic GPA.",
@@ -519,7 +523,13 @@ export const PORTFOLIO_DATA = {
       descEn: "Distributed festival ecosystem running Unity/Android apps across collection stations, a FastAPI scoring & prize-inventory engine, and a live React field dashboard.",
       impactPt: "100% de disponibilidade (zero downtime) durante 7 dias ininterruptos de Rock in Rio.",
       impactEn: "100% uptime (zero downtime) across 7 non-stop 24h festival days at Rock in Rio.",
-      tags: ["Unity Android", "C#", "FastAPI", "React", "AWS EC2", "MySQL"]
+      tags: ["Unity Android", "C#", "FastAPI", "React", "AWS EC2", "MySQL"],
+      photos: [
+        { src: "./assets/photos/rockinrio-3.jpg", title: "Braskem · Rock in Rio 2024 — Operação ao Vivo" },
+        { src: "./assets/photos/rockinrio-4.jpg", title: "Braskem · Rock in Rio 2024 — Totens & Público" },
+        { src: "./assets/photos/rockinrio-1.jpg", title: "Braskem · Rock in Rio 2024 — Estande Rock Reuse Recycle" },
+        { src: "./assets/photos/rockinrio-2.jpg", title: "Braskem · Rock in Rio 2024 — Montagem de Hardware" }
+      ]
     },
     {
       cat: "festival",
@@ -717,7 +727,13 @@ export const PORTFOLIO_DATA = {
       companyEn: "PICBRAND · São Paulo, Brazil",
       descPt: "Liderei toda a área de tecnologia e uma equipe de 5+ desenvolvedores do planejamento à operação presencial de missão crítica. Arquitetei infraestrutura AWS/Docker, pipelines de IA generativa (Stable Diffusion/ComfyUI), jogos Unity 3D e integrações de hardware (ESP32, Arduino, RFID/NFC, células de carga) em +20 ativações para marcas como Bradesco, Coca-Cola, FedEx, Braskem, Latam, Sky TV e Bauducco no Rock in Rio, Lollapalooza e The Town.",
       descEn: "Led the entire technology department and a team of 5+ developers from system architecture to on-site mission-critical operation. Delivered AWS/Docker cloud backends, local-GPU Generative AI pipelines, Unity 3D games, and ESP32/RFID hardware installations across 20+ activations for Coca-Cola, Bradesco, FedEx, Braskem, Latam, and Sky TV at Rock in Rio, Lollapalooza, and The Town.",
-      tags: ["Tech Leadership", "AWS (EC2/S3/RDS)", "Docker", "FastAPI", "React / Next.js", "Unity 3D", "ESP32 / RFID", "GenAI"]
+      tags: ["Tech Leadership", "AWS (EC2/S3/RDS)", "Docker", "FastAPI", "React / Next.js", "Unity 3D", "ESP32 / RFID", "GenAI"],
+      photos: [
+        { src: "./assets/photos/picbrand-1.jpg", title: "PICBRAND Tech Team — The Town (Bauducco)" },
+        { src: "./assets/photos/picbrand-2.jpg", title: "Credenciais Staff — Lollapalooza Brasil & The Town" },
+        { src: "./assets/photos/picbrand-3.jpg", title: "Credencial Staff — Rock in Rio 40 Anos" },
+        { src: "./assets/photos/picbrand-4.jpg", title: "NBA House, Febraban Tech 2025 & Salão do Automóvel" }
+      ]
     },
     {
       periodPt: "Out 2023 — Mar 2024",
@@ -728,7 +744,11 @@ export const PORTFOLIO_DATA = {
       companyEn: "Ip Control Tecnologias & Colégio Samaritano · Franca, Brazil",
       descPt: "Docência em programação, eletrônica embarcada (Arduino/sensores) e robótica educacional, atuando também como técnico preparador de equipes estudantis para a Olimpíada Brasileira de Robótica (OBR Níveis 1 e 2).",
       descEn: "Taught programming, embedded electronics (Arduino/sensors), and educational robotics, coaching student teams competing in the Brazilian Robotics Olympiad (OBR Levels 1 & 2).",
-      tags: ["Robótica", "Arduino", "C++", "Lógica & Algoritmos", "OBR Coach"]
+      tags: ["Robótica", "Arduino", "C++", "Lógica & Algoritmos", "OBR Coach"],
+      photos: [
+        { src: "./assets/photos/ipcontrol-2.jpg", title: "Ip Control — Bancada de Robôs & VR" },
+        { src: "./assets/photos/ipcontrol-1.jpg", title: "Ip Control — Laboratório de Tecnologia & Robótica" }
+      ]
     },
     {
       periodPt: "Jul 2023 — Out 2023",
@@ -739,7 +759,10 @@ export const PORTFOLIO_DATA = {
       companyEn: "BTG Pactual Investment Bank · São Paulo, Brazil",
       descPt: "Desenvolvimento de automações internas, interfaces web em React.js e APIs backend em Python/Flask no maior banco de investimentos da América Latina, atuando junto ao time de Discovery no mapeamento, documentação e otimização de processos em produção.",
       descEn: "Built internal workflow automations, React.js web frontends, and Python/Flask APIs at Latin America's largest investment bank, partnering with the Discovery team to map and optimize production operations.",
-      tags: ["Python", "Flask", "React.js", "REST APIs", "FinTech Automation"]
+      tags: ["Python", "Flask", "React.js", "REST APIs", "FinTech Automation"],
+      photos: [
+        { src: "./assets/photos/btg-1.jpg", title: "BTG Pactual — São Paulo, SP (Summer Internship)", pos: "center 42%" }
+      ]
     },
     {
       periodPt: "2023",
@@ -783,8 +806,29 @@ export const PORTFOLIO_DATA = {
       companyEn: "SESI São Paulo · Franca, Brazil",
       descPt: "Meu primeiro emprego formal, contratado pelo SESI após conquistar o título nacional da OBR 2019 para apoiar os laboratórios de ciências/robótica e manter a preparação técnica rumo à RoboCup Internacional 2020.",
       descEn: "First professional role, hired by SESI following our 2019 National Robotics Championship victory to support science/robotics labs during preparations for RoboCup International 2020.",
-      tags: ["Robótica Autônoma", "Laboratório", "Sensores", "Modelagem 3D"]
+      tags: ["Robótica Autônoma", "Laboratório", "Sensores", "Modelagem 3D"],
+      photos: [
+        { src: "./assets/photos/sesi-3.jpg", title: "SESI 109 — Pista Oficial de Treino de Robôs de Resgate OBR" },
+        { src: "./assets/photos/sesi-1.jpg", title: "SESI São Paulo — Laboratório de Informática & Robótica" },
+        { src: "./assets/photos/sesi-2.jpg", title: "SESI 109 Franca — Primeiro Emprego", pos: "center 52%" }
+      ]
     }
+  ],
+
+  festivalStrip: [
+    { src: "./assets/photos/picbrand-1.jpg", title: "The Town (São Paulo) — Equipe Técnica PICBRAND / Bauducco" },
+    { src: "./assets/photos/rockinrio-3.jpg", title: "Rock in Rio 2024 — Operação 24/7 Braskem na Cidade do Rock" },
+    { src: "./assets/photos/rockinrio-4.jpg", title: "Rock in Rio 2024 — Público Jogando nos Totens Gamificados" },
+    { src: "./assets/photos/picbrand-2.jpg", title: "Operações Presenciais — Lollapalooza Brasil & The Town" }
+  ],
+
+  roboticsGallery: [
+    { src: "./assets/photos/obr-1.jpg", title: "Troféu Campeão Nacional OBR 2019 (1st Place RoboCupJunior Rescue Line Nível 2)" },
+    { src: "./assets/photos/obr-5.jpg", title: "Robô Autônomo de Resgate Fran Robots (Impressão 3D, Sensores & Atuadores)" },
+    { src: "./assets/photos/obr-6.jpg", title: "Detalhe Mecânico — Caçamba Elevatória & Sensores Ultrassônicos HC-SR04" },
+    { src: "./assets/photos/obr-3.jpg", title: "Pódio Nacional OBR 2019 — Rio Grande/RS" },
+    { src: "./assets/photos/obr-4.jpg", title: "Equipe Campeã Nacional SESI Fran Robots — OBR 2019" },
+    { src: "./assets/photos/obr-2.jpg", title: "Homenagem Oficial SESI São Paulo — Equipe Fran Robots" }
   ],
 
   pillars: [
