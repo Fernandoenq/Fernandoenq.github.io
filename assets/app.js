@@ -144,20 +144,35 @@ function renderAll() {
     });
 
   const indieGrid = document.getElementById("indie-3d-grid");
-  indieGrid.innerHTML = PORTFOLIO_DATA.indieAnd3D
-    .map(
-      (item) => `
-      <a class="case-card" href="${item.url}" target="_blank" rel="noopener">
-        <div class="case-meta"><span>${item.meta}</span></div>
-        <h4>${item.title}</h4>
-        <p>${item[L]}</p>
-        <div style="padding-top:8px;font-family:var(--mono);font-size:12px;color:var(--cyan);font-weight:700;">
-          ${L === "pt" ? item.ctaPt : item.ctaEn}
+  indieGrid.innerHTML = "";
+  PORTFOLIO_DATA.indieAnd3D.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "proj-card";
+    const tagsHtml = (item.tags || []).map((x) => `<span class="tag">${x}</span>`).join("");
+    const ctaMain = L === "pt" ? item.ctaPt : item.ctaEn;
+    const ctaExtra = item.url2
+      ? `<a class="act-link act-secondary" href="${item.url2}" target="_blank" rel="noopener">${L === "pt" ? item.cta2Pt : item.cta2En}</a>`
+      : "";
+    card.innerHTML = `
+      <div class="proj-shot">
+        <img src="${item.shot}" alt="${item.title}" loading="eager" />
+      </div>
+      <div class="proj-body">
+        <div class="proj-top">
+          <h3>${item.title}</h3>
+          <span class="release-tag ${item.badgeClass || ""}">${item.badge}</span>
         </div>
-      </a>
-    `
-    )
-    .join("");
+        <p class="proj-desc">${item[L]}</p>
+        <div class="tag-row">${tagsHtml}</div>
+        <div class="proj-actions">
+          <a class="act-link act-primary" href="${item.url}" target="_blank" rel="noopener">${ctaMain}</a>
+          ${ctaExtra}
+        </div>
+      </div>
+    `;
+    card.querySelector(".proj-shot").addEventListener("click", () => openLightbox(item.shot, item.title));
+    indieGrid.appendChild(card);
+  });
 
   // Section 4: Enterprise B2B & Festival Activations
   setText("pr-eyebrow", t.secProjects.eyebrow);

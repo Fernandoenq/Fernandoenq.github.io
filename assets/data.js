@@ -337,58 +337,79 @@ export const PORTFOLIO_DATA = {
 
   indieAnd3D: [
     {
-      meta: "itch.io · Unity + AR + Hardware · RIC-CPS",
+      badge: "Unity + AR · TCC RIC-CPS",
+      badgeClass: "published",
+      shot: "./assets/shots/indie/fatecgame-tcc.png",
       title: "FatecGame — TCC Realidade Aumentada",
       pt: "Simulação gamificada da FATEC Franca combinando exploração 3D, Realidade Aumentada e controle por joystick físico customizado. Catalogado oficialmente no repositório acadêmico RIC-CPS.",
       en: "Gamified simulation of FATEC Franca combining 3D exploration, Augmented Reality, and a custom physical hardware joystick. Permanently cataloged in the state RIC-CPS academic repository.",
+      tags: ["Unity 3D", "Augmented Reality", "Custom Hardware", "RIC-CPS"],
       url: "https://ferdnando.itch.io/fatecgame",
       ctaPt: "Ver no itch.io →",
       ctaEn: "View on itch.io →"
     },
     {
-      meta: "itch.io · Unity HTML5 WebGL",
+      badge: "Unity · HTML5 WebGL",
+      badgeClass: "unity",
+      shot: "./assets/shots/indie/fatec-web.png",
       title: "Fatec Game Web (Browser Edition)",
       pt: "Portabilidade WebGL completa do projeto de graduação rodando diretamente no navegador em HTML5 sem necessidade de instalação.",
       en: "Full HTML5 WebGL port of the FATEC campus simulation playable directly in the browser with zero installation.",
+      tags: ["Unity WebGL", "HTML5", "Zero Install", "itch.io"],
       url: "https://ferdnando.itch.io/fatec-game-web",
       ctaPt: "Jogar no Browser →",
       ctaEn: "Play in Browser →"
     },
     {
-      meta: "itch.io · Unreal Engine + 3ds Max",
+      badge: "Unreal Engine · 3ds Max",
+      badgeClass: "mobile",
+      shot: "./assets/shots/indie/run-from-company.png",
       title: "Run from the Company",
       pt: "Runner 3D singleplayer ambientado em um complexo corporativo futurista. Desenvolvido em Unreal Engine com modelagem de cenários em Autodesk 3ds Max.",
       en: "Singleplayer 3D action runner set inside a corporate complex, built with Unreal Engine and custom 3D environments modeled in Autodesk 3ds Max.",
+      tags: ["Unreal Engine", "Autodesk 3ds Max", "Windows 3D", "Runner"],
       url: "https://ferdnando.itch.io/run-from-the-company",
       ctaPt: "Ver no itch.io →",
       ctaEn: "View on itch.io →"
     },
     {
-      meta: "itch.io · Unreal Engine · Solo + LAN",
+      badge: "Unreal · Solo + LAN",
+      badgeClass: "unity",
+      shot: "./assets/shots/indie/microcamp-3d.png",
       title: "Microcamp Campus 3D Multiplayer",
       pt: "Mapa 3D interativo da unidade escolar criado como ferramenta didática para alunos de game design, com modo solo offline e multiplayer local via rede Wi-Fi/LAN.",
       en: "Interactive 3D campus replica built as a live teaching tool for game design students, supporting offline solo play and local LAN/Wi-Fi multiplayer.",
+      tags: ["Unreal Engine", "LAN Multiplayer", "3D Level Design", "Education"],
       url: "https://ferdnando.itch.io/microcamp-game",
       ctaPt: "Ver no itch.io →",
       ctaEn: "View on itch.io →"
     },
     {
-      meta: "Android · Google Play & itch.io · Unity",
+      badge: "Android · Google Play & itch.io",
+      badgeClass: "published",
+      shot: "./assets/shots/indie/bases-breaker.png",
       title: "Bases Breaker & Catch the Itens",
       pt: "Primeiros jogos mobile autorais desenvolvidos em Unity para Android: o arcade de precisão Bases Breaker (itch.io) e o casual 2D/3D Catch the Itens (Google Play Console).",
       en: "Early commercial Android mobile titles built in Unity: precision block-breaker Bases Breaker (itch.io) and casual 2D/3D arcade Catch the Itens (Google Play Console).",
+      tags: ["Unity", "C#", "Android APK", "Google Play / itch.io"],
       url: "https://ferdnando.itch.io/bases-breaker",
       ctaPt: "Bases Breaker →",
       ctaEn: "Bases Breaker →"
     },
     {
-      meta: "Sketchfab (24 Modelos · 3k+ Views) & ArtStation",
+      badge: "24 Modelos · 3.000+ Views",
+      badgeClass: "mobile",
+      shot: "./assets/shots/indie/sketchfab-3d.png",
       title: "Acervo de Modelagem & Animação 3D",
       pt: "24 modelos 3D publicados (Lego Kratos, R2-D2 animado, Crash Bandicoot, Portal Gun, Escudo Capitão América, Bota Fiauxshoes, Pinpad ATM) feitos em Blender, ZBrush, 3ds Max e Fusion 360.",
       en: "24 published 3D models & animations (Lego Kratos, animated R2-D2, Crash Bandicoot, Portal Gun, Fiauxshoes boot, mobile ATM Pinpad) sculpted in Blender, ZBrush, 3ds Max & Fusion 360.",
+      tags: ["Blender 3D", "ZBrush", "3ds Max", "Fusion 360"],
       url: "https://sketchfab.com/fernandoasfilho74",
+      url2: "https://www.artstation.com/ferdinandofilho",
       ctaPt: "Abrir Sketchfab 3D →",
-      ctaEn: "Open Sketchfab 3D →"
+      ctaEn: "Open Sketchfab 3D →",
+      cta2Pt: "ArtStation →",
+      cta2En: "ArtStation →"
     }
   ],
 
