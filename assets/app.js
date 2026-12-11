@@ -392,12 +392,13 @@ function renderAll() {
   if (trustGrid && PORTFOLIO_DATA.b2bTrust) {
     trustGrid.innerHTML = PORTFOLIO_DATA.b2bTrust
       .map((item) => {
+        const num = pick(item, L, "num") || item.num;
         const title = pick(item, L, "title");
         const desc = pick(item, L, "desc");
         const foot = pick(item, L, "foot");
         return `
           <div class="pillar">
-            <span class="pillar-num">${item.num}</span>
+            <span class="pillar-num">${num}</span>
             <h3>${title}</h3>
             <p>${desc}</p>
             <div class="pillar-list">${foot}</div>

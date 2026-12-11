@@ -226,21 +226,25 @@ export function applySpanishLocalization(PORTFOLIO_DATA) {
 
   const trustEs = [
     [
+      "[UE / SEPA] FACTURACIÓN Y PAGO B2B",
       "Facturación B2B sin IVA (Reverse Charge) e IBAN SEPA (€)",
       "Emisión de Commercial Invoice B2B con el NIF/CIF de su empresa validado en VIES (sin IVA por inversión del sujeto pasivo — Art. 84.Uno.2.º Ley 37/1992 del IVA y Art. 196 Directiva 2006/112/CE — junto con Certificado de Residencia Fiscal según Convenio Brasil-España) y pago local en Euros mediante transferencia SEPA ordinaria sin comisiones SWIFT.",
       "Factura B2B c/ NIF-IVA · Convenio Fiscal · Transferencia SEPA en Euros (€)"
     ],
     [
+      "[MADRID · BARCELONA] HORARIO COMPATIBLE CET",
       "Horario Compatible con Madrid y Barcelona (CET)",
       "Franja diaria dedicada al horario comercial de España (10:30–18:30 hora peninsular CET). Trato directo con el arquitecto de software sénior por correo, WhatsApp o Google Meet, sin intermediarios.",
       "10:30–18:30 Hora de Madrid · Trato Directo Sénior · Sprints de 48h a 7 días"
     ],
     [
+      "[RGPD / LSSI-CE] NORMATIVA ESPAÑOLA Y PROPIEDAD",
       "Cumplimiento RGPD / LSSI-CE y Dominio .ES a su Nombre",
       "Sitios web y sistemas preparados técnicamente para la normativa española y europea (RGPD / LOPDGDD, bloqueo técnico de cookies según Guía AEPD con botón Rechazar y Aviso Legal LSSI-CE), con el 100% del código y dominio .es/.com a nombre del cliente.",
       "RGPD y Guía Cookies AEPD · Aviso Legal LSSI-CE · 100% Propiedad del Cliente"
     ],
     [
+      "[PRUEBA REAL] DEMO PREVIA Y MARCA BLANCA",
       "Demostración Funcional Previa y Marca Blanca (IFEMA / Fira)",
       "Pruebe el prototipo interactivo en su móvil antes de publicar. Pago seguro por hitos (50% al inicio y 50% tras aprobar en entorno de pruebas antes de subir al dominio final) y acuerdos NDA de marca blanca para agencias y montadores de stands en IFEMA Madrid y Fira Barcelona.",
       "50% Inicio / 50% Aprobación · 30 Días de Garantía · NDA Marca Blanca Agencias"
@@ -248,9 +252,10 @@ export function applySpanishLocalization(PORTFOLIO_DATA) {
   ];
   PORTFOLIO_DATA.b2bTrust.forEach((b, i) => {
     if (trustEs[i]) {
-      b.titleEs = trustEs[i][0];
-      b.descEs = trustEs[i][1];
-      b.footEs = trustEs[i][2];
+      b.numEs = trustEs[i][0];
+      b.titleEs = trustEs[i][1];
+      b.descEs = trustEs[i][2];
+      b.footEs = trustEs[i][3];
     }
   });
 }
