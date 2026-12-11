@@ -1124,3 +1124,6 @@ PORTFOLIO_DATA.career.forEach((c) => {
   if (!c.companyPtPt) c.companyPtPt = toPtPt(c.companyPt);
   if (!c.descPtPt) c.descPtPt = toPtPt(c.descPt);
 });
+
+import { applySpanishLocalization } from "./es-data.js";
+applySpanishLocalization(PORTFOLIO_DATA);

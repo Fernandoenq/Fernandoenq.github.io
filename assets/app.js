@@ -6,6 +6,7 @@ function detectInitialLang() {
     const qLang = (params.get("lang") || "").toLowerCase().replace("-", "_");
     if (qLang === "pt_pt" || qLang === "ptpt") return "pt_pt";
     if (qLang === "pt" || qLang === "pt_br" || qLang === "ptbr") return "pt";
+    if (qLang === "es" || qLang === "es_es" || qLang === "eses") return "es";
     if (qLang === "en") return "en";
   } catch (_) {}
 
@@ -26,6 +27,14 @@ function detectInitialLang() {
   ) {
     return "pt_pt";
   }
+  if (
+    navLang.startsWith("es") ||
+    tz === "Europe/Madrid" ||
+    tz === "Atlantic/Canary" ||
+    tz === "Africa/Ceuta"
+  ) {
+    return "es";
+  }
   if (navLang.startsWith("pt")) return "pt";
   return "en";
 }
@@ -33,6 +42,9 @@ function detectInitialLang() {
 function pick(obj, L, baseKey) {
   if (L === "pt_pt") {
     return obj[`${baseKey}PtPt`] || obj[`${baseKey}Pt`] || obj[baseKey] || "";
+  }
+  if (L === "es") {
+    return obj[`${baseKey}Es`] || obj[`${baseKey}En`] || obj[baseKey] || "";
   }
   if (L === "pt") {
     return obj[`${baseKey}Pt`] || obj[baseKey] || "";
@@ -62,7 +74,7 @@ function openLightbox(src, title) {
 function renderAll() {
   const L = PORTFOLIO_DATA.ui[state.lang] ? state.lang : "pt";
   const t = PORTFOLIO_DATA.ui[L];
-  document.documentElement.lang = L === "pt_pt" ? "pt-PT" : L === "pt" ? "pt-BR" : "en";
+  document.documentElement.lang = L === "pt_pt" ? "pt-PT" : L === "pt" ? "pt-BR" : L === "es" ? "es-ES" : "en";
   if (t.pageTitle) document.title = t.pageTitle;
 
   document.querySelectorAll(".lang-btn").forEach((b) => {
