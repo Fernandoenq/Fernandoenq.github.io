@@ -1,6 +1,7 @@
 export const PORTFOLIO_DATA = {
   ui: {
     pt: {
+      pageTitle: "Fernando Filho — Engenharia de Sistemas, Cloud, Games & 3D (Brasil · Europa)",
       nav: {
         software: "Open Source",
         games: "Games & Unity",
@@ -10,7 +11,7 @@ export const PORTFOLIO_DATA = {
         gh: "github.com/Fernandoenq →"
       },
       hero: {
-        loc: "Franca & São Paulo, SP — Brasil · B2B / PJ & Open Source",
+        loc: "São Paulo, Brasil · Atendimento B2B Remoto (Brasil · Portugal / UE · Global)",
         pill: "ENGENHARIA DE SISTEMAS · ARQUITETURA CLOUD · 3D, GAMES & IOT",
         h1_a: "Software nativo, plataformas B2B em nuvem & ",
         h1_b: "motores 3D e jogos em tempo real.",
@@ -89,14 +90,122 @@ export const PORTFOLIO_DATA = {
           { k: "+250h Trilhas", v: "AWS Cloud, Python, Blender (144h), C#/.NET, React & Indústria 4.0" }
         ]
       },
+      secTrust: {
+        eyebrow: "Contratação Internacional B2B · Brasil, Portugal & União Europeia",
+        title: "Segurança Jurídica, Fuso Compatível & Entrega Sem Risco",
+        sub: "Estrutura pronta para atender empresas, agências e montadoras no Brasil, em Portugal e na Europa com faturamento oficial, conformidade LGPD/RGPD e validação prévia."
+      },
       footer: {
         eyebrow: "Contato & Perfis Oficiais",
-        title: "Disponível para Arquitetura de Software, Projetos 3D & Consultoria PJ",
+        title: "Disponível para Arquitetura de Software, Projetos 3D & Consultoria B2B (Brasil · Portugal / UE)",
         copyLeft: "© Fernando Almeida da Silva Filho · Engenharia de Sistemas, Cloud & 3D",
-        copyRight: "Zero rastreadores externos · Hospedado no GitHub Pages"
+        copyRight: "Zero rastreadores externos · Conformidade LGPD & RGPD · GitHub Pages"
+      }
+    },
+    pt_pt: {
+      pageTitle: "Fernando Filho — Engenharia de Software, Cloud, Jogos & Sistemas 3D (Portugal · UE · Brasil)",
+      nav: {
+        software: "Open Source",
+        games: "Jogos & Unity",
+        projects: "Casos & Festivais",
+        career: "Percurso",
+        robotics: "Robótica & Formação",
+        gh: "github.com/Fernandoenq →"
+      },
+      hero: {
+        loc: "Operação Internacional B2B · Portugal / União Europeia (Fuso Lisboa) & Brasil",
+        pill: "ENGENHARIA DE SISTEMAS · ARQUITETURA CLOUD · 3D EM TEMPO REAL, JOGOS & IOT",
+        h1_a: "Software nativo, plataformas B2B na cloud & ",
+        h1_b: "motores 3D, WebAR e jogos em tempo real.",
+        lead: "Arquiteto de Software, ex-DevOps Tech Lead em grandes festivais (Rock in Rio, Lollapalooza, The Town), Publisher na Unity Asset Store, ex-BTG Pactual e Campeão Nacional de Robótica (OBR · nomeado RoboCup Bordéus, França). Desenvolvo desde aplicações nativas em Rust (~6 MB) e configuradores 3D WebGL no navegador até plataformas empresariais e ativações interativas para feiras e stands.",
+        cta1: "Abrir Estúdio Skape 3D WebGL →",
+        cta2: "Explorar Jogos & Sistemas",
+        cta3: "Percurso & Contacto",
+        stageDrag: "Arraste para rodar o modelo 3D",
+        stageFps: "60 FPS · Geometria Interativa",
+        stageTabs: ["B-Rep CAD", "Rover OBR", "Malha Toroidal"],
+        metrics: [
+          { val: "4 Suítes", lbl: "Produtos Open-Source v1.0.0 (Rust & 3D)" },
+          { val: "15+ Jogos", lbl: "Unity Asset Store, Telemóvel, WebGL & Unreal" },
+          { val: "21+ Casos", lbl: "Plataformas B2B & Festivais (100% Uptime)" },
+          { val: "24 Modelos", lbl: "Portefólio 3D no Sketchfab (3.000+ views)" },
+          { val: "1.580+", lbl: "Contribuições de código nos últimos 12 meses" },
+          { val: "1.º Lugar", lbl: "Campeão Nacional Robótica · RoboCup França" }
+        ]
+      },
+      secSoftware: {
+        eyebrow: "Software Open-Source em Produção",
+        title: "Suíte Flagship de Sistemas & 3D (v1.0.0)",
+        sub: "Aplicações nativas multiplataforma (Windows & Linux) em Rust e motores 3D CAD/WebGL autónomos publicados sob licença MIT com executáveis prontos a transferir."
+      },
+      secGames: {
+        eyebrow: "Desenvolvimento de Jogos · Unity Asset Store · Modelação 3D",
+        title: "Jogos Originais, Motores Comerciais Unity & Arte 3D",
+        sub: "De jogos para telemóvel em Unity 6 e ferramentas B2B publicadas como Publisher oficial na Unity Asset Store a títulos indie no itch.io, mundos em Unreal Engine e 24 modelos 3D.",
+        filters: [
+          { id: "all", label: "Todos (9 Visuais)" },
+          { id: "game", label: "Jogos & Simuladores" },
+          { id: "asset", label: "Motores Unity Asset Store" }
+        ],
+        indieHeading: "Jogos Publicados no itch.io, Google Play & Portefólio 3D (Sketchfab / ArtStation)"
+      },
+      secProjects: {
+        eyebrow: "Engenharia B2B, IA Generativa, Ecrãs Touch & Grandes Eventos",
+        title: "Plataformas Empresariais & Ativações para Feiras e Festivais",
+        sub: "Arquiteturas B2B/SaaS entregues a empresas e parceiros white-label, somadas a mais de 15 operações críticas lideradas para marcas internacionais (Rock in Rio, Coca-Cola, FedEx, AWS Summit) sem falhas.",
+        filters: [
+          { id: "all", label: "Todos (21)" },
+          { id: "b2b", label: "Plataformas B2B & SaaS (6)" },
+          { id: "festival", label: "Festivais & IA Generativa (6)" },
+          { id: "iot", label: "Hardware, RFID & IoT (4)" },
+          { id: "advergame", label: "Advergames & Quiosques Touch (5)" }
+        ]
+      },
+      secCareer: {
+        eyebrow: "Percurso Profissional",
+        title: "Experiência & Liderança Técnica",
+        sub: "8 funções unindo arquitetura de software B2B internacional, liderança de equipas DevOps em grandes eventos, banca de investimento (BTG Pactual), modelação 3D e ensino de robótica."
+      },
+      secRobotics: {
+        eyebrow: "Raízes na Engenharia, Academia & Stack Vertical",
+        title: "Robótica de Competição, Formação Superior & Domínios Técnicos",
+        sub: "Da programação autónoma de robôs campeões nacionais à formação superior tecnológica com mérito académico e domínio completo do hardware à cloud.",
+        robBadge: "🏆 CAMPEÃO NACIONAL — OBR 2019 & SELECIONADO ROBOCUP BORDÉUS (FRANÇA)",
+        robTitle: "Bicampeão da Olimpíada de Robótica (Equipa SESI Fran Robots)",
+        robP1: "Campeão Regional e Campeão Nacional na modalidade Prática (Nível 2), programando e calibrando robôs autónomos de salvamento para superar obstáculos, rampas e zonas de resgate com fusão de sensores em tempo real.",
+        robP2: "Selecionado oficialmente para representar o país no campeonato mundial RoboCup International 2020 em Bordéus, França (edição adiada devido à pandemia), distinção que deu origem ao meu primeiro contrato profissional em laboratório tecnológico.",
+        robSteps: [
+          { k: "2× Campeão OBR", v: "Vencedor Regional e Nacional (Salvamento Nível 2)" },
+          { k: "RoboCup França", v: "Selecionado para a final mundial em Bordéus (2020)" },
+          { k: "Monitoria 3D", v: "Monitor de Modelação 3D no Laboratório de Robótica SESI" },
+          { k: "Treinador OBR", v: "Anos mais tarde, regressei a preparar novas equipas de alunos" }
+        ],
+        robGalleryHeading: "Troféus, Robô de Salvamento Fran Robots & Pódio Nacional (OBR 2019)",
+        eduBadge: "🎓 FORMAÇÃO SUPERIOR & MÉRITO ACADÉMICO",
+        eduTitle: "Curso Superior em Análise e Desenvolvimento de Sistemas — FATEC",
+        eduP1: "Diplomado pela Faculdade de Tecnologia de Franca (CEETEPS, 2020–2024). Distinguido no Programa de Intercâmbio Cultural do Centro Paula Souza (2022) pela média académica de topo.",
+        eduP2: "Projeto Final de Curso: FATEC Simulator / FatecGame — simulação 3D interativa em Unity com Realidade Aumentada e comando arcade físico construído de raiz, arquivada permanentemente no repositório científico oficial RIC-CPS.",
+        eduSteps: [
+          { k: "FATEC São Paulo", v: "Análise e Desenvolvimento de Sistemas (2020–2024)" },
+          { k: "Tese RIC-CPS", v: "Projeto Unity + Realidade Aumentada publicado em arquivo oficial" },
+          { k: "Mérito Académico", v: "Selecionado no programa estadual de mérito (2022)" },
+          { k: "+250h Certificações", v: "AWS Cloud, Python, Blender (144h), C#/.NET, React & Indústria 4.0" }
+        ]
+      },
+      secTrust: {
+        eyebrow: "Colaboração Internacional B2B · Portugal, União Europeia & Global",
+        title: "Como Trabalhamos à Distância com Empresas e Agências em Portugal",
+        sub: "Processo transparente desenhado para eliminar riscos técnicos, fiscais e de fuso horário na contratação direta ou em regime white-label para agências e stands."
+      },
+      footer: {
+        eyebrow: "Contacto Direto & Perfis Oficiais",
+        title: "Disponível para Projetos Web/3D, Parcerias White-Label em Portugal & Arquitetura B2B",
+        copyLeft: "© Fernando Almeida da Silva Filho · Engenharia de Software, Cloud & Sistemas 3D",
+        copyRight: "Sem cookies de rastreio · Privacy-by-Design (RGPD) · GitHub Pages"
       }
     },
     en: {
+      pageTitle: "Fernando Filho — Systems, Cloud, Games & Real-Time 3D Software Architect",
       nav: {
         software: "Open Source",
         games: "Games & Unity",
@@ -106,7 +215,7 @@ export const PORTFOLIO_DATA = {
         gh: "github.com/Fernandoenq →"
       },
       hero: {
-        loc: "São Paulo, Brazil · Independent Software Architect & Creator",
+        loc: "São Paulo, Brazil · International B2B Software Architect (Brazil · Portugal / EU · Global)",
         pill: "SYSTEMS ENGINEERING · CLOUD ARCHITECTURE · REAL-TIME 3D, GAMES & IOT",
         h1_a: "Native software, resilient B2B cloud platforms & ",
         h1_b: "real-time 3D engines and games.",
@@ -185,11 +294,16 @@ export const PORTFOLIO_DATA = {
           { k: "250+ Hrs Certs", v: "AWS Cloud, Python, Blender (144h), C#/.NET, React & Industry 4.0" }
         ]
       },
+      secTrust: {
+        eyebrow: "International B2B Engagement · Europe, Americas & Global",
+        title: "Seamless Cross-Border Engineering & Zero-Risk Delivery",
+        sub: "Structured for direct B2B engagements and white-label agency partnerships across Portugal, the European Union, the US, and Brazil."
+      },
       footer: {
         eyebrow: "Contact & Official Profiles",
-        title: "Available for Software Architecture, 3D Systems & B2B Consulting",
+        title: "Available for Software Architecture, 3D/WebAR Systems & International B2B Consulting",
         copyLeft: "© Fernando Almeida da Silva Filho · Systems, Cloud & 3D Engineering",
-        copyRight: "Zero external trackers · Hosted on GitHub Pages"
+        copyRight: "Zero external trackers · GDPR / RGPD Privacy-by-Design · GitHub Pages"
       }
     }
   },
@@ -200,12 +314,13 @@ export const PORTFOLIO_DATA = {
       badge: "v1.0.0 · WebGL + Desktop",
       shot: "./assets/shots/skape.png",
       pt: "Editor/visualizador 3D standalone de arquivos .skp, motor topológico sólido B-Rep Pure Python (Zero-DLL, 540+ testes geométricos), bridge ctypes, sidecar FastAPI e estúdio CAD/BIM Three.js WebGL com Outliner, Tags, gizmos RGB e exportação OBJ/DXF/IFC.",
+      pt_pt: "Editor e visualizador 3D autónomo de ficheiros .skp, motor topológico sólido B-Rep em Python puro (Zero-DLL, mais de 540 testes geométricos), sidecar FastAPI e estúdio CAD/BIM Three.js WebGL no navegador com Outliner, Camadas, gizmos RGB e exportação OBJ/DXF/IFC.",
       en: "Standalone 3D .skp binary reader/writer, Pure Python Zero-DLL B-Rep solid topology kernel (540+ geometry tests), ctypes bridge, FastAPI sidecar, and interactive Three.js WebGL CAD/BIM workspace with Outliner, Tags, gizmos, and OBJ/DXF/IFC export.",
       tags: ["Python 3.12", "Zero-DLL B-Rep", "ctypes", "FastAPI", "Three.js WebGL"],
       links: [
-        { primary: true, url: "https://fernandoenq.github.io/skape/", pt: "🌐 Demo 3D WebGL Ao Vivo", en: "🌐 Live 3D WebGL Demo" },
+        { primary: true, url: "https://fernandoenq.github.io/skape/", pt: "🌐 Demo 3D WebGL Ao Vivo", pt_pt: "🌐 Testar Estúdio 3D no Navegador", en: "🌐 Live 3D WebGL Demo" },
         { primary: false, url: "https://github.com/Fernandoenq/skape/releases/tag/v1.0.0", pt: "⬇ Release v1.0.0", en: "⬇ Release v1.0.0" },
-        { primary: false, url: "https://github.com/Fernandoenq/skape", pt: "Código →", en: "Source →" }
+        { primary: false, url: "https://github.com/Fernandoenq/skape", pt: "Código →", pt_pt: "Código-Fonte →", en: "Source →" }
       ]
     },
     {
@@ -213,10 +328,11 @@ export const PORTFOLIO_DATA = {
       badge: "v1.0.0 · 6.03 MB Binary",
       shot: "./assets/shots/sensedeck.png",
       pt: "Driver nativo 1000Hz ultraleve (~6 MB, 0% CPU ociosa) para PlayStation DualSense, DualSense Edge, DS4 e DS3 no Windows e Linux. Inclui 21 modos de gatilhos adaptáveis, ponte UDP para mods, auto-troca de perfis Steam e emulação Xbox 360 / DS4 via ViGEmBus e uinput.",
+      pt_pt: "Controlador nativo a 1000Hz ultraleve (~6 MB, 0% CPU em repouso) para comandos PlayStation DualSense, Edge, DS4 e DS3 em Windows e Linux. Inclui 21 modos de gatilhos adaptativos, telemetria UDP, troca automática de perfis Steam e emulação ViGEmBus/uinput.",
       en: "Ultra-lightweight (~6 MB, 0% idle CPU) 1000Hz PlayStation DualSense, Edge, DS4 & DS3 driver for Windows and Linux. Features 21 adaptive-trigger modes, UDP game-mod telemetry bridge, Steam profile auto-switcher, and ViGEmBus/uinput virtual gamepad emulation.",
       tags: ["Rust", "egui", "1000Hz HID", "ViGEmBus / uinput", "Win & Linux"],
       links: [
-        { primary: true, url: "https://github.com/Fernandoenq/sensedeck/releases/tag/v1.0.0", pt: "⬇ Baixar v1.0.0 (.exe)", en: "⬇ Download v1.0.0 (.exe)" },
+        { primary: true, url: "https://github.com/Fernandoenq/sensedeck/releases/tag/v1.0.0", pt: "⬇ Baixar v1.0.0 (.exe)", pt_pt: "⬇ Transferir v1.0.0 (.exe)", en: "⬇ Download v1.0.0 (.exe)" },
         { primary: false, url: "https://github.com/Fernandoenq/sensedeck", pt: "Código & Estudo HID →", en: "Source & HID Study →" }
       ]
     },
@@ -225,10 +341,11 @@ export const PORTFOLIO_DATA = {
       badge: "v1.0.0 · 7.84 MB Binary",
       shot: "./assets/shots/media-catcher.png",
       pt: "Suíte desktop nativa multiplataforma (~7,8 MB, zero Electron) para download 4K/playlists (auto-instalador yt-dlp 1-Clique + BitTorrent/uTP), conversor FFmpeg de 23 perfis, recorte 9:16 Shorts, gravador real de tela/áudio/webcam, transcrição local Whisper GGML e TTS nativo.",
+      pt_pt: "Suíte nativa multiplataforma (~7,8 MB, sem Electron) com gestor de transferências 4K/listas, conversor FFmpeg de 23 perfis, recorte vertical 9:16, gravador de ecrã/áudio/câmara, transcrição local por IA (Whisper GGML) e síntese de voz nativa.",
       en: "Native cross-platform media suite (~7.8 MB, zero Electron) featuring 4K/playlist downloader (1-click yt-dlp bootstrap + uTP), 23-profile FFmpeg converter, 9:16 Shorts cropper, hardware screen/audio/webcam recorder, local Whisper GGML transcription, and native TTS.",
       tags: ["Rust", "egui", "FFmpeg", "Whisper AI", "Win & Linux"],
       links: [
-        { primary: true, url: "https://github.com/Fernandoenq/media-catcher-studio/releases/tag/v1.0.0", pt: "⬇ Baixar v1.0.0 (Win/Linux)", en: "⬇ Download v1.0.0 (Win/Linux)" },
+        { primary: true, url: "https://github.com/Fernandoenq/media-catcher-studio/releases/tag/v1.0.0", pt: "⬇ Baixar v1.0.0 (Win/Linux)", pt_pt: "⬇ Transferir v1.0.0 (Win/Linux)", en: "⬇ Download v1.0.0 (Win/Linux)" },
         { primary: false, url: "https://github.com/Fernandoenq/media-catcher-studio", pt: "Código →", en: "Source →" }
       ]
     },
@@ -237,10 +354,11 @@ export const PORTFOLIO_DATA = {
       badge: "v1.0.0 · 6.36 MB Binary",
       shot: "./assets/shots/heic-converter.png",
       pt: "Conversor em lote 100% offline (~6,3 MB) para fotos HEIC/HEIF e vídeos HEVC com parser ISOBMFF/TIFF Pure-Rust, remoção forense in-place de coordenadas GPS (Strip GPS), quantização real PNG 8-bit PLTE, saída WebP, varredura recursiva DCIM e Modo Claro/Escuro.",
+      pt_pt: "Conversor em lote 100% offline (~6,3 MB) para fotografias Apple HEIC/HEIF e vídeos HEVC em Rust puro, com remoção forense de metadados GPS (privacidade RGPD), compressão PNG 8-bit PLTE, exportação WebP e leitura recursiva de pastas DCIM.",
       en: "100% offline multi-core batch converter (~6.3 MB) for Apple HEIC/HEIF photos and HEVC videos with pure-Rust ISOBMFF/TIFF parser, forensic in-place GPS metadata stripping, real 8-bit PLTE PNG quantization, WebP export, and recursive DCIM scanning.",
       tags: ["Rust", "egui", "ISOBMFF / EXIF", "Strip GPS", "WinRT + Linux"],
       links: [
-        { primary: true, url: "https://github.com/Fernandoenq/heic-video-converter/releases/tag/v1.0.0", pt: "⬇ Baixar v1.0.0 (Win/Linux)", en: "⬇ Download v1.0.0 (Win/Linux)" },
+        { primary: true, url: "https://github.com/Fernandoenq/heic-video-converter/releases/tag/v1.0.0", pt: "⬇ Baixar v1.0.0 (Win/Linux)", pt_pt: "⬇ Transferir v1.0.0 (Win/Linux)", en: "⬇ Download v1.0.0 (Win/Linux)" },
         { primary: false, url: "https://github.com/Fernandoenq/heic-video-converter", pt: "Código →", en: "Source →" }
       ]
     }
@@ -835,34 +953,174 @@ export const PORTFOLIO_DATA = {
     {
       num: "[01] NATIVE SYSTEMS & RUST",
       titlePt: "Softwares Desktop Ultraleves",
+      titlePtPt: "Aplicações Nativas Ultraleves",
       titleEn: "Zero-Bloat Rust Desktop Suites",
       descPt: "Aplicações nativas Windows & Linux compiladas em binário único (<10 MB) com UI vetorial egui, polling HID USB/Bluetooth a 1000Hz, pipelines FFmpeg/Whisper e parsers binários.",
+      descPtPt: "Aplicações nativas Windows e Linux compiladas num único executável (<10 MB) com interface vetorial egui, comunicação USB/Bluetooth a 1000Hz, processamento FFmpeg/Whisper e leitura binária.",
       descEn: "Single-binary Windows & Linux desktop tools (<10 MB) with custom egui vector UIs, 1000Hz USB/BT HID drivers, multi-core FFmpeg/Whisper pipelines, and binary parsers.",
       stack: "Rust · egui/eframe · 1000Hz HID · ViGEm/uinput · FFmpeg · Whisper GGML"
     },
     {
       num: "[02] CLOUD, BACKEND & DEVOPS",
       titlePt: "Plataformas Assíncronas Resilientes",
+      titlePtPt: "Plataformas Cloud & Sistemas à Medida",
       titleEn: "Layered Async Cloud Platforms",
       descPt: "Arquitetura limpa em camadas (route → controller → service → repository), bancos relacionais assíncronos, multi-tenancy, testes automatizados Pytest e deploys Docker/AWS.",
+      descPtPt: "Arquitetura empresarial limpa em camadas, bases de dados relacionais assíncronas, segurança multi-empresa, conformidade RGPD, +270 testes automatizados Pytest e alojamento Docker/AWS.",
       descEn: "Clean layered backend architecture, async relational data modeling, strict JWT/multi-tenant security, 270+ Pytest suites, and containerized AWS/VPS deployments.",
       stack: "Python · FastAPI · Flask · Next.js · React · TypeScript · PostgreSQL · Docker · AWS"
     },
     {
-      num: "[03] GAMES, 3D CAD & AI VISION",
+      num: "[03] GAMES, 3D CAD & WEBAR",
       titlePt: "Engines 3D, WebGL & IA Generativa",
+      titlePtPt: "Showrooms 3D, WebAR & Jogos Interativos",
       titleEn: "3D Engines, B-Rep CAD & GenAI",
       descPt: "Kernels geométricos B-Rep half-edge, estúdios CAD Three.js WebGL, jogos comerciais e Editor Extensions em Unity 6 / Unreal 5, modelagem Blender/ZBrush e pipelines ComfyUI/OpenCV.",
+      descPtPt: "Configuradores 3D e Realidade Aumentada (WebAR) no telemóvel sem instalar aplicação, motores CAD Three.js WebGL, jogos para stands em Unity 6 / Unreal 5 e modelação Blender.",
       descEn: "Half-edge B-Rep solid kernels, Three.js WebGL CAD studios, commercial Unity 6 games & Editor Extensions, Unreal Engine, Blender Cycles, and Stable Diffusion/ComfyUI/OpenCV.",
-      stack: "Unity 6 / C# · Three.js / WebGL2 · Unreal 5 · Blender · ZBrush · Stable Diffusion"
+      stack: "Unity 6 / C# · Three.js / WebGL2 · WebAR · Unreal 5 · Blender · Stable Diffusion"
     },
     {
-      num: "[04] HARDWARE, IOT & ROBOTICS",
+      num: "[04] HARDWARE, KIOSKS & ROBOTICS",
       titlePt: "Sistemas Físicos & Embarcados",
+      titlePtPt: "Quiosques Touch, IoT & Sistemas Offline-First",
       titleEn: "Embedded Systems & Physical IoT",
       descPt: "Integração mundo físico-digital testada em festivais e campeonatos: microcontroladores, leitores RFID/NFC, células de carga, iluminação LED endereçável e impressão 3D.",
+      descPtPt: "Soluções testadas sob tráfego intenso em grandes festivais: ecrãs touch de autoatendimento offline-first, microcontroladores ESP32, leitores RFID/NFC e telemetria em tempo real.",
       descEn: "Battle-tested physical computing from robotics championships to mega-festivals: microcontrollers, RFID/NFC, load cells, addressable LEDs, custom joysticks, and 3D printing.",
-      stack: "ESP32 · Arduino · Raspberry Pi · C++ · RFID RC522 · HX711 · WS2812 FastLED · PLA 3D"
+      stack: "ESP32 · Arduino · Raspberry Pi · C++ · RFID/NFC · Kiosk Touch PWA"
+    }
+  ],
+
+  b2bTrust: [
+    {
+      num: "[UE / SEPA] FATURAÇÃO & PAGAMENTO B2B",
+      titlePt: "Nota Fiscal PJ & Invoice Internacional",
+      titlePtPt: "Faturação Internacional Simples (Sem IVA 23%)",
+      titleEn: "EU SEPA & International B2B Invoicing",
+      descPt: "Contratação PJ direta com emissão de NFS-e no Brasil ou Commercial Invoice internacional (EUR / USD) com liquidação simples via Pix, transferência local SEPA ou cartão.",
+      descPtPt: "Emissão de Commercial Invoice oficial B2B com o NIF da vossa empresa (aquisição internacional de serviços isenta de IVA local, 100% dedutível na contabilidade) e pagamento em Euros via Transferência SEPA normal (sem taxas SWIFT).",
+      descEn: "Registered corporate entity issuing standard international B2B Commercial Invoices (with your EU VAT/NIF) and frictionless settlement in EUR via local European SEPA transfer or USD.",
+      footPt: "CNPJ Ativo · NFS-e · Commercial Invoice · Pix & IBAN SEPA (€)",
+      footPtPt: "Commercial Invoice c/ NIF · Transferência SEPA em Euros (€) · Sem SWIFT",
+      footEn: "B2B Commercial Invoice · European SEPA IBAN (€) · USD Wire / Card"
+    },
+    {
+      num: "[LISBOA · SP] ALINHAMENTO DE FUSO HORÁRIO",
+      titlePt: "Comunicação Direta com o Arquiteto",
+      titlePtPt: "Horário Compatível com Lisboa & Porto",
+      titleEn: "European & Americas Timezone Overlap",
+      descPt: "Sem intermediários ou repasse para juniores: você fala direto com o engenheiro responsável via WhatsApp e Google Meet, com entregas rápidas em sprints de 48h a 7 dias.",
+      descPtPt: "Janela diária dedicada ao horário comercial de Portugal (09h30–18h00 Hora de Lisboa). Contacto direto com o engenheiro sénior por WhatsApp ou Google Meet, sem intermediários.",
+      descEn: "Dedicated daily overlap with European business hours (09:30–18:00 Lisbon/London) and Americas. Direct communication with the principal architect—zero agency handoffs.",
+      footPt: "Atendimento Direto · Sprints 48h–7d · WhatsApp & Google Meet",
+      footPtPt: "09h30–18h00 Hora de Lisboa · Resposta Rápida · Sprints de 48h a 7 dias",
+      footEn: "09:30–18:00 GMT/WET Overlap · Direct Senior Execution · 48h–7d Sprints"
+    },
+    {
+      num: "[RGPD / ASAE] CONFORMIDADE & PROPRIEDADE",
+      titlePt: "Código 100% Seu & Segurança Cloud",
+      titlePtPt: "Conformidade RGPD, Norma Portuguesa & Domínio .PT",
+      titleEn: "GDPR / RGPD Compliance & Full IP Ownership",
+      descPt: "Domínio, hospedagem e código-fonte ficam registrados em nome da sua empresa desde o primeiro dia, com HTTPS estrito, blindagem Cloudflare e adequação à LGPD.",
+      descPtPt: "Websites e sistemas entregues prontos para as exigências legais em Portugal (RGPD / Lei n.º 58/2019, gestão de cookies, atalhos Livro de Reclamações Eletrónico e RAL), com código e domínio .pt 100% em nome do cliente.",
+      descEn: "Engineered with strict HTTPS, Cloudflare protection, and EU GDPR / Portuguese regulatory readiness. 100% of source code and domain ownership remain in your company's name.",
+      footPt: "Propriedade Total do Código · HTTPS Estrito · Cloudflare · LGPD",
+      footPtPt: "RGPD · Livro de Reclamações & RAL · Domínio .pt 100% do Cliente",
+      footEn: "100% Client IP Ownership · GDPR Privacy-by-Design · Zero Vendor Lock-in"
+    },
+    {
+      num: "[PROVA REAL] DEMONSTRAÇÃO & WHITE-LABEL",
+      titlePt: "Validação Visual Antes do Fechamento",
+      titlePtPt: "Prova Funcional Prévia & Regime White-Label",
+      titleEn: "Working Prototypes & Agency White-Label",
+      descPt: "Você valida a velocidade e o visual em um ambiente real no celular antes de publicar, com pagamento dividido (50% no início e 50% na entrega aprovada).",
+      descPtPt: "Valide a solução a funcionar no telemóvel antes de avançar. Modelo seguro 50% na adjudicação e 50% após publicação aprovada — também disponível sob sigilo White-Label para agências e stands (FIL / Exponor).",
+      descEn: "Test real 60 FPS interactive previews on mobile upfront. Milestone-based 50/50 delivery plus strict NDA White-Label partnerships for European event, booth, and creative agencies.",
+      footPt: "Demo Funcional · 50% Entrada / 50% Entrega · 30 Dias de Garantia",
+      footPtPt: "50% Adjudicação / 50% Entrega Final · 30 Dias Garantia · NDA White-Label",
+      footEn: "50/50 Milestone Billing · 30-Day Warranty · Strict Agency NDA"
     }
   ]
 };
+
+// Normalização lexical automática PT-BR -> Português Europeu (PT-PT) para os cartões técnicos
+const PT_PT_LEXICON = [
+  [/\barquivos\b/g, "ficheiros"],
+  [/\bArquivos\b/g, "Ficheiros"],
+  [/\btela\b/g, "ecrã"],
+  [/\btelas\b/g, "ecrãs"],
+  [/\bTela\b/g, "Ecrã"],
+  [/\bcelular\b/g, "telemóvel"],
+  [/\bCelular\b/g, "Telemóvel"],
+  [/\bequipe\b/g, "equipa"],
+  [/\bequipes\b/g, "equipas"],
+  [/\bEquipe\b/g, "Equipa"],
+  [/\busuário\b/g, "utilizador"],
+  [/\busuários\b/g, "utilizadores"],
+  [/\bportfólio\b/g, "portefólio"],
+  [/\bPortfólio\b/g, "Portefólio"],
+  [/\bcontato\b/g, "contacto"],
+  [/\bcontatos\b/g, "contactos"],
+  [/\brecepção\b/g, "receção"],
+  [/\bautônomo\b/g, "autónomo"],
+  [/\bautônomos\b/g, "autónomos"],
+  [/\bautônoma\b/g, "autónoma"],
+  [/\bmonotônica\b/g, "monotónica"],
+  [/\bacadêmico\b/g, "académico"],
+  [/\bacadêmica\b/g, "académica"],
+  [/\bgêmeo digital\b/g, "gémeo digital"],
+  [/\bGêmeo Digital\b/g, "Gémeo Digital"],
+  [/\bgênero\b/g, "género"],
+  [/\bônibus\b/g, "autocarros"],
+  [/\bingressos\b/g, "bilhetes"],
+  [/\bbrindes\b/g, "prémios"],
+  [/\bprêmios\b/g, "prémios"],
+  [/\bestande\b/g, "stand"],
+  [/\bEstande\b/g, "Stand"],
+  [/\btotem\b/g, "quiosque multimédia"],
+  [/\bTotem\b/g, "Quiosque"],
+  [/\btotens\b/g, "quiosques"],
+  [/\bTotens\b/g, "Quiosques"],
+  [/\bplanilha\b/g, "folha de cálculo"],
+  [/\bmouse\b/g, "rato"],
+  [/\bmodelagem\b/g, "modelação"],
+  [/\bModelagem\b/g, "Modelação"],
+  [/\bgerenciamento\b/g, "gestão"],
+  [/\bcadastrados\b/g, "registados"],
+  [/\bcadastro\b/g, "registo"],
+  [/\bLGPD\b/g, "RGPD / LGPD"],
+  [/\bContrato PJ\b/g, "Consultoria B2B"],
+  [/\b\(PJ\)\b/g, "(B2B)"],
+  [/\bvia PJ própria\b/g, "em prática B2B internacional"]
+];
+
+function toPtPt(str) {
+  if (!str || typeof str !== "string") return str;
+  let out = str;
+  for (const [rx, rep] of PT_PT_LEXICON) {
+    out = out.replace(rx, rep);
+  }
+  return out;
+}
+
+PORTFOLIO_DATA.visualGames.forEach((g) => {
+  if (!g.pt_pt) g.pt_pt = toPtPt(g.pt);
+});
+PORTFOLIO_DATA.indieAnd3D.forEach((it) => {
+  if (!it.pt_pt) it.pt_pt = toPtPt(it.pt);
+  if (!it.ctaPtPt) it.ctaPtPt = toPtPt(it.ctaPt);
+  if (it.cta2Pt && !it.cta2PtPt) it.cta2PtPt = toPtPt(it.cta2Pt);
+});
+PORTFOLIO_DATA.cases.forEach((c) => {
+  if (!c.metaPtPt) c.metaPtPt = toPtPt(c.metaPt);
+  if (!c.titlePtPt) c.titlePtPt = toPtPt(c.titlePt);
+  if (!c.descPtPt) c.descPtPt = toPtPt(c.descPt);
+  if (!c.impactPtPt) c.impactPtPt = toPtPt(c.impactPt);
+});
+PORTFOLIO_DATA.career.forEach((c) => {
+  if (!c.periodPtPt) c.periodPtPt = toPtPt(c.periodPt);
+  if (!c.rolePtPt) c.rolePtPt = toPtPt(c.rolePt);
+  if (!c.companyPtPt) c.companyPtPt = toPtPt(c.companyPt);
+  if (!c.descPtPt) c.descPtPt = toPtPt(c.descPt);
+});

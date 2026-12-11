@@ -1,7 +1,47 @@
 import { PORTFOLIO_DATA } from "./data.js";
 
+function detectInitialLang() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qLang = (params.get("lang") || "").toLowerCase().replace("-", "_");
+    if (qLang === "pt_pt" || qLang === "ptpt") return "pt_pt";
+    if (qLang === "pt" || qLang === "pt_br" || qLang === "ptbr") return "pt";
+    if (qLang === "en") return "en";
+  } catch (_) {}
+
+  const saved = localStorage.getItem("ff_lang");
+  if (saved && PORTFOLIO_DATA.ui[saved]) return saved;
+
+  const navLang = (navigator.language || "en").toLowerCase();
+  let tz = "";
+  try {
+    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  } catch (_) {}
+
+  if (
+    navLang === "pt-pt" ||
+    tz === "Europe/Lisbon" ||
+    tz === "Atlantic/Madeira" ||
+    tz === "Atlantic/Azores"
+  ) {
+    return "pt_pt";
+  }
+  if (navLang.startsWith("pt")) return "pt";
+  return "en";
+}
+
+function pick(obj, L, baseKey) {
+  if (L === "pt_pt") {
+    return obj[`${baseKey}PtPt`] || obj[`${baseKey}Pt`] || obj[baseKey] || "";
+  }
+  if (L === "pt") {
+    return obj[`${baseKey}Pt`] || obj[baseKey] || "";
+  }
+  return obj[`${baseKey}En`] || obj[baseKey] || "";
+}
+
 const state = {
-  lang: localStorage.getItem("ff_lang") || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en"),
+  lang: detectInitialLang(),
   gameFilter: "all",
   caseFilter: "all",
   stageModel: 0
@@ -20,9 +60,10 @@ function openLightbox(src, title) {
 }
 
 function renderAll() {
-  const L = state.lang;
+  const L = PORTFOLIO_DATA.ui[state.lang] ? state.lang : "pt";
   const t = PORTFOLIO_DATA.ui[L];
-  document.documentElement.lang = L === "pt" ? "pt-BR" : "en";
+  document.documentElement.lang = L === "pt_pt" ? "pt-PT" : L === "pt" ? "pt-BR" : "en";
+  if (t.pageTitle) document.title = t.pageTitle;
 
   document.querySelectorAll(".lang-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.lang === L);
@@ -79,7 +120,7 @@ function renderAll() {
     const linksHtml = p.links
       .map(
         (lk) =>
-          `<a class="act-link ${lk.primary ? "act-primary" : "act-secondary"}" href="${lk.url}" target="_blank" rel="noopener">${lk[L]}</a>`
+          `<a class="act-link ${lk.primary ? "act-primary" : "act-secondary"}" href="${lk.url}" target="_blank" rel="noopener">${lk[L] || lk.pt || lk.en}</a>`
       )
       .join("");
     card.innerHTML = `
@@ -91,7 +132,7 @@ function renderAll() {
           <h3>${p.title}</h3>
           <span class="release-tag">${p.badge}</span>
         </div>
-        <p class="proj-desc">${p[L]}</p>
+        <p class="proj-desc">${p[L] || p.pt}</p>
         <div class="tag-row">${tagsHtml}</div>
         <div class="proj-actions">${linksHtml}</div>
       </div>
@@ -136,7 +177,7 @@ function renderAll() {
             <h3>${g.title}</h3>
             <span class="release-tag ${g.badgeClass || ""}">${g.badge}</span>
           </div>
-          <p class="proj-desc">${g[L]}</p>
+          <p class="proj-desc">${g[L] || g.pt}</p>
           <div class="tag-row">${tagsHtml}</div>
         </div>
       `;
@@ -150,9 +191,9 @@ function renderAll() {
     const card = document.createElement("article");
     card.className = "proj-card";
     const tagsHtml = (item.tags || []).map((x) => `<span class="tag">${x}</span>`).join("");
-    const ctaMain = L === "pt" ? item.ctaPt : item.ctaEn;
+    const ctaMain = pick(item, L, "cta");
     const ctaExtra = item.url2
-      ? `<a class="act-link act-secondary" href="${item.url2}" target="_blank" rel="noopener">${L === "pt" ? item.cta2Pt : item.cta2En}</a>`
+      ? `<a class="act-link act-secondary" href="${item.url2}" target="_blank" rel="noopener">${pick(item, L, "cta2")}</a>`
       : "";
     card.innerHTML = `
       <div class="proj-shot">
@@ -163,7 +204,7 @@ function renderAll() {
           <h3>${item.title}</h3>
           <span class="release-tag ${item.badgeClass || ""}">${item.badge}</span>
         </div>
-        <p class="proj-desc">${item[L]}</p>
+        <p class="proj-desc">${item[L] || item.pt}</p>
         <div class="tag-row">${tagsHtml}</div>
         <div class="proj-actions">
           <a class="act-link act-primary" href="${item.url}" target="_blank" rel="noopener">${ctaMain}</a>
@@ -210,10 +251,10 @@ function renderAll() {
   PORTFOLIO_DATA.cases
     .filter((c) => state.caseFilter === "all" || c.cat === state.caseFilter)
     .forEach((c) => {
-      const meta = L === "pt" ? c.metaPt : c.metaEn;
-      const title = L === "pt" ? c.titlePt : c.titleEn;
-      const desc = L === "pt" ? c.descPt : c.descEn;
-      const imp = L === "pt" ? c.impactPt : c.impactEn;
+      const meta = pick(c, L, "meta");
+      const title = pick(c, L, "title");
+      const desc = pick(c, L, "desc");
+      const imp = pick(c, L, "impact");
       const tagsHtml = c.tags.map((x) => `<span class="tag">${x}</span>`).join("");
       const card = document.createElement("article");
       card.className = "case-card";
@@ -247,10 +288,10 @@ function renderAll() {
   const tlWrap = document.getElementById("career-timeline");
   tlWrap.innerHTML = "";
   PORTFOLIO_DATA.career.forEach((c) => {
-    const role = L === "pt" ? c.rolePt : c.roleEn;
-    const period = L === "pt" ? c.periodPt : c.periodEn;
-    const comp = L === "pt" ? c.companyPt : c.companyEn;
-    const desc = L === "pt" ? c.descPt : c.descEn;
+    const role = pick(c, L, "role");
+    const period = pick(c, L, "period");
+    const comp = pick(c, L, "company");
+    const desc = pick(c, L, "desc");
     const tagsHtml = c.tags.map((x) => `<span class="tag">${x}</span>`).join("");
     const item = document.createElement("div");
     item.className = "tl-item";
@@ -316,8 +357,8 @@ function renderAll() {
 
   document.getElementById("pillars-grid").innerHTML = PORTFOLIO_DATA.pillars
     .map((p) => {
-      const title = L === "pt" ? p.titlePt : p.titleEn;
-      const desc = L === "pt" ? p.descPt : p.descEn;
+      const title = pick(p, L, "title");
+      const desc = pick(p, L, "desc");
       return `
         <div class="pillar">
           <span class="pillar-num">${p.num}</span>
@@ -328,6 +369,31 @@ function renderAll() {
       `;
     })
     .join("");
+
+  // Section 7: International B2B & EU Trust
+  if (t.secTrust) {
+    setText("tr-eyebrow", t.secTrust.eyebrow);
+    setText("tr-title", t.secTrust.title);
+    setText("tr-sub", t.secTrust.sub);
+  }
+  const trustGrid = document.getElementById("trust-grid");
+  if (trustGrid && PORTFOLIO_DATA.b2bTrust) {
+    trustGrid.innerHTML = PORTFOLIO_DATA.b2bTrust
+      .map((item) => {
+        const title = pick(item, L, "title");
+        const desc = pick(item, L, "desc");
+        const foot = pick(item, L, "foot");
+        return `
+          <div class="pillar">
+            <span class="pillar-num">${item.num}</span>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+            <div class="pillar-list">${foot}</div>
+          </div>
+        `;
+      })
+      .join("");
+  }
 
   // Footer
   setText("ft-eyebrow", t.footer.eyebrow);
