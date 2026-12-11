@@ -996,14 +996,14 @@ export const PORTFOLIO_DATA = {
     {
       num: "[UE / SEPA] FATURAÇÃO & PAGAMENTO B2B",
       titlePt: "Nota Fiscal PJ & Invoice Internacional",
-      titlePtPt: "Faturação Internacional Simples (Sem IVA 23%)",
+      titlePtPt: "Faturação Internacional B2B & IBAN SEPA (€)",
       titleEn: "EU SEPA & International B2B Invoicing",
-      descPt: "Contratação PJ direta com emissão de NFS-e no Brasil ou Commercial Invoice internacional (EUR / USD) com liquidação simples via Pix, transferência local SEPA ou cartão.",
-      descPtPt: "Emissão de Commercial Invoice oficial B2B com o NIF da vossa empresa (aquisição internacional de serviços isenta de IVA local, 100% dedutível na contabilidade) e pagamento em Euros via Transferência SEPA normal (sem taxas SWIFT).",
-      descEn: "Registered corporate entity issuing standard international B2B Commercial Invoices (with your EU VAT/NIF) and frictionless settlement in EUR via local European SEPA transfer or USD.",
-      footPt: "CNPJ Ativo · NFS-e · Commercial Invoice · Pix & IBAN SEPA (€)",
-      footPtPt: "Commercial Invoice c/ NIF · Transferência SEPA em Euros (€) · Sem SWIFT",
-      footEn: "B2B Commercial Invoice · European SEPA IBAN (€) · USD Wire / Card"
+      descPt: "Contratação PJ direta com emissão de NFS-e no Brasil ou Commercial Invoice internacional (EUR / USD) com liquidação simples via Pix, transferência local SEPA ou ACH.",
+      descPtPt: "Emissão de Commercial Invoice oficial B2B com o NIF da vossa empresa (regime de autoliquidação de IVA — Art. 6.º, n.º 6, al. a) do CIVA — acompanhada de Modelo 21-RFI e Atestado Fiscal) e pagamento simples em Euros via Transferência SEPA normal, sem comissões SWIFT.",
+      descEn: "Registered corporate entity issuing standard international B2B Commercial Invoices (EU reverse-charge VAT / US Form W-8BEN-E 0% withholding) with local settlement via European SEPA IBAN (€) or US ACH ($).",
+      footPt: "CNPJ Ativo · NFS-e · W-8BEN-E (EUA) · 21-RFI & IBAN SEPA (€)",
+      footPtPt: "Invoice c/ NIF · Modelo 21-RFI · Transferência SEPA em Euros (€)",
+      footEn: "B2B Commercial Invoice · Form W-8BEN-E · European SEPA IBAN (€)"
     },
     {
       num: "[LISBOA · SP] ALINHAMENTO DE FUSO HORÁRIO",
