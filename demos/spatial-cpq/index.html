@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FF Spatial CPQ — Live 1:50 CAD Blueprint (.SVG) &amp; 360° 3D WebGL Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; max-width: 100%; overflow-x: clip;
+      background: #F4F2EC; color: #121417;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .topbar {
+      background: #111317; color: #F4F2EC;
+      padding: 14px 26px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .topbar a {
+      color: #38BDF8; text-decoration: none; font-size: 13px; font-weight: 700;
+    }
+    .lang-row { display: inline-flex; gap: 6px; }
+    .l-btn {
+      padding: 5px 10px; border-radius: 6px; border: 1px solid #2A3140;
+      background: #1A1F2B; color: #B8C2D4; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .l-btn.active { background: #2B63FF; border-color: #2B63FF; color: #FFF; }
+    .main-grid {
+      max-width: 1280px; margin: 26px auto; padding: 0 22px 36px;
+      display: grid; grid-template-columns: 370px minmax(0, 1fr); gap: 24px; align-items: start;
+    }
+    .panel {
+      background: #FFFFFF; border: 1px solid #D7D3C7; border-radius: 14px; padding: 22px;
+    }
+    .grp { margin-bottom: 20px; }
+    .grp:last-child { margin-bottom: 0; }
+    .grp-title { font-size: 12.5px; font-weight: 800; color: #4A4F5A; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chip {
+      padding: 10px; border-radius: 8px; border: 1px solid #D7D3C7;
+      background: #F8F7F3; color: #22252C; font-family: inherit; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; text-align: left;
+    }
+    .chip.active { background: #111317; color: #FFF; border-color: #111317; }
+    .chip.addon.active { background: #2B63FF; border-color: #2B63FF; color: #FFF; }
+    .sliders {
+      background: #F8F7F3; border: 1px solid #E2DFD5; border-radius: 10px; padding: 14px;
+    }
+    .sl-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    input[type="range"] { width: 100%; accent-color: #2B63FF; margin-bottom: 10px; }
+    .stage-box {
+      background: #FFFFFF; border: 1px solid #D7D3C7; border-radius: 14px; padding: 18px;
+    }
+    .stage-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .view-tabs { display: inline-flex; padding: 3px; border-radius: 9px; background: #ECEAE2; border: 1px solid #D7D3C7; }
+    .v-tab {
+      padding: 8px 14px; border-radius: 7px; border: 0; background: transparent;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; color: #3D414B;
+    }
+    .v-tab.active { background: #111317; color: #FFF; }
+    .dl-btn {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid #111317;
+      background: #FFFFFF; color: #111317; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .dl-btn:hover { background: #111317; color: #FFF; }
+    #cad-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    #maquette-wrap { display: none; position: relative; height: 470px; border-radius: 10px; overflow: hidden; border: 1px solid #D7D3C7; }
+    #maquette-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+    .cam-bar { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 6px; }
+    .cam-btn { padding: 6px 10px; border-radius: 6px; border: 1px solid #111317; background: rgba(255,255,255,0.9); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px;
+    }
+    .m-tile { background: #F6F5F0; border: 1px solid #E2DFD5; border-radius: 9px; padding: 12px; }
+    .m-tile span { display: block; font-size: 11.5px; color: #646975; font-weight: 600; margin-bottom: 3px; }
+    .m-tile strong { font-size: 16px; font-weight: 800; }
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: minmax(0, 1fr); }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <a href="../../" class="mono">← Fernando Filho Studio</a>
+      <strong style="font-size:14px;">FF Spatial CPQ Engine — Live 1:50 CAD (.SVG) + 360° 3D Configurator</strong>
+    </div>
+    <div class="lang-row">
+      <button type="button" class="l-btn active" data-l="en">EN</button>
+      <button type="button" class="l-btn" data-l="es">ES</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <aside class="panel">
+      <div class="grp">
+        <div class="grp-title">1. Spatial Topology</div>
+        <div class="chips" id="layout-chips">
+          <button type="button" class="chip active" data-layout="isla">Island (4 Open Sides)</button>
+          <button type="button" class="chip" data-layout="peninsula">Peninsula (3 Sides)</button>
+          <button type="button" class="chip" data-layout="esquina">Corner (2 Sides)</button>
+          <button type="button" class="chip" data-layout="doble">Double-Deck Mezzanine</button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-title">2. Parametric Footprint (Meters)</div>
+        <div class="sliders">
+          <div class="sl-row"><span>Width (Front)</span><span class="mono" id="lbl-w">8.0 m</span></div>
+          <input type="range" id="rng-w" min="4" max="16" step="0.5" value="8" />
+          <div class="sl-row"><span>Depth</span><span class="mono" id="lbl-d">8.0 m</span></div>
+          <input type="range" id="rng-d" min="3" max="12" step="0.5" value="8" />
+          <div class="sl-row" style="margin-top:4px;padding-top:8px;border-top:1px solid #DCD9CE;">
+            <span>Total Built Area</span>
+            <strong class="mono" style="font-size:18px;color:#2B63FF;" id="lbl-area">64 m²</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-title">3. Modular CPQ Add-Ons</div>
+        <div class="chips" id="addon-chips">
+          <button type="button" class="chip addon active" data-addon="carpinteria">Timber Slat Divider</button>
+          <button type="button" class="chip addon active" data-addon="tactil">55" Interactive Kiosk</button>
+          <button type="button" class="chip addon active" data-addon="led">LED Wall + Rigging</button>
+          <button type="button" class="chip addon" data-addon="catering">Hospitality Bar</button>
+          <button type="button" class="chip addon active" data-addon="podios">Product Plinths</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="stage-box">
+      <div class="stage-bar">
+        <div class="view-tabs">
+          <button type="button" class="v-tab active" data-view="cad">1:50 Scaled CAD Blueprint</button>
+          <button type="button" class="v-tab" data-view="3d">Interactive 3D Maquette (360°)</button>
+        </div>
+        <button type="button" class="dl-btn mono" id="btn-svg">Download .SVG CAD</button>
+      </div>
+
+      <svg id="cad-svg" viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg"></svg>
+
+      <div id="maquette-wrap">
+        <canvas id="maquette-canvas"></canvas>
+        <div class="cam-bar">
+          <button type="button" class="cam-btn" data-cam="iso">3/4 Iso</button>
+          <button type="button" class="cam-btn" data-cam="front">Front Aisle</button>
+          <button type="button" class="cam-btn" data-cam="top">Top Plan</button>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="m-tile"><span>Exhibition &amp; Traffic</span><strong class="mono" id="m-expo">44.1 m²</strong></div>
+        <div class="m-tile"><span>B2B Lounge / VIP</span><strong class="mono" id="m-vip">15.4 m²</strong></div>
+        <div class="m-tile"><span>380V Power Load Est.</span><strong class="mono" id="m-kw">11.3 kW</strong></div>
+        <div class="m-tile"><span>Live CPQ Estimate</span><strong class="mono" style="color:#2B63FF;" id="m-price">€ 18,400</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./cpq-engine.js"></script>
+  <script>
+    (function () {
+      var cfg = {
+        fair: "Modular Spatial & Exhibition CPQ · Rev 2026",
+        layout: "isla",
+        widthM: 8,
+        depthM: 8,
+        addons: { carpinteria: true, tactil: true, led: true, catering: false, podios: true }
+      };
+      var lang = "en";
+      var view = "cad";
+      var svgEl = document.getElementById("cad-svg");
+      var wrap3d = document.getElementById("maquette-wrap");
+      var maquette = window.NexoStandEngine.createMaquette3D(document.getElementById("maquette-canvas"), wrap3d);
+
+      function update() {
+        var base = cfg.widthM * cfg.depthM;
+        var total = cfg.layout === "doble" ? Math.round(base * 1.45) : Math.round(base);
+        document.getElementById("lbl-w").textContent = cfg.widthM.toFixed(1) + " m";
+        document.getElementById("lbl-d").textContent = cfg.depthM.toFixed(1) + " m";
+        document.getElementById("lbl-area").textContent = total + " m²";
+
+        var stArea = Math.max(1.5, Math.min(2.6, cfg.widthM * 0.26)) * Math.max(1.4, Math.min(2.2, cfg.depthM * 0.32));
+        var vipArea = total * (cfg.layout === "doble" ? 0.36 : 0.24);
+        var expoArea = Math.max(4, total - stArea - vipArea);
+        var kw = 3.2 + base * 0.06 + (cfg.addons.led ? 3.5 : 0) + (cfg.addons.tactil ? 0.8 : 0) + (cfg.addons.catering ? 2.2 : 0);
+        var est = Math.round(total * 215 + (cfg.addons.led ? 2800 : 0) + (cfg.addons.tactil ? 1450 : 0) + (cfg.addons.catering ? 1200 : 0) + (cfg.addons.carpinteria ? 950 : 0));
+
+        document.getElementById("m-expo").textContent = expoArea.toFixed(1) + " m²";
+        document.getElementById("m-vip").textContent = vipArea.toFixed(1) + " m²";
+        document.getElementById("m-kw").textContent = kw.toFixed(1) + " kW · 380V";
+        document.getElementById("m-price").textContent = "€ " + est.toLocaleString("en-US");
+
+        window.NexoStandEngine.renderCADBlueprint(svgEl, cfg, lang);
+        if (maquette) maquette.update(cfg);
+      }
+
+      document.querySelectorAll("[data-layout]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          cfg.layout = b.getAttribute("data-layout");
+          document.querySelectorAll("[data-layout]").forEach(function (x) { x.classList.toggle("active", x === b); });
+          update();
+        });
+      });
+
+      document.querySelectorAll("[data-addon]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var k = b.getAttribute("data-addon");
+          cfg.addons[k] = !cfg.addons[k];
+          b.classList.toggle("active", cfg.addons[k]);
+          update();
+        });
+      });
+
+      document.getElementById("rng-w").addEventListener("input", function (e) { cfg.widthM = parseFloat(e.target.value); update(); });
+      document.getElementById("rng-d").addEventListener("input", function (e) { cfg.depthM = parseFloat(e.target.value); update(); });
+
+      document.querySelectorAll("[data-view]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          view = b.getAttribute("data-view");
+          document.querySelectorAll("[data-view]").forEach(function (x) { x.classList.toggle("active", x === b); });
+          svgEl.style.display = view === "cad" ? "block" : "none";
+          wrap3d.style.display = view === "3d" ? "block" : "none";
+          if (maquette) maquette.setActive(view === "3d");
+        });
+      });
+
+      document.querySelectorAll("[data-cam]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (maquette) maquette.setCameraPreset(b.getAttribute("data-cam"));
+        });
+      });
+
+      document.querySelectorAll("[data-l]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          lang = b.getAttribute("data-l");
+          document.querySelectorAll("[data-l]").forEach(function (x) { x.classList.toggle("active", x === b); });
+          update();
+        });
+      });
+
+      document.getElementById("btn-svg").addEventListener("click", function () {
+        var xml = '<?xml version="1.0" encoding="UTF-8"?>\n<svg viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg">' + svgEl.innerHTML + "</svg>";
+        var blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "FF-Spatial-CPQ-1-50.svg";
+        a.click();
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

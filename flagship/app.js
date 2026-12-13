@@ -51,8 +51,8 @@
 
   var state = {
     lang: initialLang,
-    heroHub: "es",
-    globeHub: defaultHubByLang[initialLang] || "es",
+    heroHub: defaultHubByLang[initialLang] || "us",
+    globeHub: defaultHubByLang[initialLang] || "us",
     wbMode: "stand",
     wbFinish: "anodized"
   };
@@ -155,7 +155,7 @@
     setText("af-sector", h.sector[L]);
     var open = document.getElementById("af-open");
     if (open) {
-      open.href = h.url;
+      open.href = resolvePath(h.url);
       open.textContent = t.openDemo;
     }
   }
@@ -192,7 +192,7 @@
     setText("hub-tax-text", h.taxText[L]);
     var linkEl = document.getElementById("hub-live-link");
     if (linkEl) {
-      linkEl.href = h.url;
+      linkEl.href = resolvePath(h.url);
       linkEl.textContent = t.openDemo;
     }
   }
@@ -311,28 +311,33 @@
     setHTML("race-fast-pts", t.raceFastPts.map(function (x) { return "<li>" + x + "</li>"; }).join(""));
     setText("race-btn", t.raceBtn);
 
-    // Chapter 4: Spotlight Torch Showcase
+    // Chapter 4: Spotlight Torch Showcase (6 Strategic Verticals)
     setText("cases-h2", t.casesH2);
     setText("cases-sub", t.casesSub);
     var casesGrid = document.getElementById("spotlight-grid");
-    if (casesGrid) {
-      casesGrid.innerHTML = DB.order.map(function (id) {
-        var c = DB.hubs[id];
+    if (casesGrid && DB.projects) {
+      var engSuffix = "?lang=" + (L === "pt_br" ? "pt" : L);
+      casesGrid.innerHTML = DB.projects.map(function (p) {
+        var href = resolvePath(p.url);
+        if (p.url.indexOf("engineering/#") === 0) {
+          var parts = p.url.split("#");
+          href = resolvePath(parts[0]) + engSuffix + "#" + parts[1];
+        }
+        var targetAttr = p.url.indexOf("engineering/") === 0 ? "" : ' target="_blank" rel="noopener"';
         return (
           '<article class="torch-card">' +
-            '<a class="tc-shot" href="' + c.url + '" target="_blank" rel="noopener">' +
-              '<img src="' + resolvePath(c.shot) + '" alt="' + c.title[L] + '" loading="lazy" />' +
+            '<a class="tc-shot" href="' + href + '"' + targetAttr + '>' +
+              '<img src="' + resolvePath(p.shot) + '" alt="' + p.title[L] + '" loading="lazy" />' +
             '</a>' +
             '<div class="tc-body">' +
               '<div class="tc-meta">' +
-                '<span>' + c.sector[L] + '</span>' +
-                '<span class="telemetry-pill">' + c.speed + ' · 99/100</span>' +
+                '<span>' + p.tag[L] + '</span>' +
               '</div>' +
-              '<h3>' + c.title[L] + '</h3>' +
-              '<p>' + c.desc[L] + '</p>' +
+              '<h3>' + p.title[L] + '</h3>' +
+              '<p>' + p.desc[L] + '</p>' +
               '<div class="tc-foot">' +
-                '<span class="mono">' + c.flagName[L] + '</span>' +
-                '<a class="af-open" href="' + c.url + '" target="_blank" rel="noopener">' + t.openDemo + '</a>' +
+                '<span class="telemetry-pill">' + p.badge + '</span>' +
+                '<a class="af-open" href="' + href + '"' + targetAttr + '>' + p.cta[L] + '</a>' +
               '</div>' +
             '</div>' +
           '</article>'
@@ -608,8 +613,8 @@
           if (el) el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
         } else if (act === "eng") {
           window.location.href = CONTACT.engineeringPath;
-        } else if (act.indexOf("http") === 0) {
-          window.open(act, "_blank", "noopener");
+        } else {
+          window.open(resolvePath(act), "_blank", "noopener");
         }
       });
     });

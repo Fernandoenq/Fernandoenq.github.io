@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedrocão 3D // Sesi Franca Basquete — Digital Twin & Virtual Sightline</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #080c16;
+      --card-bg: rgba(13, 19, 33, 0.90);
+      --card-border: rgba(34, 211, 238, 0.25);
+      --accent-cyan: #22d3ee;
+      --accent-blue: #0284c7;
+      --accent-yellow: #facc15;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+    }
+
+    #webgl-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* HUD Superior */
+    .hud-header {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .brand-glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      pointer-events: auto;
+    }
+
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(2, 132, 199, 0.18);
+      border: 1px solid rgba(2, 132, 199, 0.35);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 5px;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Menu de Câmeras */
+    .camera-dock {
+      display: flex;
+      gap: 8px;
+      background: rgba(13, 19, 33, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px;
+      border-radius: 12px;
+      pointer-events: auto;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    .cam-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cam-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .cam-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: var(--accent-cyan);
+    }
+
+    .cam-btn.photo-match {
+      background: rgba(250, 204, 21, 0.15);
+      border-color: rgba(250, 204, 21, 0.4);
+      color: #fef08a;
+    }
+
+    .cam-btn.photo-match:hover {
+      background: #facc15;
+      color: #000000;
+    }
+
+    .cam-btn.photo-match.active {
+      background: #facc15;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    /* Painel do Assento Selecionado */
+    .seat-inspector {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      width: 330px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+      z-index: 10;
+    }
+
+    .seat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .seat-sector-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .seat-status-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #34d399;
+      text-transform: uppercase;
+    }
+
+    .seat-main-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-top: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .seat-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .metric-title {
+      font-size: 10px;
+      color: #64748b;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .metric-value {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .btn-pov-action {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.4);
+    }
+
+    .btn-pov-action:hover {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      transform: translateY(-2px);
+    }
+
+    /* Dica Inferior */
+    .hud-footer-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Indicador POV Ativo */
+    .pov-banner {
+      display: none;
+      position: absolute;
+      top: 95px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(2, 132, 199, 0.95);
+      border: 1px solid var(--accent-cyan);
+      padding: 7px 20px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.06em;
+      box-shadow: 0 0 25px rgba(2, 132, 199, 0.6);
+      z-index: 100;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="pov-banner" id="povBanner">
+    👀 VISÃO REAL DO ASSENTO (POV) • ARRASTE COM O MOUSE PARA OLHAR EM 360°
+  </div>
+
+  <div class="hud-header">
+    <div class="brand-glass">
+      <div style="margin-bottom:8px;">
+        <a href="../../" style="color:#38bdf8;font-size:12px;font-weight:700;text-decoration:none;font-family:'JetBrains Mono',monospace;">← Fernando Filho Studio</a>
+      </div>
+      <div class="badge-tag">PEDROCÃO 3D // VIRTUAL SIGHTLINE</div>
+      <div class="brand-title">SESI FRANCA BASQUETE</div>
+      <div class="brand-sub">Ginásio Poliesportivo Pedro Morilla Fuentes • Franca / SP</div>
+    </div>
+
+    <div class="camera-dock">
+      <button class="cam-btn photo-match active" id="btnPhoto" onclick="setPreset('photo')">📸 Ponto da Foto</button>
+      <button class="cam-btn" id="btnMacro" onclick="setPreset('macro')">🏟️ Visão Geral</button>
+      <button class="cam-btn" id="btnCourtside" onclick="setPreset('courtside')">⭐ Beira da Quadra</button>
+      <button class="cam-btn" id="btnBasket" onclick="setPreset('basket')">🏀 Fundo da Tabela</button>
+    </div>
+  </div>
+
+  <div class="seat-inspector" id="seatInspector">
+    <div class="seat-header">
+      <div class="seat-sector-tag" id="uiSectorTag">ARQUIBANCADA SUPERIOR AZUL</div>
+      <div class="seat-status-pill">DISPONÍVEL</div>
+    </div>
+    <div class="seat-main-title" id="uiSeatTitle">Setor Sul • Fileira 11 • Assento 24</div>
+    <div class="seat-desc" id="uiSeatDesc">Ponto de vista real calibrado exatamente como na foto original do Pedrocão.</div>
+
+    <div class="metric-grid">
+      <div class="metric-box">
+        <div class="metric-title">Linha de Visão</div>
+        <div class="metric-value" style="color: #38bdf8;" id="uiSightline">100% Desobstruída</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-title">Distância Cesta</div>
+        <div class="metric-value" id="uiDistBasket">17.2 m</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-title">Setor</div>
+        <div class="metric-value" id="uiAngle">Arquibancada Alta</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-title">Preço Estimado</div>
+        <div class="metric-value" style="color: #4ade80;" id="uiPrice">R$ 50,00</div>
+      </div>
+    </div>
+
+    <button class="btn-pov-action" id="btnPovAction" onclick="handlePovToggle()">
+      <span>Sentar nesta Cadeira (POV 360°)</span>
+      <span>➔</span>
+    </button>
+  </div>
+
+  <div class="hud-footer-hint">
+    <span>💡 <b>Interação:</b> Clique em qualquer assento da arquibancada para voar suavemente até ele.</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SETUP DE CENA, CÂMERA E RENDERER
+    // =========================================================================
+    const canvas = document.getElementById('webgl-canvas');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a101d);
+    scene.fog = new THREE.FogExp2(0x0a101d, 0.007);
+
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 500);
+    
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      powerPreference: "high-performance"
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.maxPolarAngle = Math.PI / 2 + 0.02;
+    controls.minDistance = 1.0;
+    controls.maxDistance = 120;
+
+    // Posições de Câmera Calibradas
+    const presets = {
+      // Posição exatamente alinhada com a fotografia original do Pedrocão!
+      photo: {
+        pos: new THREE.Vector3(20.5, 12.8, 17.5),
+        target: new THREE.Vector3(-1.5, 1.0, -1.0),
+        fov: 46
+      },
+      macro: {
+        pos: new THREE.Vector3(0.0, 32.0, 38.0),
+        target: new THREE.Vector3(0.0, 1.0, 0.0),
+        fov: 52
+      },
+      courtside: {
+        pos: new THREE.Vector3(0.0, 1.4, 9.8),
+        target: new THREE.Vector3(0.0, 1.5, 0.0),
+        fov: 55
+      },
+      basket: {
+        pos: new THREE.Vector3(-17.0, 4.0, 0.0),
+        target: new THREE.Vector3(0.0, 2.0, 0.0),
+        fov: 52
+      }
+    };
+
+    camera.position.copy(presets.photo.pos);
+    controls.target.copy(presets.photo.target);
+    camera.updateProjectionMatrix();
+
+    // =========================================================================
+    // 2. ILUMINAÇÃO SUAVE E EQUILIBRADA (SEM ESTOURO DE LUZ)
+    // =========================================================================
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+    scene.add(ambientLight);
+
+    const dirLight1 = new THREE.DirectionalLight(0xfff7ed, 0.85);
+    dirLight1.position.set(8, 25, 10);
+    dirLight1.castShadow = true;
+    dirLight1.shadow.mapSize.width = 2048;
+    dirLight1.shadow.mapSize.height = 2048;
+    dirLight1.shadow.bias = -0.0004;
+    dirLight1.shadow.camera.near = 1;
+    dirLight1.shadow.camera.far = 70;
+    dirLight1.shadow.camera.left = -28;
+    dirLight1.shadow.camera.right = 28;
+    dirLight1.shadow.camera.top = 24;
+    dirLight1.shadow.camera.bottom = -24;
+    scene.add(dirLight1);
+
+    const dirLight2 = new THREE.DirectionalLight(0xdbeafe, 0.55);
+    dirLight2.position.set(-8, 22, -10);
+    scene.add(dirLight2);
+
+    // =========================================================================
+    // 3. QUADRA OFICIAL DO PEDROCÃO (PISO DE MADEIRA E BORDA AZUL)
+    // =========================================================================
+    function createCourtTexture() {
+      const c = document.createElement('canvas');
+      c.width = 2048;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      // Fundo azul oficial das bordas externas de escape
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Piso de tacos de madeira (28m x 15m)
+      const courtW = 1760;
+      const courtH = 880;
+      const courtX = (c.width - courtW) / 2;
+      const courtY = (c.height - courtH) / 2;
+
+      ctx.fillStyle = '#d9904e';
+      ctx.fillRect(courtX, courtY, courtW, courtH);
+
+      // Padrão sutil de réguas de madeira
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.035)';
+      for (let y = courtY; y < courtY + courtH; y += 14) {
+        if (Math.random() > 0.4) {
+          ctx.fillRect(courtX, y, courtW, 13);
+        }
+      }
+
+      // Linhas brancas de basquete (FIBA / NBB)
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(courtX, courtY, courtW, courtH);
+
+      // Linha Central
+      ctx.beginPath();
+      ctx.moveTo(c.width / 2, courtY);
+      ctx.lineTo(c.width / 2, courtY + courtH);
+      ctx.stroke();
+
+      // Círculo Central
+      ctx.beginPath();
+      ctx.arc(c.width / 2, c.height / 2, 115, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Garrafões Retangulares Oficiais Pintados de Azul Pedrocão
+      const keyW = 340;
+      const keyH = 295;
+
+      // Garrafão Leste (Direita)
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(courtX + courtW - keyW, c.height / 2 - keyH / 2, keyW, keyH);
+      ctx.strokeRect(courtX + courtW - keyW, c.height / 2 - keyH / 2, keyW, keyH);
+
+      // Garrafão Oeste (Esquerda)
+      ctx.fillRect(courtX, c.height / 2 - keyH / 2, keyW, keyH);
+      ctx.strokeRect(courtX, c.height / 2 - keyH / 2, keyW, keyH);
+
+      // Círculos de Lance Livre
+      ctx.beginPath();
+      ctx.arc(courtX + keyW, c.height / 2, 105, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(courtX + courtW - keyW, c.height / 2, 105, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Arcos de 3 Pontos (6.75m)
+      ctx.beginPath();
+      ctx.arc(courtX + 85, c.height / 2, 415, -Math.PI / 2.32, Math.PI / 2.32);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(courtX + courtW - 85, c.height / 2, 415, Math.PI - Math.PI / 2.32, Math.PI + Math.PI / 2.32);
+      ctx.stroke();
+
+      // Logo Central: SESI FRANCA
+      ctx.save();
+      ctx.translate(c.width / 2, c.height / 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 36px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SESI FRANCA', 0, -18);
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 24px "Space Grotesk", sans-serif';
+      ctx.fillText('BASQUETE', 0, 22);
+      ctx.restore();
+
+      // Letreiro "F R A N C A" nas cabeceiras (como na foto)
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 48px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      ctx.save();
+      ctx.translate(68, c.height / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('F R A N C A', 0, 0);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(c.width - 68, c.height / 2);
+      ctx.rotate(Math.PI / 2);
+      ctx.fillText('F R A N C A', 0, 0);
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      return tex;
+    }
+
+    const courtTexture = createCourtTexture();
+
+    const courtPlaneGeo = new THREE.PlaneGeometry(33.5, 19.8);
+    const courtMat = new THREE.MeshStandardMaterial({
+      map: courtTexture,
+      roughness: 0.35,
+      metalness: 0.05
+    });
+
+    const courtMesh = new THREE.Mesh(courtPlaneGeo, courtMat);
+    courtMesh.rotation.x = -Math.PI / 2;
+    courtMesh.receiveShadow = true;
+    scene.add(courtMesh);
+
+    // Piso de Concreto em torno da quadra
+    const concreteFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(90, 80),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 })
+    );
+    concreteFloor.position.y = -0.04;
+    concreteFloor.rotation.x = -Math.PI / 2;
+    concreteFloor.receiveShadow = true;
+    scene.add(concreteFloor);
+
+    // =========================================================================
+    // 4. TABELAS DE BASQUETE PROFISSIONAIS
+    // =========================================================================
+    function createHoop(xPos, rotY) {
+      const group = new THREE.Group();
+
+      // Base acolchoada
+      const baseMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(1.6, 1.4, 2.4),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 })
+      );
+      baseMesh.position.set(0, 0.7, 1.4);
+      baseMesh.castShadow = true;
+      group.add(baseMesh);
+
+      // Braço de aço azul
+      const armMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(0.22, 0.22, 3.4),
+        new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.8, roughness: 0.25 })
+      );
+      armMesh.position.set(0, 2.4, 0.3);
+      armMesh.rotation.x = 0.52;
+      armMesh.castShadow = true;
+      group.add(armMesh);
+
+      // Tabela de vidro acrílico
+      const glassMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(2.0, 1.25, 0.05),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.6,
+          roughness: 0.1,
+          transmission: 0.9,
+          ior: 1.5
+        })
+      );
+      glassMesh.position.set(0, 3.05, -1.15);
+      glassMesh.castShadow = true;
+      group.add(glassMesh);
+
+      // Retângulo de mira
+      const targetMesh = new THREE.Mesh(
+        new THREE.RingGeometry(0.24, 0.28, 4),
+        new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide })
+      );
+      targetMesh.position.set(0, 2.95, -1.12);
+      group.add(targetMesh);
+
+      // Aro Laranja Oficial
+      const rimMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(0.32, 0.024, 16, 24),
+        new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.85, roughness: 0.2 })
+      );
+      rimMesh.rotation.x = Math.PI / 2;
+      rimMesh.position.set(0, 2.85, -0.72);
+      rimMesh.castShadow = true;
+      group.add(rimMesh);
+
+      group.position.set(xPos, 0, 0);
+      group.rotation.y = rotY;
+      scene.add(group);
+    }
+
+    createHoop(14.5, -Math.PI / 2);
+    createHoop(-14.5, Math.PI / 2);
+
+    // =========================================================================
+    // 5. PLACAS PUBLICITÁRIAS / LED AO REDOR DA QUADRA
+    // =========================================================================
+    function createLedBanner(x, z, length, rotY, text) {
+      const geo = new THREE.BoxGeometry(length, 0.85, 0.15);
+
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(10, 10, c.width - 20, c.height - 20);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 36px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, c.width / 2, c.height / 2);
+
+      const tex = new THREE.CanvasTexture(c);
+      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.3 }));
+      mesh.position.set(x, 0.425, z);
+      mesh.rotation.y = rotY;
+      mesh.castShadow = true;
+      scene.add(mesh);
+    }
+
+    createLedBanner(0, 10.4, 28, 0, 'UNIMED FRANCA • FREEWAY');
+    createLedBanner(0, -10.4, 28, Math.PI, 'UNI-FACEF • FEAC FRANCA');
+    createLedBanner(17.4, 0, 16.5, -Math.PI / 2, 'SESI FRANCA BASQUETE');
+    createLedBanner(-17.4, 0, 16.5, Math.PI / 2, 'POLIESPORTIVO PEDROCÃO');
+
+    // =========================================================================
+    // 6. A CONCHA FECHADA E CONTÍNUA DAS ARQUIBANCADAS DO PEDROCÃO
+    // =========================================================================
+    // Cores fiéis da foto: 90% Azul Royal Oficial e escadas em amarelo vibrante
+    const blueBleacherMat = new THREE.MeshStandardMaterial({
+      color: 0x1d4ed8, // Azul royal autêntico das arquibancadas
+      roughness: 0.65,
+      metalness: 0.05
+    });
+
+    const yellowStairsMat = new THREE.MeshStandardMaterial({
+      color: 0xfacc15, // Amarelo vibrante das escadarias de acesso
+      roughness: 0.55,
+      metalness: 0.05
+    });
+
+    const railingMat = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0, // Tubos metálicos cinzas dos corrimãos
+      roughness: 0.25,
+      metalness: 0.85
+    });
+
+    const wallMat = new THREE.MeshStandardMaterial({
+      color: 0x64748b, // Paredes superiores de concreto
+      roughness: 0.8
+    });
+
+    const clickableSeats = [];
+
+    // Constrói uma seção reta com escadas amarelas e cadeiras
+    function buildStraightSection(params) {
+      const { centerX, centerZ, width, depth, rows, baseHeight, stepHeight, rotY, sectorName } = params;
+      const group = new THREE.Group();
+      const stepDepth = depth / rows;
+
+      // Posição das escadarias amarelas (apenas 2 passagens estreitas de 1.4m!)
+      const stairWidth = 1.4;
+      const stairPositions = [-width * 0.28, width * 0.28];
+
+      for (let r = 0; r < rows; r++) {
+        const y = baseHeight + r * stepHeight;
+        const z = r * stepDepth;
+
+        // 1. Degrau Principal AZUL (cobre 90% da largura!)
+        const stepMesh = new THREE.Mesh(new THREE.BoxGeometry(width, stepHeight, stepDepth), blueBleacherMat);
+        stepMesh.position.set(0, y + stepHeight / 2, z);
+        stepMesh.receiveShadow = true;
+        stepMesh.castShadow = true;
+        group.add(stepMesh);
+
+        // 2. Escadarias amarelas estreitas (cortando o degrau apenas nas passagens)
+        stairPositions.forEach(stairX => {
+          const stairMesh = new THREE.Mesh(new THREE.BoxGeometry(stairWidth, stepHeight + 0.015, stepDepth + 0.015), yellowStairsMat);
+          stairMesh.position.set(stairX, y + stepHeight / 2, z);
+          stairMesh.receiveShadow = true;
+          group.add(stairMesh);
+        });
+
+        // 3. Corrimãos Metálicos Duplos (em fileiras chave e na borda superior)
+        if (r === 0 || r === 5 || r === 10 || r === rows - 1) {
+          const railTop = new THREE.Mesh(new THREE.BoxGeometry(width, 0.05, 0.05), railingMat);
+          railTop.position.set(0, y + stepHeight + 0.82, z + stepDepth / 2);
+          group.add(railTop);
+
+          const railMid = railTop.clone();
+          railMid.position.y -= 0.35;
+          group.add(railMid);
+
+          for (let px = -width / 2 + 1; px <= width / 2 - 1; px += 3.5) {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.82, 8), railingMat);
+            post.position.set(px, y + stepHeight + 0.41, z + stepDepth / 2);
+            group.add(post);
+          }
+        }
+
+        // 4. Cadeiras Individuais Clicáveis
+        const seatsInRow = 16;
+        for (let s = 0; s < seatsInRow; s++) {
+          const seatX = -width / 2 + 1.8 + (s * (width - 3.6) / (seatsInRow - 1));
+
+          // Não coloca cadeira na escada amarela
+          let inStair = false;
+          stairPositions.forEach(stairX => {
+            if (Math.abs(seatX - stairX) < stairWidth / 2 + 0.25) inStair = true;
+          });
+          if (inStair) continue;
+
+          // Cadeira em Azul Escuro Anatômica
+          const seatGroup = new THREE.Group();
+          const base = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.08, 0.5), new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.55 }));
+          base.position.set(0, 0.18, 0);
+          seatGroup.add(base);
+
+          const back = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.45, 0.08), new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.55 }));
+          back.position.set(0, 0.42, 0.2);
+          back.rotation.x = -0.12;
+          seatGroup.add(back);
+
+          seatGroup.position.set(seatX, y + stepHeight, z);
+          group.add(seatGroup);
+
+          base.userData = {
+            isSeat: true,
+            sector: sectorName,
+            row: r + 1,
+            seatNumber: s + 1,
+            price: r < 4 ? 'R$ 75,00' : (r < 9 ? 'R$ 50,00' : 'R$ 35,00'),
+            rootGroup: seatGroup,
+            worldPos: new THREE.Vector3()
+          };
+          clickableSeats.push(base);
+        }
+      }
+
+      // Parede Superior de Fechamento Traseira da Seção
+      const wallH = 4.5;
+      const wall = new THREE.Mesh(
+        new THREE.BoxGeometry(width, wallH, 0.4),
+        wallMat
+      );
+      wall.position.set(0, baseHeight + rows * stepHeight + wallH / 2, depth);
+      group.add(wall);
+
+      group.position.set(centerX, 0, centerZ);
+      group.rotation.y = rotY;
+      scene.add(group);
+    }
+
+    // Constrói os 4 Cantos Angulados em 45 Graus (Conecta as laterais aos fundos, fechando a arena!)
+    function buildCornerSection(cornerX, cornerZ, rotY, sectorName) {
+      const group = new THREE.Group();
+      const rows = 14;
+      const stepHeight = 0.55;
+      const stepDepth = 1.05;
+
+      for (let r = 0; r < rows; r++) {
+        const y = 0.4 + r * stepHeight;
+        const z = r * stepDepth;
+        const cornerW = 12.0 - (r * 0.4); // Afunila suavemente acompanhando a concha
+
+        const stepMesh = new THREE.Mesh(new THREE.BoxGeometry(cornerW, stepHeight, stepDepth), blueBleacherMat);
+        stepMesh.position.set(0, y + stepHeight / 2, z);
+        stepMesh.receiveShadow = true;
+        group.add(stepMesh);
+
+        // Cadeiras do canto
+        for (let s = -cornerW / 2 + 1; s <= cornerW / 2 - 1; s += 1.8) {
+          const seatGroup = new THREE.Group();
+          const base = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.08, 0.48), new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.55 }));
+          base.position.set(0, 0.18, 0);
+          seatGroup.add(base);
+
+          const back = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.42, 0.08), new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.55 }));
+          back.position.set(0, 0.4, 0.18);
+          seatGroup.add(back);
+
+          seatGroup.position.set(s, y + stepHeight, z);
+          group.add(seatGroup);
+
+          base.userData = {
+            isSeat: true,
+            sector: sectorName,
+            row: r + 1,
+            seatNumber: Math.round(s + 10),
+            price: 'R$ 45,00',
+            rootGroup: seatGroup,
+            worldPos: new THREE.Vector3()
+          };
+          clickableSeats.push(base);
+        }
+      }
+
+      group.position.set(cornerX, 0, cornerZ);
+      group.rotation.y = rotY;
+      scene.add(group);
+    }
+
+    // 1. Laterais Principais
+    buildStraightSection({
+      centerX: 0, centerZ: 11.8,
+      width: 36, depth: 15.5, rows: 14,
+      baseHeight: 0.4, stepHeight: 0.55,
+      rotY: 0,
+      sectorName: "Arquibancada Lateral Sul (Foto)"
+    });
+
+    buildStraightSection({
+      centerX: 0, centerZ: -11.8,
+      width: 36, depth: 15.5, rows: 14,
+      baseHeight: 0.4, stepHeight: 0.55,
+      rotY: Math.PI,
+      sectorName: "Arquibancada Lateral Norte"
+    });
+
+    // 2. Fundos de Cesta
+    buildStraightSection({
+      centerX: 18.5, centerZ: 0,
+      width: 20, depth: 14.0, rows: 14,
+      baseHeight: 0.4, stepHeight: 0.55,
+      rotY: -Math.PI / 2,
+      sectorName: "Fundo de Cesta Leste"
+    });
+
+    buildStraightSection({
+      centerX: -18.5, centerZ: 0,
+      width: 20, depth: 14.0, rows: 14,
+      baseHeight: 0.4, stepHeight: 0.55,
+      rotY: Math.PI / 2,
+      sectorName: "Fundo de Cesta Oeste"
+    });
+
+    // 3. Quatro Cantos a 45 Graus (Fechamento da Arena)
+    buildCornerSection(20.5, 12.0, -Math.PI / 4, "Canto Sudeste");
+    buildCornerSection(-20.5, 12.0, Math.PI / 4, "Canto Sudoeste");
+    buildCornerSection(20.5, -12.0, -3 * Math.PI / 4, "Canto Nordeste");
+    buildCornerSection(-20.5, -12.0, 3 * Math.PI / 4, "Canto Noroeste");
+
+    // =========================================================================
+    // 7. ESTRUTURA DO TETO (TRELIÇA AZUL ESPACIAL DO PEDROCÃO)
+    // =========================================================================
+    const roofGroup = new THREE.Group();
+    const trussMat = new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      metalness: 0.75,
+      roughness: 0.35
+    });
+
+    // Arcos estruturais de sustentação
+    for (let x = -28; x <= 28; x += 7) {
+      const arch = new THREE.Mesh(
+        new THREE.TorusGeometry(36, 0.24, 8, 32, Math.PI),
+        trussMat
+      );
+      arch.position.set(x, 15.5, 0);
+      arch.rotation.y = Math.PI / 2;
+      roofGroup.add(arch);
+    }
+
+    // Longarinas longitudinais
+    for (let y = 20; y <= 32; y += 4) {
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.18, 62, 8),
+        trussMat
+      );
+      beam.position.set(0, y, 0);
+      beam.rotation.z = Math.PI / 2;
+      roofGroup.add(beam);
+    }
+    scene.add(roofGroup);
+
+    // Atualiza posições mundiais para o Raycaster
+    scene.updateMatrixWorld(true);
+    clickableSeats.forEach(sc => {
+      sc.getWorldPosition(sc.userData.worldPos);
+    });
+
+    // =========================================================================
+    // 8. INTERAÇÃO, RAYCASTING E MODO VIRTUAL SIGHTLINE (POV)
+    // =========================================================================
+    let isPOV = false;
+    let selectedSeat = null;
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+
+    function updateSeatInspector(data) {
+      document.getElementById('uiSectorTag').innerText = data.sector.toUpperCase();
+      document.getElementById('uiSeatTitle').innerText = `${data.sector.split(' ')[0]} • Fileira ${data.row} • Cadeira ${data.seatNumber}`;
+      document.getElementById('uiPrice').innerText = data.price;
+
+      const distBasket = data.worldPos.distanceTo(new THREE.Vector3(14, 3, 0));
+      document.getElementById('uiDistBasket').innerText = `${distBasket.toFixed(1)} m`;
+      document.getElementById('uiSightline').innerText = data.worldPos.y > 5 ? '100% Panorâmica' : '100% Quadra Próxima';
+      document.getElementById('uiSeatDesc').innerText = `Visão calibrada da Cadeira ${data.seatNumber} da Fileira ${data.row}. Visão desobstruída da quadra e da tabela.`;
+    }
+
+    function flyToSeat(seatMesh) {
+      selectedSeat = seatMesh;
+      const data = seatMesh.userData;
+      const seatPos = data.worldPos;
+
+      // Reseta cor de cadeiras anteriores
+      clickableSeats.forEach(s => {
+        if (s.material) s.material.color.setHex(0x1e3a8a);
+      });
+
+      // Destaca a cadeira clicada em Amarelo Ouro
+      seatMesh.material.color.setHex(0xfacc15);
+
+      updateSeatInspector(data);
+
+      // Posição dos olhos da pessoa sentada (1.18m acima do assento)
+      const eyePos = new THREE.Vector3(seatPos.x, seatPos.y + 1.18, seatPos.z);
+      const lookTarget = new THREE.Vector3(0, 1.4, 0); // Olha para o centro da quadra
+
+      // Animação suave com Tween.js
+      new TWEEN.Tween(camera.position)
+        .to({ x: eyePos.x, y: eyePos.y, z: eyePos.z }, 1400)
+        .easing(TWEEN.Easing.Cubic.InOut)
+        .start();
+
+      new TWEEN.Tween(controls.target)
+        .to({ x: lookTarget.x, y: lookTarget.y, z: lookTarget.z }, 1400)
+        .easing(TWEEN.Easing.Cubic.InOut)
+        .onComplete(() => {
+          isPOV = true;
+          document.getElementById('povBanner').style.display = 'block';
+          document.getElementById('btnPovAction').innerHTML = '<span>Sair da Cadeira (Voltar)</span> <span>↩</span>';
+          controls.minDistance = 0.1;
+          controls.maxDistance = 6.0;
+        })
+        .start();
+    }
+
+    function handlePovToggle() {
+      if (isPOV) {
+        setPreset('photo');
+      } else if (selectedSeat) {
+        flyToSeat(selectedSeat);
+      } else {
+        const sample = clickableSeats[Math.floor(clickableSeats.length / 2)];
+        if (sample) flyToSeat(sample);
+      }
+    }
+
+    function setPreset(key) {
+      const p = presets[key];
+      if (!p) return;
+
+      isPOV = false;
+      document.getElementById('povBanner').style.display = 'none';
+      document.getElementById('btnPovAction').innerHTML = '<span>Sentar nesta Cadeira (POV 360°)</span> <span>➔</span>';
+      controls.minDistance = 1.0;
+      controls.maxDistance = 120;
+
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      if (key === 'photo') document.getElementById('btnPhoto').classList.add('active');
+      if (key === 'macro') document.getElementById('btnMacro').classList.add('active');
+      if (key === 'courtside') document.getElementById('btnCourtside').classList.add('active');
+      if (key === 'basket') document.getElementById('btnBasket').classList.add('active');
+
+      new TWEEN.Tween(camera.position)
+        .to({ x: p.pos.x, y: p.pos.y, z: p.pos.z }, 1300)
+        .easing(TWEEN.Easing.Cubic.InOut)
+        .start();
+
+      new TWEEN.Tween(controls.target)
+        .to({ x: p.target.x, y: p.target.y, z: p.target.z }, 1300)
+        .easing(TWEEN.Easing.Cubic.InOut)
+        .start();
+    }
+
+    // Clique na Cadeira
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.hud-header') || e.target.closest('.seat-inspector')) return;
+
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(clickableSeats);
+
+      if (hits.length > 0) {
+        flyToSeat(hits[0].object);
+      }
+    });
+
+    // Responsividade
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Loop 60 FPS
+    function animate() {
+      requestAnimationFrame(animate);
+      TWEEN.update();
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

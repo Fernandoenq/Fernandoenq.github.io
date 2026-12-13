@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FF Enterprise B2B Console — AI Sales Copilot, 3D CPQ &amp; Automated Contracts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; max-width: 100%; overflow-x: clip;
+      background: #080B12; color: #F1F5F9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .topbar {
+      background: #0D121D; border-bottom: 1px solid #1E293B;
+      padding: 14px 26px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .topbar a { color: #38BDF8; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .pill-ok {
+      padding: 5px 11px; border-radius: 6px;
+      background: rgba(34, 197, 139, 0.14); border: 1px solid rgba(34, 197, 139, 0.4);
+      color: #22C58B; font-size: 11.5px; font-weight: 700;
+    }
+    .shell {
+      max-width: 1280px; margin: 24px auto; padding: 0 22px 36px;
+      display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 22px;
+    }
+    .card {
+      background: #0F1522; border: 1px solid #1E293B; border-radius: 14px; padding: 22px;
+    }
+    .sec-lbl {
+      font-size: 11.5px; font-weight: 700; color: #64748B; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .scenario-btns { display: grid; gap: 8px; margin-bottom: 20px; }
+    .sc-btn {
+      padding: 12px 14px; border-radius: 10px; border: 1px solid #1E293B;
+      background: #0A0E17; color: #CBD5E1; font-family: inherit; font-size: 13px; font-weight: 700;
+      text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .sc-btn.active { background: #172554; border-color: #3B82F6; color: #FFFFFF; }
+    .chat-box {
+      background: #090D15; border: 1px solid #1E293B; border-radius: 12px; padding: 14px;
+      display: grid; gap: 10px; font-size: 13px;
+    }
+    .msg-in {
+      background: #161E2E; padding: 10px 12px; border-radius: 10px 10px 10px 2px; color: #E2E8F0;
+    }
+    .msg-ai {
+      background: rgba(37, 99, 235, 0.18); border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 10px 12px; border-radius: 10px 10px 2px 10px; color: #DBEAFE;
+    }
+    .right-col { display: grid; gap: 20px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi { background: #0F1522; border: 1px solid #1E293B; border-radius: 12px; padding: 16px; }
+    .kpi span { display: block; font-size: 12px; color: #94A3B8; margin-bottom: 4px; }
+    .kpi strong { font-size: 22px; font-weight: 800; color: #FFF; }
+    .split-doc {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px;
+    }
+    .a4-preview {
+      background: #F8FAFC; color: #0F172A; border-radius: 10px; padding: 22px;
+      font-size: 12.5px; line-height: 1.55;
+    }
+    .a4-head {
+      display: flex; justify-content: space-between; border-bottom: 2px solid #0F172A;
+      padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .line-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+    .line-table th, .line-table td { padding: 7px 6px; border-bottom: 1px solid #CBD5E1; text-align: left; }
+    .pipeline-log {
+      background: #090D15; border: 1px solid #1E293B; border-radius: 10px; padding: 16px;
+      font-size: 12px; color: #94A3B8; display: grid; gap: 9px; align-content: start;
+    }
+    .log-row { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid #151D2E; }
+    @media (max-width: 980px) {
+      .shell, .split-doc { grid-template-columns: minmax(0, 1fr); }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <a href="../../" class="mono">← Fernando Filho Studio</a>
+      <strong style="font-size:14px;">FF Enterprise B2B Architecture — AI Copilot, Visual CPQ &amp; Automated Legal Contracts</strong>
+    </div>
+    <span class="pill-ok mono">FastAPI · Next.js · PostgreSQL · 274 Pytest Passing</span>
+  </header>
+
+  <main class="shell">
+    <aside class="card">
+      <div class="sec-lbl mono">1. Select B2B Automation Scenario</div>
+      <div class="scenario-btns">
+        <button type="button" class="sc-btn active" data-sc="industrial">
+          <span>Industrial Modular 3D Quote</span>
+          <span class="mono" style="color:#38BDF8;">€ 24,800</span>
+        </button>
+        <button type="button" class="sc-btn" data-sc="remodeling">
+          <span>US Contractor / Remodeling Estimate</span>
+          <span class="mono" style="color:#22C58B;">$ 16,450</span>
+        </button>
+        <button type="button" class="sc-btn" data-sc="saas">
+          <span>Brazil B2B Equipment + Asaas Pix</span>
+          <span class="mono" style="color:#60A5FA;">R$ 48.900</span>
+        </button>
+      </div>
+
+      <div class="sec-lbl mono">2. Live AI WhatsApp / Email Qualifier</div>
+      <div class="chat-box" id="chat-box"></div>
+    </aside>
+
+    <section class="right-col">
+      <div class="kpis">
+        <div class="kpi"><span>Quote Generation Time</span><strong class="mono" style="color:#22C58B;">1.4 sec</strong></div>
+        <div class="kpi"><span>Manual Hours Saved</span><strong class="mono">~5.2 h/day</strong></div>
+        <div class="kpi"><span>3D GLB Asset Capacity</span><strong class="mono">250 MB</strong></div>
+        <div class="kpi"><span>Automated Test Suite</span><strong class="mono" style="color:#38BDF8;">274 / 274</strong></div>
+      </div>
+
+      <div class="card split-doc">
+        <div>
+          <div class="sec-lbl mono">Auto-Generated Paginated A4 Proposal &amp; Contract</div>
+          <div class="a4-preview" id="a4-box"></div>
+        </div>
+        <div>
+          <div class="sec-lbl mono">Backend Execution Trace (FastAPI + Webhooks)</div>
+          <div class="pipeline-log mono" id="log-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var SCENARIOS = {
+        industrial: {
+          inMsg: "Buyer (WhatsApp/Email): 'We need a 12x6m modular aluminum structure with acoustic glazing and delivery to Porto.'",
+          aiMsg: "AI Sales Agent: Validated engineering rules (span <= 14m OK), generated 3D BOM + EUR SEPA Reverse-Charge Contract #2026-884. Ready for 1-click owner approval.",
+          client: "Tâmega Industrial Systems, Lda. (NIF PT509******)",
+          currency: "EUR · IBAN SEPA (Art. 6 CIVA Reverse Charge)",
+          lines: [
+            ["Modular Structural Frame 12.0 × 6.0 m", "€ 14,900"],
+            ["Double Acoustic Low-E Glazing Kit (42 dB)", "€ 6,800"],
+            ["Factory Pre-Assembly & Logistics", "€ 3,100"]
+          ],
+          total: "€ 24,800",
+          milestone: "50% Kickoff (€ 12,400) · 50% Pre-Shipment"
+        },
+        remodeling: {
+          inMsg: "Homeowner (Orlando, FL): 'Looking for full kitchen + 680 sq.ft porcelain flooring remodel in Windermere. Can we get an estimate?'",
+          aiMsg: "AI Sales Agent: Calculated material waste factor (+10%), labor schedule (9 days), and generated USD Proposal + Stripe/ACH 50/50 milestone link.",
+          client: "Windermere Residential Project — Orlando, FL",
+          currency: "USD · ACH / Card Milestone Invoice",
+          lines: [
+            ["680 sq.ft Large-Format Porcelain + Subfloor Prep", "$ 6,950"],
+            ["Custom Shaker Cabinetry & Quartz Countertop", "$ 7,400"],
+            ["Licensed Installation & Final Inspection", "$ 2,100"]
+          ],
+          total: "$ 16,450",
+          milestone: "50% Deposit ($ 8,225) · 50% on Walkthrough Approval"
+        },
+        saas: {
+          inMsg: "Cliente PJ (WhatsApp): 'Preciso do orçamento do conjunto modular 3D completo com instalação em SP e link de pagamento.'",
+          aiMsg: "Agente Comercial IA: Catálogo 3D validado, margem fabril calculada, Contrato Jurídico A4 paginado e cobrança Asaas Pix/Boleto gerada.",
+          client: "Horizonte Engenharia & Parques LTDA",
+          currency: "BRL · Cobrança Integrada Asaas 360° (Pix / NFS-e)",
+          lines: [
+            ["Conjunto Estrutural 3D Homologado ABNT", "R$ 34.500"],
+            ["Piso de Absorção de Impacto 64 m²", "R$ 9.800"],
+            ["Frete Dedicado & Montagem Técnica SP", "R$ 4.600"]
+          ],
+          total: "R$ 48.900",
+          milestone: "50% Sinal Pix (R$ 24.450) · 50% na Entrega Técnica"
+        }
+      };
+
+      function render(key) {
+        var s = SCENARIOS[key];
+        document.getElementById("chat-box").innerHTML =
+          '<div class="msg-in">' + s.inMsg + '</div>' +
+          '<div class="msg-ai">' + s.aiMsg + '</div>';
+
+        var rows = s.lines.map(function (r) {
+          return "<tr><td>" + r[0] + '</td><td class="mono" style="text-align:right;font-weight:700;">' + r[1] + "</td></tr>";
+        }).join("");
+
+        document.getElementById("a4-box").innerHTML =
+          '<div class="a4-head"><strong>COMMERCIAL PROPOSAL &amp; CONTRACT</strong><span class="mono">#FF-2026</span></div>' +
+          '<p><strong>Client:</strong> ' + s.client + '<br><strong>Settlement:</strong> ' + s.currency + '</p>' +
+          '<table class="line-table"><thead><tr><th>Engineering Scope / Item</th><th style="text-align:right;">Amount</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<div style="display:flex;justify-content:space-between;padding-top:8px;font-size:15px;font-weight:800;"><span>TOTAL CONTRACT</span><span class="mono" style="color:#1D4ED8;">' + s.total + '</span></div>' +
+          '<p style="margin-top:10px;font-size:11.5px;color:#475569;"><strong>Milestones:</strong> ' + s.milestone + '</p>';
+
+        document.getElementById("log-box").innerHTML =
+          '<div class="log-row"><span style="color:#22C58B;">[200 OK] POST /api/cpq/rules</span><span>14 ms</span></div>' +
+          '<div class="log-row"><span style="color:#38BDF8;">[AI-AGENT] Intent + BOM extracted</span><span>310 ms</span></div>' +
+          '<div class="log-row"><span style="color:#22C58B;">[PDF-A4] Legal clauses paginated</span><span>48 ms</span></div>' +
+          '<div class="log-row"><span style="color:#60A5FA;">[GATEWAY] Milestone link armed</span><span>62 ms</span></div>' +
+          '<div class="log-row"><span style="color:#22C58B;">[WHATSAPP] Owner 1-click "Approve" sent</span><span>19 ms</span></div>';
+      }
+
+      document.querySelectorAll("[data-sc]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-sc]").forEach(function (x) { x.classList.toggle("active", x === b); });
+          render(b.getAttribute("data-sc"));
+        });
+      });
+
+      render("industrial");
+    })();
+  </script>
+</body>
+</html>
