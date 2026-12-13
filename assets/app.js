@@ -82,6 +82,25 @@ function renderAll() {
   });
 
   // Nav
+  const studioLang = L === "pt" ? "pt-br" : L.replace("_", "-");
+  const navStudioEl = document.getElementById("nav-studio");
+  if (navStudioEl) {
+    navStudioEl.href = `./studio/?lang=${studioLang}`;
+    navStudioEl.textContent =
+      L === "pt_pt" ? "Estúdio Web & 3D" : L === "es" ? "Estudio Web & 3D" : L === "en" ? "Web & 3D Studio" : "Estúdio Web & 3D";
+  }
+  const heroStudioEl = document.getElementById("hero-studio-btn");
+  if (heroStudioEl) {
+    heroStudioEl.href = `./studio/?lang=${studioLang}`;
+    heroStudioEl.textContent =
+      L === "pt_pt"
+        ? "Contratar Website / Configurador 3D →"
+        : L === "es"
+        ? "Contratar Web / Configurador 3D →"
+        : L === "en"
+        ? "Hire Web & 3D Studio →"
+        : "Contratar Site / Configurador 3D →";
+  }
   setText("nav-software", t.nav.software);
   setText("nav-games", t.nav.games);
   setText("nav-projects", t.nav.projects);
