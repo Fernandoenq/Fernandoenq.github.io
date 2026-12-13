@@ -64,9 +64,12 @@ function setText(id, val) {
   if (el) el.textContent = val;
 }
 
+const resolveAsset = (u) =>
+  u && u.startsWith("./assets/") && window.__ASSET_PREFIX ? window.__ASSET_PREFIX + u.slice(2) : u;
+
 function openLightbox(src, title) {
   const lb = document.getElementById("lightbox");
-  document.getElementById("lb-img").src = src;
+  document.getElementById("lb-img").src = resolveAsset(src);
   document.getElementById("lb-title").textContent = title;
   lb.classList.add("open");
 }
@@ -83,15 +86,16 @@ function renderAll() {
 
   // Nav
   const studioLang = L === "pt" ? "pt-br" : L.replace("_", "-");
+  const studioBase = window.__STUDIO_HOME || "./";
   const navStudioEl = document.getElementById("nav-studio");
   if (navStudioEl) {
-    navStudioEl.href = `./studio/?lang=${studioLang}`;
+    navStudioEl.href = `${studioBase}?lang=${studioLang}`;
     navStudioEl.textContent =
-      L === "pt_pt" ? "Estúdio Web & 3D" : L === "es" ? "Estudio Web & 3D" : L === "en" ? "Web & 3D Studio" : "Estúdio Web & 3D";
+      L === "pt_pt" ? "← Estúdio Principal" : L === "es" ? "← Estudio Principal" : L === "en" ? "← Main Web & 3D Studio" : "← Estúdio Principal";
   }
   const heroStudioEl = document.getElementById("hero-studio-btn");
   if (heroStudioEl) {
-    heroStudioEl.href = `./studio/?lang=${studioLang}`;
+    heroStudioEl.href = `${studioBase}?lang=${studioLang}`;
     heroStudioEl.textContent =
       L === "pt_pt"
         ? "Contratar Website / Configurador 3D →"
@@ -156,7 +160,7 @@ function renderAll() {
       .join("");
     card.innerHTML = `
       <div class="proj-shot">
-        <img src="${p.shot}" alt="${p.title}" loading="eager" />
+        <img src="${resolveAsset(p.shot)}" alt="${p.title}" loading="eager" />
       </div>
       <div class="proj-body">
         <div class="proj-top">
@@ -201,7 +205,7 @@ function renderAll() {
       const tagsHtml = g.tags.map((x) => `<span class="tag">${x}</span>`).join("");
       card.innerHTML = `
         <div class="proj-shot">
-          <img src="${g.shot}" alt="${g.title}" loading="eager" />
+          <img src="${resolveAsset(g.shot)}" alt="${g.title}" loading="eager" />
         </div>
         <div class="proj-body">
           <div class="proj-top">
@@ -228,7 +232,7 @@ function renderAll() {
       : "";
     card.innerHTML = `
       <div class="proj-shot">
-        <img src="${item.shot}" alt="${item.title}" loading="eager" />
+        <img src="${resolveAsset(item.shot)}" alt="${item.title}" loading="eager" />
       </div>
       <div class="proj-body">
         <div class="proj-top">
@@ -258,7 +262,7 @@ function renderAll() {
     (PORTFOLIO_DATA.festivalStrip || []).forEach((ph) => {
       const tile = document.createElement("div");
       tile.className = "photo-tile";
-      tile.innerHTML = `<img src="${ph.src}" alt="${ph.title}" loading="eager" />`;
+      tile.innerHTML = `<img src="${resolveAsset(ph.src)}" alt="${ph.title}" loading="eager" />`;
       tile.addEventListener("click", () => openLightbox(ph.src, ph.title));
       festStrip.appendChild(tile);
     });
@@ -302,7 +306,7 @@ function renderAll() {
         c.photos.forEach((ph) => {
           const th = document.createElement("div");
           th.className = "inline-thumb";
-          th.innerHTML = `<img src="${ph.src}" alt="${ph.title}" style="${ph.pos ? `object-position:${ph.pos}` : ""}" loading="eager" />`;
+          th.innerHTML = `<img src="${resolveAsset(ph.src)}" alt="${ph.title}" style="${ph.pos ? `object-position:${ph.pos}` : ""}" loading="eager" />`;
           th.addEventListener("click", () => openLightbox(ph.src, ph.title));
           strip.appendChild(th);
         });
@@ -344,7 +348,7 @@ function renderAll() {
       c.photos.forEach((ph) => {
         const th = document.createElement("div");
         th.className = "inline-thumb";
-        th.innerHTML = `<img src="${ph.src}" alt="${ph.title}" loading="eager" />`;
+        th.innerHTML = `<img src="${resolveAsset(ph.src)}" alt="${ph.title}" loading="eager" />`;
         th.addEventListener("click", () => openLightbox(ph.src, ph.title));
         strip.appendChild(th);
       });
@@ -380,7 +384,7 @@ function renderAll() {
     (PORTFOLIO_DATA.roboticsGallery || []).forEach((ph) => {
       const tile = document.createElement("div");
       tile.className = "photo-tile";
-      tile.innerHTML = `<img src="${ph.src}" alt="${ph.title}" loading="eager" />`;
+      tile.innerHTML = `<img src="${resolveAsset(ph.src)}" alt="${ph.title}" loading="eager" />`;
       tile.addEventListener("click", () => openLightbox(ph.src, ph.title));
       robGrid.appendChild(tile);
     });

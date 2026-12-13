@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fernando Filho — Acervo Completo de Engenharia, Cloud, Games &amp; Robótica</title>
+  <meta name="description" content="Portfólio completo de engenharia de Fernando Almeida da Silva Filho: softwares open-source em Rust (~6 MB), motores CAD 3D WebGL, jogos e engines na Unity Asset Store, plataformas B2B em nuvem, liderança DevOps em megaeventos (Rock in Rio, Lollapalooza, The Town), BTG Pactual e Campeão Nacional da OBR." />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta name="theme-color" content="#080b12" />
+  <meta property="og:title" content="Fernando Filho — Systems, Cloud, Games &amp; Real-Time 3D Archive" />
+  <meta property="og:description" content="Native Rust desktop software, Zero-DLL 3D WebGL CAD studios, commercial Unity engines, B2B cloud platforms &amp; mega-festival architectures." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fernandoenq.github.io/engineering/" />
+  <meta property="og:image" content="https://fernandoenq.github.io/assets/share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <script>
+    window.__ASSET_PREFIX = "../";
+    window.__STUDIO_HOME = "../";
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark">FF</span>
+        <span>Fernando Filho</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../" id="nav-studio" style="color:#38bdf8;font-weight:700;">← Estúdio Principal</a>
+        <a href="#software" id="nav-software">Open Source</a>
+        <a href="#games" id="nav-games">Games &amp; Unity</a>
+        <a href="#projects" id="nav-projects">Projetos &amp; Festivais</a>
+        <a href="#career" id="nav-career">Carreira</a>
+        <a href="#robotics" id="nav-robotics">Robótica &amp; Formação</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language Selector">
+          <button class="lang-btn active" data-lang="pt" type="button" title="Português (Brasil)">PT-BR</button>
+          <button class="lang-btn" data-lang="pt_pt" type="button" title="Português (Portugal)">PT-PT</button>
+          <button class="lang-btn" data-lang="es" type="button" title="Español (España)">ES</button>
+          <button class="lang-btn" data-lang="en" type="button" title="English">EN</button>
+        </div>
+        <a class="nav-cta" id="nav-gh" href="https://github.com/Fernandoenq" target="_blank" rel="noopener">github.com/Fernandoenq →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-author enter-1">
+            <div class="hero-avatar" id="hero-avatar-box">
+              <img src="../assets/photos/profile.jpg" alt="Fernando Almeida da Silva Filho" />
+            </div>
+            <div class="hero-author-meta">
+              <strong>Fernando Almeida da Silva Filho</strong>
+              <span id="hero-loc">Franca &amp; São Paulo, SP — Brasil · B2B / PJ &amp; Open Source</span>
+            </div>
+          </div>
+          <div class="status-pill enter-1">
+            <span class="status-dot"></span>
+            <span id="hero-pill">ENGENHARIA DE SISTEMAS · ARQUITETURA CLOUD · 3D, GAMES &amp; IOT</span>
+          </div>
+          <h1 class="enter-1" id="hero-h1">
+            Software nativo, plataformas B2B em nuvem &amp; <span>motores 3D e jogos em tempo real.</span>
+          </h1>
+          <p class="hero-lead enter-2" id="hero-lead">
+            Arquiteto de Software, ex-DevOps Tech Lead em megaeventos (Rock in Rio, Lollapalooza, The Town), Publisher na Unity Asset Store, ex-BTG Pactual e Campeão Nacional da Olimpíada Brasileira de Robótica (OBR).
+          </p>
+          <div class="btn-row enter-2">
+            <a class="btn btn-primary" id="hero-studio-btn" href="../">
+              Contratar Site / Configurador 3D →
+            </a>
+            <a class="btn btn-ghost" id="hero-cta1" href="https://fernandoenq.github.io/skape/" target="_blank" rel="noopener">
+              🌐 Abrir Skape 3D WebGL Studio →
+            </a>
+            <a class="btn btn-ghost" id="hero-cta2" href="#games">
+              Explorar Jogos &amp; Sistemas
+            </a>
+          </div>
+          <div class="metrics-bar enter-3" id="hero-metrics"></div>
+        </div>
+
+        <div class="stage-card enter-3">
+          <div class="stage-bar">
+            <div class="dots">
+              <i style="background:#ef4444"></i>
+              <i style="background:#f59e0b"></i>
+              <i style="background:#10b981"></i>
+            </div>
+            <div class="stage-tabs" id="stage-tabs"></div>
+          </div>
+          <canvas id="brep-canvas" width="520" height="350" aria-label="Interactive 3D Viewport"></canvas>
+          <div class="stage-foot">
+            <span id="stage-drag">Arraste para orbitar o modelo 3D</span>
+            <span id="fps-readout" style="color:#34d399;">60 FPS · Geometria Interativa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="software">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" id="sw-eyebrow">Softwares Open-Source em Produção</div>
+            <h2 id="sw-title">Suíte Flagship de Sistemas &amp; 3D (v1.0.0)</h2>
+          </div>
+          <p class="sec-sub" id="sw-sub"></p>
+        </div>
+        <div class="projects-grid" id="flagships-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" id="gm-eyebrow">Game Development · Unity Asset Store · Arte 3D</div>
+            <h2 id="gm-title">Jogos Autorais, Engines Comerciais &amp; Modelagem 3D</h2>
+          </div>
+          <p class="sec-sub" id="gm-sub"></p>
+        </div>
+
+        <div class="filter-bar" id="games-filters"></div>
+        <div class="games-visual-grid" id="games-visual-grid"></div>
+
+        <div class="sub-divider">
+          <h3 id="gm-indie-heading">Jogos Publicados no itch.io, Google Play &amp; Acervo 3D</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="act-link act-secondary" href="https://ferdnando.itch.io/" target="_blank" rel="noopener">itch.io Hub →</a>
+            <a class="act-link act-secondary" href="https://sketchfab.com/fernandoasfilho74" target="_blank" rel="noopener">Sketchfab (24 3D Models) →</a>
+            <a class="act-link act-secondary" href="https://www.artstation.com/ferdinandofilho" target="_blank" rel="noopener">ArtStation →</a>
+          </div>
+        </div>
+        <div class="games-visual-grid" id="indie-3d-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" id="pr-eyebrow">Engenharia B2B, IA Generativa, IoT &amp; Megaeventos</div>
+            <h2 id="pr-title">Plataformas Corporativas &amp; Ativações em Festivais</h2>
+          </div>
+          <p class="sec-sub" id="pr-sub"></p>
+        </div>
+
+        <div class="photo-strip-4" id="festival-photos-strip"></div>
+        <div class="filter-bar" id="projects-filters"></div>
+        <div class="cases-grid" id="cases-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="career">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" id="ca-eyebrow">Trajetória Profissional</div>
+            <h2 id="ca-title">Experiência &amp; Liderança Técnica</h2>
+          </div>
+          <p class="sec-sub" id="ca-sub"></p>
+        </div>
+
+        <div class="timeline" id="career-timeline"></div>
+      </div>
+    </section>
+
+    <section class="section" id="robotics">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" id="rb-eyebrow">Origens na Engenharia, Academia &amp; Stack Completa</div>
+            <h2 id="rb-title">Robótica Competitiva, Formação &amp; Domínios Técnicos</h2>
+          </div>
+          <p class="sec-sub" id="rb-sub"></p>
+        </div>
+
+        <div class="cred-grid">
+          <article class="cred-box">
+            <span class="trophy-badge" id="rob-badge"></span>
+            <h3 id="rob-h3"></h3>
+            <p id="rob-p1"></p>
+            <p id="rob-p2"></p>
+            <div class="mini-steps" id="rob-steps"></div>
+          </article>
+
+          <article class="cred-box">
+            <span class="trophy-badge" style="color:#22d3ee;border-color:rgba(34,211,238,0.45);background:rgba(34,211,238,0.12);" id="edu-badge"></span>
+            <h3 id="edu-h3"></h3>
+            <p id="edu-p1"></p>
+            <p id="edu-p2"></p>
+            <div class="mini-steps" id="edu-steps"></div>
+          </article>
+        </div>
+
+        <div class="sub-divider" style="margin-top:6px;margin-bottom:18px;">
+          <h3 id="rob-gallery-heading">Troféus, Robô de Resgate Fran Robots &amp; Pódio Nacional (OBR 2019)</h3>
+        </div>
+        <div class="photo-grid-6" id="robotics-photos-grid"></div>
+
+        <div class="pillars-grid" id="pillars-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="b2b-trust">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow" id="tr-eyebrow">Contratação B2B Internacional · Brasil, Portugal &amp; União Europeia</div>
+            <h2 id="tr-title">Como Funciona a Parceria Técnica &amp; Entrega Remota</h2>
+          </div>
+          <p class="sec-sub" id="tr-sub"></p>
+        </div>
+        <div class="pillars-grid" id="trust-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div class="footer-box">
+        <div>
+          <div class="eyebrow" id="ft-eyebrow">Contato &amp; Perfis Oficiais</div>
+          <h2 id="ft-title" style="font-size:24px;font-weight:800;letter-spacing:-0.02em;max-width:34ch;">
+            Disponível para Arquitetura de Software, Projetos 3D &amp; Consultoria PJ
+          </h2>
+        </div>
+        <div class="footer-links">
+          <a class="soc-btn" href="../">Web &amp; 3D Studio</a>
+          <a class="soc-btn" href="https://github.com/Fernandoenq" target="_blank" rel="noopener">GitHub</a>
+          <a class="soc-btn" href="https://www.linkedin.com/in/fernandofilho-9047a21a0/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="soc-btn" href="https://ferdnando.itch.io/" target="_blank" rel="noopener">itch.io Games</a>
+          <a class="soc-btn" href="https://www.artstation.com/ferdinandofilho" target="_blank" rel="noopener">ArtStation 3D</a>
+          <a class="soc-btn" href="https://sketchfab.com/fernandoasfilho74" target="_blank" rel="noopener">Sketchfab (24 Models)</a>
+          <a class="soc-btn" href="mailto:fernandohenriquefilho09@gmail.com">fernandohenriquefilho09@gmail.com</a>
+        </div>
+      </div>
+      <div class="copy-line">
+        <span id="ft-left">© Fernando Almeida da Silva Filho · Engenharia de Sistemas, Cloud &amp; 3D</span>
+        <span id="ft-right">Zero rastreadores externos · Hospedado no GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lb-title">Preview</span>
+        <button class="lightbox-close" id="lb-close" type="button">ESC ✕</button>
+      </div>
+      <img id="lb-img" src="" alt="Full resolution preview" />
+    </div>
+  </div>
+
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

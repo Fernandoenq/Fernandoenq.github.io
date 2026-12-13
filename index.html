@@ -3,263 +3,372 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Fernando Filho — Engenharia de Sistemas, Cloud, Games &amp; 3D</title>
-  <meta name="description" content="Portfólio completo de Fernando Almeida da Silva Filho: softwares open-source em Rust (~6 MB), motores CAD 3D WebGL, jogos e engines na Unity Asset Store, plataformas B2B em nuvem, liderança DevOps em megaeventos (Rock in Rio, Lollapalooza, The Town), BTG Pactual e Campeão Nacional da OBR." />
+  <title>Fernando Filho Studio — Engenharia de Websites (&lt;1s), Shaders &amp; Configuradores 3D</title>
+  <meta name="description" content="Websites comerciais abaixo de 1 segundo, portais multilíngues B2B, plantas CAD 1:50 interativas e configuradores 3D WebGL. Operação no Brasil, EUA, Portugal e Espanha com aprovação 50/50 e zero mensalidade presa." />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="software" />
-  <meta name="theme-color" content="#080b12" />
-  <meta property="og:title" content="Fernando Filho — Systems, Cloud, Games &amp; Real-Time 3D Engineer" />
-  <meta property="og:description" content="Native Rust desktop software, Zero-DLL 3D WebGL CAD studios, commercial Unity engines, B2B cloud platforms &amp; mega-festival architectures." />
+  <meta name="theme-color" content="#07090E" />
+
+  <link rel="alternate" hreflang="pt-BR" href="https://fernandoenq.github.io/?lang=pt-br" />
+  <link rel="alternate" hreflang="pt-PT" href="https://fernandoenq.github.io/?lang=pt-pt" />
+  <link rel="alternate" hreflang="es" href="https://fernandoenq.github.io/?lang=es" />
+  <link rel="alternate" hreflang="en" href="https://fernandoenq.github.io/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://fernandoenq.github.io/?lang=en" />
+
+  <meta property="og:title" content="Fernando Filho Studio — Sub-Second Websites (&lt;1s) &amp; Real-Time 3D Engineering" />
+  <meta property="og:description" content="Custom-engineered websites, 1:50 CAD planners, and 3D WebGL configurators for US, European, and Brazilian companies. 50/50 milestone safety, $0 monthly lock-in." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://fernandoenq.github.io/" />
-  <meta property="og:image" content="https://fernandoenq.github.io/assets/share.png" />
+  <meta property="og:image" content="https://fernandoenq.github.io/studio/shots/og-studio.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="./assets/styles.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./flagship/styles.css" />
+  <script>window.__FLAGSHIP_PREFIX = "./";</script>
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap nav-inner">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- FLOATING DYNAMIC ISLAND HEADER -->
+  <div class="island-wrap">
+    <header class="island-nav">
       <a class="brand" href="#top">
         <span class="brand-mark">FF</span>
-        <span>Fernando Filho</span>
+        <span>Fernando Filho Studio</span>
       </a>
-      <nav class="nav-links">
-        <a href="./studio/" id="nav-studio" style="color:#38bdf8;font-weight:700;">Web &amp; 3D Studio</a>
-        <a href="#software" id="nav-software">Open Source</a>
-        <a href="#games" id="nav-games">Games &amp; Unity</a>
-        <a href="#projects" id="nav-projects">Projetos &amp; Festivais</a>
-        <a href="#career" id="nav-career">Carreira</a>
-        <a href="#robotics" id="nav-robotics">Robótica &amp; Formação</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#globo" id="nav-globe">Operação 4 Países</a>
+        <a href="#workbench" id="nav-wb">Laboratório 3D</a>
+        <a href="#cases" id="nav-cases">Projetos Ao Vivo</a>
+        <a href="#precos" id="nav-pricing">Pacotes &amp; Preços</a>
+        <a href="./engineering/" id="nav-eng">Acervo de Engenharia</a>
       </nav>
+
       <div class="nav-right">
-        <div class="lang-switch" role="group" aria-label="Language Selector">
-          <button class="lang-btn active" data-lang="pt" type="button" title="Português (Brasil)">PT-BR</button>
-          <button class="lang-btn" data-lang="pt_pt" type="button" title="Português (Portugal)">PT-PT</button>
-          <button class="lang-btn" data-lang="es" type="button" title="Español (España)">ES</button>
-          <button class="lang-btn" data-lang="en" type="button" title="English">EN</button>
+        <button type="button" class="cmd-trigger" id="cmd-trigger" title="Command Palette (Ctrl+K)">
+          <span>⌘K</span>
+        </button>
+        <div class="lang-bar" role="group" aria-label="Language selector">
+          <button type="button" class="lang-pill active" data-lang="pt_br" title="Português (Brasil) — R$">PT-BR</button>
+          <button type="button" class="lang-pill" data-lang="pt_pt" title="Português (Portugal) — €">PT-PT</button>
+          <button type="button" class="lang-pill" data-lang="es" title="Español (España) — €">ES</button>
+          <button type="button" class="lang-pill" data-lang="en" title="English (US / Global) — US$">EN</button>
         </div>
-        <a class="nav-cta" id="nav-gh" href="https://github.com/Fernandoenq" target="_blank" rel="noopener">github.com/Fernandoenq →</a>
+        <a href="#contato" class="btn btn-primary btn-sm header-cta" id="header-cta">Pedir Prévia Gratuita</a>
+      </div>
+    </header>
+  </div>
+
+  <main id="main">
+    <!-- CHAPTER 1: CUSTOM GLSL OPTICAL CAUSTICS SHADER HERO -->
+    <section class="hero-sec" id="top">
+      <canvas id="hero-shader-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-content">
+        <div class="hero-grid">
+          <div>
+            <div class="status-badge">
+              <span class="pulse-dot"></span>
+              <span class="mono" id="hero-pill">ESTÚDIO DE ENGENHARIA WEB SUB-SEGUNDO &amp; SISTEMAS 3D</span>
+            </div>
+            <h1 id="hero-h1">
+              Websites que abrem em <em>menos de 1 segundo</em> e configuradores 3D que fecham orçamentos.
+            </h1>
+            <p class="hero-lead" id="hero-lead">
+              Construídos do zero diretamente por um arquiteto de software sênior — sem WordPress lento, sem plugins vulneráveis e sem mensalidade presa.
+            </p>
+            <div class="hero-ctas">
+              <a href="#precos" class="btn btn-primary" id="hero-cta-1">Ver Pacotes &amp; Valores Claros</a>
+              <a href="#workbench" class="btn btn-ghost" id="hero-cta-2">Testar Laboratório 3D Abaixo</a>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="hm-item">
+                <strong id="hm1-t">0,6 s a 0,9 s no 4G</strong>
+                <span id="hm1-s">Nota técnica 99/100 no iPhone e Android sem plugins.</span>
+              </div>
+              <div class="hm-item">
+                <strong id="hm2-t">Segurança 50% / 50%</strong>
+                <span id="hm2-s">Metade final paga só após testar tudo funcionando.</span>
+              </div>
+              <div class="hm-item">
+                <strong id="hm3-t">100% no seu domínio</strong>
+                <span id="hm3-s">Código e domínio em nome da sua empresa, R$ 0 mensalidade.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-frame">
+            <div class="af-top">
+              <div class="af-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="af-tabs" id="af-tabs"></div>
+            </div>
+            <div class="af-screen">
+              <img id="af-img" src="./studio/shots/nexo-cad.png" alt="Nexo Events Barcelona CAD 1:50" />
+            </div>
+            <div class="af-foot">
+              <div class="af-meta">
+                <span class="telemetry-pill" id="af-speed">0.7 s · 99/100</span>
+                <span id="af-sector">Arquitetura Efêmera &amp; Stands</span>
+              </div>
+              <a id="af-open" class="af-open" href="https://fernandoenq.github.io/client-previews/nexo-events/#planificador" target="_blank" rel="noopener">
+                Abrir projeto ao vivo ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIAL RIBBON -->
+    <div class="proof-ribbon">
+      <div class="wrap proof-inner">
+        <span class="proof-caption" id="proof-caption">Rigor técnico forjado em operações reais de missão crítica:</span>
+        <div class="proof-list">
+          <span>Rock in Rio</span>
+          <span>Lollapalooza</span>
+          <span>The Town</span>
+          <span>Ex-BTG Pactual</span>
+          <span>Unity Asset Store</span>
+          <span>OBR 1st Place National</span>
+        </div>
       </div>
     </div>
-  </header>
 
-  <main id="top">
-    <!-- 1. HERO -->
-    <section class="hero">
-      <div class="wrap hero-grid">
+    <!-- CHAPTER 2: INTERACTIVE 3D FIBONACCI CONTINENT GLOBE (4 COUNTRIES) -->
+    <section class="chapter" id="globo">
+      <div class="wrap">
+        <div class="sec-head reveal-up">
+          <h2 id="globe-h2">Quatro mercados ativos, idiomas nativos e faturamento B2B sem burocracia.</h2>
+          <p id="globe-sub">Gire o globo 3D ou selecione um país para inspecionar o projeto real em produção e o modelo exato de nota fiscal / invoice local.</p>
+        </div>
+
+        <div class="globe-layout reveal-up">
+          <div class="globe-stage">
+            <canvas id="globe-3d-canvas" aria-label="Interactive 3D World Operations Globe"></canvas>
+            <div id="globe-pins"></div>
+            <div class="globe-hint mono">
+              <span id="globe-hint-l">Arraste o globo 3D em 360° ou clique nos pinos</span>
+              <span id="globe-hint-r">São Paulo ⇄ Orlando · Porto · Barcelona</span>
+            </div>
+          </div>
+
+          <div class="hub-console">
+            <div class="hub-selector" id="hub-selector"></div>
+            <div class="hub-card-shot">
+              <img id="hub-shot" src="./studio/shots/nexo-cad.png" alt="Selected hub live case" loading="lazy" />
+            </div>
+            <h3 class="hub-title" id="hub-title">Nexo Events — Barcelona</h3>
+            <p class="hub-desc" id="hub-desc"></p>
+            <div class="hub-tax-box">
+              <strong id="hub-tax-badge">FACTURACIÓN B2B · EUR (SEPA)</strong>
+              <span id="hub-tax-text"></span>
+            </div>
+            <a id="hub-live-link" class="btn btn-primary" style="width:100%;" href="https://fernandoenq.github.io/client-previews/nexo-events/#planificador" target="_blank" rel="noopener">
+              Abrir projeto ao vivo ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: LIVE 60 FPS 3D CONFIGURATOR WORKBENCH + 4G SPEED RACE -->
+    <section class="chapter" id="workbench">
+      <div class="wrap">
+        <div class="sec-head reveal-up">
+          <h2 id="wb-h2">Experimente agora um configurador 3D em tempo real e compare a velocidade no 4G.</h2>
+          <p id="wb-sub">Teste os 3 módulos 3D abaixo direto no navegador — zero aplicativos instalados.</p>
+        </div>
+
+        <div class="wb-grid reveal-up">
+          <div class="wb-stage-card">
+            <div class="wb-toolbar">
+              <div class="wb-modes" id="wb-modes"></div>
+              <button type="button" class="wb-chip mono" id="wb-wire-btn">Modo CAD Wireframe</button>
+            </div>
+            <div class="wb-viewport-wrap">
+              <canvas id="workbench-3d-canvas" aria-label="Interactive 3D Product & Spatial Workbench"></canvas>
+              <div class="wb-hud" id="wb-hud">60 FPS · WebGL · PBR SHADED</div>
+            </div>
+            <div class="wb-bottom">
+              <div class="swatch-group" id="wb-finishes"></div>
+              <span class="mono" style="font-size:11.5px;color:var(--ink-3);">360° Orbit · Zero App Install</span>
+            </div>
+          </div>
+
+          <div class="race-card">
+            <div>
+              <h3 style="margin:0 0 6px;font-size:21px;font-weight:800;" id="race-title">Comparativo Real de Abertura em Rede Móvel 4G</h3>
+              <p style="margin:0 0 18px;font-size:14px;color:var(--ink-2);" id="race-sub"></p>
+
+              <div class="race-block">
+                <div class="rb-head">
+                  <strong id="race-slow-name">Site Comum (WordPress / Wix)</strong>
+                  <span class="rb-time slow" id="val-slow">4.8 s</span>
+                </div>
+                <div class="track"><div class="track-fill slow-fill" id="fill-slow"></div></div>
+                <ul class="rb-points" id="race-slow-pts"></ul>
+              </div>
+
+              <div class="race-block fast">
+                <div class="rb-head">
+                  <strong id="race-fast-name">Arquitetura Fernando Filho Studio</strong>
+                  <span class="rb-time fast" id="val-fast">0.7 s ✓</span>
+                </div>
+                <div class="track"><div class="track-fill fast-fill" id="fill-fast"></div></div>
+                <ul class="rb-points" id="race-fast-pts"></ul>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" style="width:100%;" id="race-btn">Disparar teste 4G ao vivo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: RADIAL SPOTLIGHT TORCH LIVE CASE GALLERY -->
+    <section class="chapter" id="cases">
+      <div class="wrap">
+        <div class="sec-head reveal-up">
+          <h2 id="cases-h2">Cada empresa recebe um universo visual exclusivo — zero templates repetidos.</h2>
+          <p id="cases-sub">Passe o cursor e clique em qualquer projeto abaixo para testar a fluidez real no seu navegador.</p>
+        </div>
+        <div class="spotlight-grid reveal-up" id="spotlight-grid"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: CONTRASTING DAYLIGHT BLUEPRINT CHAPTER (PRICING & 50/50 MILESTONES) -->
+    <section class="chapter-paper" id="precos">
+      <div class="wrap">
+        <div class="sec-head reveal-up">
+          <h2 id="pricing-h2">Processo claro em 3 etapas e investimento transparente antes da reunião.</h2>
+          <p id="pricing-sub">Escolha o pacote ideal para o momento comercial da sua empresa.</p>
+        </div>
+
+        <div class="steps-3 reveal-up" id="steps-3"></div>
+        <div class="plans-3 reveal-up" id="plans-3"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: WHO BUILDS IT + BRIDGE TO FULL /engineering/ ARCHIVE -->
+    <section class="chapter" id="fundador">
+      <div class="wrap founder-layout reveal-up">
+        <div class="founder-mosaic">
+          <div class="fm-main">
+            <img src="./assets/photos/profile.jpg" alt="Fernando Almeida da Silva Filho" loading="lazy" />
+          </div>
+          <div class="fm-side">
+            <div class="fm-sub">
+              <img src="./assets/photos/btg-1.jpg" alt="Fernando Filho — BTG Pactual" loading="lazy" />
+            </div>
+            <div class="fm-sub">
+              <img src="./assets/photos/rockinrio-3.jpg" alt="Operação Rock in Rio" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <div class="founder-text">
+          <h2 id="founder-h2">Trate direto com o arquiteto de software sênior que constrói o seu sistema.</h2>
+          <p id="founder-p1"></p>
+          <p id="founder-p2"></p>
+          <div class="cred-tags" id="founder-tags"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a id="eng-archive-btn" class="btn btn-primary" href="./engineering/">Explorar Acervo Completo de Engenharia →</a>
+            <a id="linkedin-btn" class="btn btn-ghost" href="https://www.linkedin.com/in/fernandofilho-9047a21a0/" target="_blank" rel="noopener">Perfil Oficial no LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7: CROSS-BORDER FAQ + INTELLIGENT BRIEFING CONSOLE -->
+    <section class="chapter" id="faq">
+      <div class="wrap closing-layout reveal-up">
         <div>
-          <div class="hero-author enter-1">
-            <div class="hero-avatar" id="hero-avatar-box">
-              <img src="./assets/photos/profile.jpg" alt="Fernando Almeida da Silva Filho" />
+          <h2 id="faq-h2" style="margin:0 0 24px;font-size:clamp(1.7rem,2.5vw,2.25rem);line-height:1.14;letter-spacing:-0.025em;font-weight:800;">
+            Dúvidas frequentes sobre domínio, nota fiscal e suporte.
+          </h2>
+          <div class="faq-stack" id="faq-stack"></div>
+        </div>
+
+        <div class="brief-console" id="contato">
+          <h3 id="form-title">Solicite uma prévia ou proposta fechada</h3>
+          <p id="form-sub">Resposta direta em até 2 horas úteis com diagnóstico técnico do seu caso.</p>
+
+          <form class="f-grid" onsubmit="return false;">
+            <div class="f-row">
+              <label for="f-company" id="lbl-company">Nome da sua empresa</label>
+              <input type="text" id="f-company" autocomplete="organization" />
             </div>
-            <div class="hero-author-meta">
-              <strong>Fernando Almeida da Silva Filho</strong>
-              <span id="hero-loc">Franca &amp; São Paulo, SP — Brasil · B2B / PJ &amp; Open Source</span>
+            <div class="f-row">
+              <label for="f-site" id="lbl-site">Site atual, Instagram ou Google Maps (opcional)</label>
+              <input type="text" id="f-site" />
             </div>
-          </div>
-          <div class="status-pill enter-1">
-            <span class="status-dot"></span>
-            <span id="hero-pill">ENGENHARIA DE SISTEMAS · ARQUITETURA CLOUD · 3D, GAMES &amp; IOT</span>
-          </div>
-          <h1 class="enter-1" id="hero-h1">
-            Software nativo, plataformas B2B em nuvem &amp; <span>motores 3D e jogos em tempo real.</span>
-          </h1>
-          <p class="hero-lead enter-2" id="hero-lead">
-            Arquiteto de Software, ex-DevOps Tech Lead em megaeventos (Rock in Rio, Lollapalooza, The Town), Publisher na Unity Asset Store, ex-BTG Pactual e Campeão Nacional da Olimpíada Brasileira de Robótica (OBR).
-          </p>
-          <div class="btn-row enter-2">
-            <a class="btn btn-primary" id="hero-studio-btn" href="./studio/">
-              Websites &amp; 3D para Empresas (Studio) →
-            </a>
-            <a class="btn btn-ghost" id="hero-cta1" href="https://fernandoenq.github.io/skape/" target="_blank" rel="noopener">
-              🌐 Abrir Skape 3D WebGL Studio →
-            </a>
-            <a class="btn btn-ghost" id="hero-cta2" href="#games">
-              Explorar Jogos &amp; Sistemas
-            </a>
-          </div>
-          <div class="metrics-bar enter-3" id="hero-metrics"></div>
-        </div>
-
-        <div class="stage-card enter-3">
-          <div class="stage-bar">
-            <div class="dots">
-              <i style="background:#ef4444"></i>
-              <i style="background:#f59e0b"></i>
-              <i style="background:#10b981"></i>
+            <div class="f-row">
+              <label for="f-plan" id="lbl-plan">Pacote de interesse</label>
+              <select id="f-plan"></select>
             </div>
-            <div class="stage-tabs" id="stage-tabs"></div>
-          </div>
-          <canvas id="brep-canvas" width="520" height="350" aria-label="Interactive 3D Viewport"></canvas>
-          <div class="stage-foot">
-            <span id="stage-drag">Arraste para orbitar o modelo 3D</span>
-            <span id="fps-readout" style="color:#34d399;">60 FPS · Geometria Interativa</span>
-          </div>
+            <div class="f-row">
+              <label for="f-goal" id="lbl-goal">Qual resultado você quer destravar?</label>
+              <textarea id="f-goal" rows="3"></textarea>
+            </div>
+            <div class="brief-btns">
+              <button type="button" class="btn btn-primary" id="btn-wa">Enviar por WhatsApp PJ →</button>
+              <button type="button" class="btn btn-ghost" id="btn-mail">Enviar por E-mail Corporativo</button>
+            </div>
+          </form>
+          <div class="brief-foot" id="form-foot"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- 2. FLAGSHIP OPEN-SOURCE SUITE -->
-    <section class="section" id="software">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow" id="sw-eyebrow">Softwares Open-Source em Produção</div>
-            <h2 id="sw-title">Suíte Flagship de Sistemas &amp; 3D (v1.0.0)</h2>
-          </div>
-          <p class="sec-sub" id="sw-sub"></p>
-        </div>
-        <div class="projects-grid" id="flagships-grid"></div>
-      </div>
-    </section>
-
-    <!-- 3. GAMES, UNITY ASSET STORE & 3D MODELING -->
-    <section class="section" id="games">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow" id="gm-eyebrow">Game Development · Unity Asset Store · Arte 3D</div>
-            <h2 id="gm-title">Jogos Autorais, Engines Comerciais &amp; Modelagem 3D</h2>
-          </div>
-          <p class="sec-sub" id="gm-sub"></p>
-        </div>
-
-        <div class="filter-bar" id="games-filters"></div>
-        <div class="games-visual-grid" id="games-visual-grid"></div>
-
-        <div class="sub-divider">
-          <h3 id="gm-indie-heading">Jogos Publicados no itch.io, Google Play &amp; Acervo 3D</h3>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="act-link act-secondary" href="https://ferdnando.itch.io/" target="_blank" rel="noopener">itch.io Hub →</a>
-            <a class="act-link act-secondary" href="https://sketchfab.com/fernandoasfilho74" target="_blank" rel="noopener">Sketchfab (24 3D Models) →</a>
-            <a class="act-link act-secondary" href="https://www.artstation.com/ferdinandofilho" target="_blank" rel="noopener">ArtStation →</a>
-          </div>
-        </div>
-        <div class="games-visual-grid" id="indie-3d-grid"></div>
-      </div>
-    </section>
-
-    <!-- 4. ENTERPRISE B2B PLATFORMS & FESTIVAL ACTIVATIONS -->
-    <section class="section" id="projects">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow" id="pr-eyebrow">Engenharia B2B, IA Generativa, IoT &amp; Megaeventos</div>
-            <h2 id="pr-title">Plataformas Corporativas &amp; Ativações em Festivais</h2>
-          </div>
-          <p class="sec-sub" id="pr-sub"></p>
-        </div>
-
-        <div class="photo-strip-4" id="festival-photos-strip"></div>
-        <div class="filter-bar" id="projects-filters"></div>
-        <div class="cases-grid" id="cases-grid"></div>
-      </div>
-    </section>
-
-    <!-- 5. COMPLETE WORK EXPERIENCE & CAREER TIMELINE -->
-    <section class="section" id="career">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow" id="ca-eyebrow">Trajetória Profissional</div>
-            <h2 id="ca-title">Experiência &amp; Liderança Técnica</h2>
-          </div>
-          <p class="sec-sub" id="ca-sub"></p>
-        </div>
-
-        <div class="timeline" id="career-timeline"></div>
-      </div>
-    </section>
-
-    <!-- 6. ROBOTICS CHAMPIONSHIP, DEGREE & 4-DOMAIN STACK -->
-    <section class="section" id="robotics">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow" id="rb-eyebrow">Origens na Engenharia, Academia &amp; Stack Completa</div>
-            <h2 id="rb-title">Robótica Competitiva, Formação &amp; Domínios Técnicos</h2>
-          </div>
-          <p class="sec-sub" id="rb-sub"></p>
-        </div>
-
-        <div class="cred-grid">
-          <article class="cred-box">
-            <span class="trophy-badge" id="rob-badge"></span>
-            <h3 id="rob-h3"></h3>
-            <p id="rob-p1"></p>
-            <p id="rob-p2"></p>
-            <div class="mini-steps" id="rob-steps"></div>
-          </article>
-
-          <article class="cred-box">
-            <span class="trophy-badge" style="color:#22d3ee;border-color:rgba(34,211,238,0.45);background:rgba(34,211,238,0.12);" id="edu-badge"></span>
-            <h3 id="edu-h3"></h3>
-            <p id="edu-p1"></p>
-            <p id="edu-p2"></p>
-            <div class="mini-steps" id="edu-steps"></div>
-          </article>
-        </div>
-
-        <div class="sub-divider" style="margin-top:6px;margin-bottom:18px;">
-          <h3 id="rob-gallery-heading">Troféus, Robô de Resgate Fran Robots &amp; Pódio Nacional (OBR 2019)</h3>
-        </div>
-        <div class="photo-grid-6" id="robotics-photos-grid"></div>
-
-        <div class="pillars-grid" id="pillars-grid"></div>
-      </div>
-    </section>
-
-    <!-- 7. INTERNATIONAL B2B & EUROPEAN TRUST ARCHITECTURE -->
-    <section class="section" id="b2b-trust">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow" id="tr-eyebrow">Contratação B2B Internacional · Brasil, Portugal &amp; União Europeia</div>
-            <h2 id="tr-title">Como Funciona a Parceria Técnica &amp; Entrega Remota</h2>
-          </div>
-          <p class="sec-sub" id="tr-sub"></p>
-        </div>
-        <div class="pillars-grid" id="trust-grid"></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer" id="contact">
+  <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-box">
-        <div>
-          <div class="eyebrow" id="ft-eyebrow">Contato &amp; Perfis Oficiais</div>
-          <h2 id="ft-title" style="font-size:24px;font-weight:800;letter-spacing:-0.02em;max-width:34ch;">
-            Disponível para Arquitetura de Software, Projetos 3D &amp; Consultoria PJ
-          </h2>
+      <div class="ft-top">
+        <div class="ft-legal">
+          <strong id="ft-entity">55.839.541 Fernando Almeida da Silva Filho · CNPJ 55.839.541/0001-08</strong>
+          <p style="margin:6px 0 0;" id="ft-compliance"></p>
         </div>
-        <div class="footer-links">
-          <a class="soc-btn" href="https://github.com/Fernandoenq" target="_blank" rel="noopener">GitHub</a>
-          <a class="soc-btn" href="https://www.linkedin.com/in/fernandofilho-9047a21a0/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="soc-btn" href="https://ferdnando.itch.io/" target="_blank" rel="noopener">itch.io Games</a>
-          <a class="soc-btn" href="https://www.artstation.com/ferdinandofilho" target="_blank" rel="noopener">ArtStation 3D</a>
-          <a class="soc-btn" href="https://sketchfab.com/fernandoasfilho74" target="_blank" rel="noopener">Sketchfab (24 Models)</a>
-          <a class="soc-btn" href="mailto:fernandoasfilho74@gmail.com">fernandoasfilho74@gmail.com</a>
+        <div class="ft-links">
+          <a href="./engineering/" id="ft-eng-link">Acervo de Engenharia</a>
+          <a href="https://fernandoenq.github.io/skape/" target="_blank" rel="noopener">Skape 3D CAD</a>
+          <a href="https://github.com/Fernandoenq" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/fernandofilho-9047a21a0/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
-      <div class="copy-line">
-        <span id="ft-left">© Fernando Almeida da Silva Filho · Engenharia de Sistemas, Cloud &amp; 3D</span>
-        <span id="ft-right">Zero rastreadores externos · Hospedado no GitHub Pages</span>
+      <div class="ft-bottom">
+        <span>© Fernando Filho Studio · Brazil · USA · Portugal · España</span>
+        <span class="mono">WebGL Shaders · 3D Globe · &lt;1.0s Edge Delivery</span>
       </div>
     </div>
   </footer>
 
-  <!-- Full-Resolution Screenshot Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <div class="lightbox-inner">
-      <div class="lightbox-bar">
-        <span id="lb-title">Preview</span>
-        <button class="lightbox-close" id="lb-close" type="button">ESC ✕</button>
+  <!-- INSTANT ZERO-ANIMATION COMMAND PALETTE (Ctrl+K / Cmd+K) -->
+  <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmd-title">
+    <div class="cmd-modal">
+      <div class="cmd-head">
+        <strong id="cmd-title">Navegação Rápida · Fernando Filho Studio</strong>
+        <span class="mono">ESC</span>
       </div>
-      <img id="lb-img" src="" alt="Full resolution preview" />
+      <div class="cmd-list">
+        <button type="button" class="cmd-item" data-cmd-go="#globo"><span>🌍 Globo 3D — Operação 4 Países &amp; Fiscal</span><span class="mono">↵</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="#workbench"><span>🧊 Laboratório 3D Ao Vivo &amp; Teste 4G</span><span class="mono">↵</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="#precos"><span>💳 Pacotes &amp; Preços (R$ · € · US$)</span><span class="mono">↵</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="https://fernandoenq.github.io/client-previews/nexo-events/#planificador"><span>🇪🇸 Demo Barcelona — Planta CAD 1:50 + 3D</span><span class="mono">↗</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="https://fernandoenq.github.io/client-previews/monteiros/"><span>🇵🇹 Demo Porto — Janelas 3D Schüco</span><span class="mono">↗</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="https://fernandoenq.github.io/client-previews/mara-brasil/"><span>🇺🇸 Demo Orlando — Real Estate Advisory</span><span class="mono">↗</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="eng"><span>⚙️ Abrir Acervo Completo de Engenharia (Rust, 15 Jogos, OBR)</span><span class="mono">→</span></button>
+      </div>
     </div>
   </div>
 
-  <script type="module" src="./assets/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="./flagship/webgl-engines.js" defer></script>
+  <script src="./flagship/i18n.js" defer></script>
+  <script src="./flagship/app.js" defer></script>
 </body>
 </html>
