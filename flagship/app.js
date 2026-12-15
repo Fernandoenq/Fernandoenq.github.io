@@ -362,7 +362,7 @@
     var planSel = document.getElementById("f-plan");
     if (planSel) {
       planSel.innerHTML = t.plans.map(function (p, idx) {
-        return '<option value="' + idx + '">' + p.name + " (" + p.val + ")</option>";
+        return '<option value="' + idx + '">' + p.name + "</option>";
       }).join("");
     }
 
@@ -468,7 +468,7 @@
     var company = (document.getElementById("f-company").value || "").trim() || "-";
     var site = (document.getElementById("f-site").value || "").trim() || "-";
     var pIdx = parseInt(document.getElementById("f-plan").value, 10) || 0;
-    var plan = t.plans[pIdx] ? t.plans[pIdx].name + " (" + t.plans[pIdx].val + ")" : "-";
+    var plan = t.plans[pIdx] ? t.plans[pIdx].name : "-";
     var goal = (document.getElementById("f-goal").value || "").trim() || "-";
 
     if (state.lang === "es") {
