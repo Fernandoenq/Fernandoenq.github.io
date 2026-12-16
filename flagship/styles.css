@@ -136,10 +136,11 @@ a {
 
 .island-nav {
   pointer-events: auto;
-  max-width: 1220px;
+  width: 100%;
+  max-width: var(--wrap);
   margin: 0 auto;
-  min-height: 60px;
-  padding: 8px 12px 8px 16px;
+  min-height: 54px;
+  padding: 7px 8px 7px 14px;
   border-radius: 14px;
   background: rgba(11, 15, 24, 0.84);
   backdrop-filter: blur(14px);
@@ -149,7 +150,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
+  overflow: hidden;
 }
 
 .brand {
@@ -181,12 +183,15 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  justify-content: center;
+  gap: 15px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .nav-links a {
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-2);
   white-space: nowrap;
@@ -199,7 +204,8 @@ a {
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  flex-shrink: 0;
 }
 
 .cmd-trigger {
@@ -279,6 +285,15 @@ a {
 }
 .btn-primary:hover {
   background: var(--accent-hover);
+}
+
+.btn-sm,
+.header-cta {
+  padding: 8px 14px;
+  font-size: 12.5px;
+  border-radius: 9px;
+  line-height: 1.2;
+  flex-shrink: 0;
 }
 
 .btn-ghost {
@@ -1469,9 +1484,14 @@ a {
 }
 
 /* Responsive Breakpoints (Strict Zero Horizontal Overflow on 375px & 390px) */
-@media (max-width: 1180px) {
-  .nav-links,
+@media (max-width: 1220px) {
   .cmd-trigger {
+    display: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  .nav-links {
     display: none;
   }
 }
