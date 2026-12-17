@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pedrocão 3D // Sesi Franca Basquete — Digital Twin & Virtual Sightline</title>
+  <title>Arena Sightline 3D — Gêmeo Digital &amp; Visão POV 360° | Fernando Filho Studio</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -319,16 +319,16 @@
       <div style="margin-bottom:8px;">
         <a href="../../" style="color:#38bdf8;font-size:12px;font-weight:700;text-decoration:none;font-family:'JetBrains Mono',monospace;">← Fernando Filho Studio</a>
       </div>
-      <div class="badge-tag">PEDROCÃO 3D // VIRTUAL SIGHTLINE</div>
-      <div class="brand-title">SESI FRANCA BASQUETE</div>
-      <div class="brand-sub">Ginásio Poliesportivo Pedro Morilla Fuentes • Franca / SP</div>
+      <div class="badge-tag">ARENA SIGHTLINE 3D // VIRTUAL POV</div>
+      <div class="brand-title">ARENA POLIESPORTIVA FRANCA</div>
+      <div class="brand-sub">Gêmeo Digital 3D &amp; Mapa de Visibilidade • Demo Fernando Filho Studio</div>
     </div>
 
     <div class="camera-dock">
-      <button class="cam-btn photo-match active" id="btnPhoto" onclick="setPreset('photo')">📸 Ponto da Foto</button>
-      <button class="cam-btn" id="btnMacro" onclick="setPreset('macro')">🏟️ Visão Geral</button>
-      <button class="cam-btn" id="btnCourtside" onclick="setPreset('courtside')">⭐ Beira da Quadra</button>
-      <button class="cam-btn" id="btnBasket" onclick="setPreset('basket')">🏀 Fundo da Tabela</button>
+      <button class="cam-btn photo-match active" id="btnPhoto" onclick="setPreset('photo')">Vista Panorâmica</button>
+      <button class="cam-btn" id="btnMacro" onclick="setPreset('macro')">Visão Aérea</button>
+      <button class="cam-btn" id="btnCourtside" onclick="setPreset('courtside')">Beira da Quadra</button>
+      <button class="cam-btn" id="btnBasket" onclick="setPreset('basket')">Fundo da Tabela</button>
     </div>
   </div>
 
@@ -338,7 +338,7 @@
       <div class="seat-status-pill">DISPONÍVEL</div>
     </div>
     <div class="seat-main-title" id="uiSeatTitle">Setor Sul • Fileira 11 • Assento 24</div>
-    <div class="seat-desc" id="uiSeatDesc">Ponto de vista real calibrado exatamente como na foto original do Pedrocão.</div>
+    <div class="seat-desc" id="uiSeatDesc">Linha de visão 3D em escala real calibrada para inspeção antes da compra do ingresso.</div>
 
     <div class="metric-grid">
       <div class="metric-box">
@@ -401,14 +401,14 @@
     const presets = {
       // Posição exatamente alinhada com a fotografia original do Pedrocão!
       photo: {
-        pos: new THREE.Vector3(20.5, 12.8, 17.5),
-        target: new THREE.Vector3(-1.5, 1.0, -1.0),
-        fov: 46
+        pos: new THREE.Vector3(23.5, 14.2, 18.5),
+        target: new THREE.Vector3(-1.0, 0.8, -0.5),
+        fov: 50
       },
       macro: {
-        pos: new THREE.Vector3(0.0, 32.0, 38.0),
+        pos: new THREE.Vector3(0.0, 23.5, 29.5),
         target: new THREE.Vector3(0.0, 1.0, 0.0),
-        fov: 52
+        fov: 54
       },
       courtside: {
         pos: new THREE.Vector3(0.0, 1.4, 9.8),
@@ -534,10 +534,10 @@
       ctx.font = 'bold 36px "Space Grotesk", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('SESI FRANCA', 0, -18);
+      ctx.fillText('ARENA FRANCA', 0, -18);
       ctx.fillStyle = '#fef08a';
       ctx.font = 'bold 24px "Space Grotesk", sans-serif';
-      ctx.fillText('BASQUETE', 0, 22);
+      ctx.fillText('3D SIGHTLINE', 0, 22);
       ctx.restore();
 
       // Letreiro "F R A N C A" nas cabeceiras (como na foto)
@@ -651,8 +651,8 @@
       scene.add(group);
     }
 
-    createHoop(14.5, -Math.PI / 2);
-    createHoop(-14.5, Math.PI / 2);
+    createHoop(14.5, Math.PI / 2);
+    createHoop(-14.5, -Math.PI / 2);
 
     // =========================================================================
     // 5. PLACAS PUBLICITÁRIAS / LED AO REDOR DA QUADRA
@@ -682,10 +682,10 @@
       scene.add(mesh);
     }
 
-    createLedBanner(0, 10.4, 28, 0, 'UNIMED FRANCA • FREEWAY');
-    createLedBanner(0, -10.4, 28, Math.PI, 'UNI-FACEF • FEAC FRANCA');
-    createLedBanner(17.4, 0, 16.5, -Math.PI / 2, 'SESI FRANCA BASQUETE');
-    createLedBanner(-17.4, 0, 16.5, Math.PI / 2, 'POLIESPORTIVO PEDROCÃO');
+    createLedBanner(0, 10.4, 28, 0, 'ARENA SIGHTLINE 3D • POV 360°');
+    createLedBanner(0, -10.4, 28, Math.PI, 'FERNANDO FILHO STUDIO • WEBGL 60 FPS');
+    createLedBanner(17.4, 0, 16.5, Math.PI / 2, 'DIGITAL TWIN • FRANCA SP');
+    createLedBanner(-17.4, 0, 16.5, -Math.PI / 2, 'MAPA INTERATIVO DE ASSENTOS');
 
     // =========================================================================
     // 6. A CONCHA FECHADA E CONTÍNUA DAS ARQUIBANCADAS DO PEDROCÃO
@@ -825,7 +825,7 @@
       for (let r = 0; r < rows; r++) {
         const y = 0.4 + r * stepHeight;
         const z = r * stepDepth;
-        const cornerW = 12.0 - (r * 0.4); // Afunila suavemente acompanhando a concha
+        const cornerW = 6.2 + (r * 0.75); // Alarga conforme sobe para fora da quadra
 
         const stepMesh = new THREE.Mesh(new THREE.BoxGeometry(cornerW, stepHeight, stepDepth), blueBleacherMat);
         stepMesh.position.set(0, y + stepHeight / 2, z);
@@ -867,15 +867,15 @@
     // 1. Laterais Principais
     buildStraightSection({
       centerX: 0, centerZ: 11.8,
-      width: 36, depth: 15.5, rows: 14,
+      width: 34, depth: 15.0, rows: 14,
       baseHeight: 0.4, stepHeight: 0.55,
       rotY: 0,
-      sectorName: "Arquibancada Lateral Sul (Foto)"
+      sectorName: "Arquibancada Lateral Sul"
     });
 
     buildStraightSection({
       centerX: 0, centerZ: -11.8,
-      width: 36, depth: 15.5, rows: 14,
+      width: 34, depth: 15.0, rows: 14,
       baseHeight: 0.4, stepHeight: 0.55,
       rotY: Math.PI,
       sectorName: "Arquibancada Lateral Norte"
@@ -883,26 +883,26 @@
 
     // 2. Fundos de Cesta
     buildStraightSection({
-      centerX: 18.5, centerZ: 0,
-      width: 20, depth: 14.0, rows: 14,
+      centerX: 18.6, centerZ: 0,
+      width: 19.6, depth: 14.0, rows: 14,
       baseHeight: 0.4, stepHeight: 0.55,
-      rotY: -Math.PI / 2,
+      rotY: Math.PI / 2,
       sectorName: "Fundo de Cesta Leste"
     });
 
     buildStraightSection({
-      centerX: -18.5, centerZ: 0,
-      width: 20, depth: 14.0, rows: 14,
+      centerX: -18.6, centerZ: 0,
+      width: 19.6, depth: 14.0, rows: 14,
       baseHeight: 0.4, stepHeight: 0.55,
-      rotY: Math.PI / 2,
+      rotY: -Math.PI / 2,
       sectorName: "Fundo de Cesta Oeste"
     });
 
     // 3. Quatro Cantos a 45 Graus (Fechamento da Arena)
-    buildCornerSection(20.5, 12.0, -Math.PI / 4, "Canto Sudeste");
-    buildCornerSection(-20.5, 12.0, Math.PI / 4, "Canto Sudoeste");
-    buildCornerSection(20.5, -12.0, -3 * Math.PI / 4, "Canto Nordeste");
-    buildCornerSection(-20.5, -12.0, 3 * Math.PI / 4, "Canto Noroeste");
+    buildCornerSection(19.6, 12.6, Math.PI / 4, "Canto Sudeste");
+    buildCornerSection(-19.6, 12.6, -Math.PI / 4, "Canto Sudoeste");
+    buildCornerSection(19.6, -12.6, 3 * Math.PI / 4, "Canto Nordeste");
+    buildCornerSection(-19.6, -12.6, -3 * Math.PI / 4, "Canto Noroeste");
 
     // =========================================================================
     // 7. ESTRUTURA DO TETO (TRELIÇA AZUL ESPACIAL DO PEDROCÃO)

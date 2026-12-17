@@ -273,10 +273,10 @@
     if (!canvas || !THREE) return null;
 
     var HUBS = {
-      es: { id: "es", lon: 2.17, lat: 41.38, label: "🇪🇸 BCN / MAD", color: 0x38bdf8, ox: 46, oy: 12 },
-      pt: { id: "pt", lon: -8.61, lat: 41.15, label: "🇵🇹 PORTO / LIS", color: 0x60a5fa, ox: -48, oy: -18 },
-      us: { id: "us", lon: -81.38, lat: 28.54, label: "🇺🇸 ORLANDO, FL", color: 0x22c58b, ox: 0, oy: -14 },
-      br: { id: "br", lon: -46.63, lat: -23.55, label: "🇧🇷 SÃO PAULO HQ", color: 0x3b82f6, ox: 0, oy: -14 }
+      br: { id: "br", lon: -46.63, lat: -23.55, label: "🇧🇷 SÃO PAULO HQ", color: 0x3b82f6, ox: 0, oy: -14 },
+      us: { id: "us", lon: -77.03, lat: 38.90, label: "🇺🇸 US REMOTE · USD", color: 0x22c58b, ox: 0, oy: -14 },
+      pt: { id: "pt", lon: -9.14, lat: 38.72, label: "🇵🇹 PT REMOTE · EUR", color: 0x60a5fa, ox: -48, oy: -18 },
+      es: { id: "es", lon: -3.70, lat: 40.41, label: "🇪🇸 ES REMOTE · EUR", color: 0x38bdf8, ox: 46, oy: 12 }
     };
 
     function lonLatToVec3(lon, lat, r) {

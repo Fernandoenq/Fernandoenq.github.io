@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-BR" data-type="software">
+<html lang="en" data-type="software">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Fernando Filho Studio — Engenharia de Websites (&lt;1s), Shaders &amp; Configuradores 3D</title>
-  <meta name="description" content="Websites comerciais abaixo de 1 segundo, portais multilíngues B2B, plantas CAD 1:50 interativas e configuradores 3D WebGL. Operação no Brasil, EUA, Portugal e Espanha com aprovação 50/50 e zero mensalidade presa." />
+  <title>Fernando Filho Studio — Sub-Second Websites (&lt;1s), Interactive CPQ &amp; AI B2B Systems</title>
+  <meta name="description" content="Senior software engineering studio based in São Paulo, Brazil: sub-second commercial websites (&lt;1s), parametric 1:50 .SVG CAD &amp; CPQ quoting tools, and custom FastAPI/Next.js AI B2B platforms. Direct 50/50 milestone delivery for US, EU, and Brazilian companies." />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="software" />
   <meta name="theme-color" content="#07090E" />
@@ -15,8 +15,8 @@
   <link rel="alternate" hreflang="en" href="https://fernandofilho.com/?lang=en" />
   <link rel="alternate" hreflang="x-default" href="https://fernandofilho.com/?lang=en" />
 
-  <meta property="og:title" content="Fernando Filho Studio — Sub-Second Websites (&lt;1s) &amp; Real-Time 3D Engineering" />
-  <meta property="og:description" content="Custom-engineered websites, 1:50 CAD planners, and 3D WebGL configurators for US, European, and Brazilian companies. 50/50 milestone safety and full code ownership." />
+  <meta property="og:title" content="Fernando Filho Studio — Sub-Second Websites (&lt;1s), Visual CPQ &amp; AI B2B Systems" />
+  <meta property="og:description" content="Senior software architect (ex-BTG Pactual &amp; Rock in Rio Tech Lead) building sub-second websites, interactive CAD/CPQ quoting engines, and AI B2B platforms with 50/50 milestone protection." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://fernandofilho.com/" />
   <meta property="og:image" content="https://fernandofilho.com/studio/shots/og-studio.png" />
@@ -25,6 +25,54 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="./flagship/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://fernandofilho.com/#fernando",
+        "name": "Fernando Almeida da Silva Filho",
+        "alternateName": ["Fernando Filho", "ferdnandalf", "ferdinandomago"],
+        "jobTitle": "Senior Software, Real-Time 3D & AI Systems Architect",
+        "image": "https://fernandofilho.com/assets/photos/profile.jpg",
+        "url": "https://fernandofilho.com/#fundador",
+        "email": "mailto:fernando@fernandofilho.com",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "FATEC Franca — Dr. Thomaz Novelino"
+        },
+        "sameAs": [
+          "https://www.instagram.com/ferdnandalf/",
+          "https://www.youtube.com/@ferdinandomago",
+          "https://www.linkedin.com/in/fernandofilho-9047a21a0/",
+          "https://github.com/Fernandoenq",
+          "https://linktr.ee/ferdnandalf",
+          "https://ferdnando.itch.io/",
+          "https://sketchfab.com/fernandoasfilho74",
+          "https://www.artstation.com/ferdinandofilho"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://fernandofilho.com/#studio",
+        "name": "Fernando Filho Studio",
+        "legalName": "55.839.541 Fernando Almeida da Silva Filho",
+        "taxID": "55.839.541/0001-08",
+        "founder": { "@id": "https://fernandofilho.com/#fernando" },
+        "url": "https://fernandofilho.com/",
+        "image": "https://fernandofilho.com/assets/photos/btg-1.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Franca / São Paulo",
+          "addressRegion": "SP",
+          "addressCountry": "BR"
+        },
+        "areaServed": ["BR", "US", "PT", "ES"]
+      }
+    ]
+  }
+  </script>
   <script>window.__FLAGSHIP_PREFIX = "./";</script>
 </head>
 <body>
@@ -39,11 +87,12 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#globo" id="nav-globe">4 Países</a>
-        <a href="#workbench" id="nav-wb">Laboratório 3D</a>
-        <a href="#cases" id="nav-cases">Verticais &amp; Demos</a>
-        <a href="#solucoes" id="nav-pricing">Soluções</a>
-        <a href="./engineering/" id="nav-eng">Acervo</a>
+        <a href="#globo" id="nav-globe">Remote &amp; HQ</a>
+        <a href="#workbench" id="nav-wb">4G &amp; Stack</a>
+        <a href="#cases" id="nav-cases">Verticals &amp; Demos</a>
+        <a href="#solucoes" id="nav-pricing">Solutions</a>
+        <a href="#fundador" id="nav-founder">About Me</a>
+        <a href="./engineering/" id="nav-eng">Archive</a>
       </nav>
 
       <div class="nav-right">
@@ -51,12 +100,12 @@
           <span>⌘K</span>
         </button>
         <div class="lang-bar" role="group" aria-label="Language selector">
-          <button type="button" class="lang-pill active" data-lang="pt_br" title="Português (Brasil)">PT-BR</button>
+          <button type="button" class="lang-pill active" data-lang="en" title="English (Primary)">EN</button>
+          <button type="button" class="lang-pill" data-lang="pt_br" title="Português (Brasil)">PT-BR</button>
           <button type="button" class="lang-pill" data-lang="pt_pt" title="Português (Portugal)">PT-PT</button>
           <button type="button" class="lang-pill" data-lang="es" title="Español (España)">ES</button>
-          <button type="button" class="lang-pill" data-lang="en" title="English (US / Global)">EN</button>
         </div>
-        <a href="#contato" class="btn btn-primary btn-sm header-cta" id="header-cta">Solicitar Proposta</a>
+        <a href="#contato" class="btn btn-primary btn-sm header-cta" id="header-cta">Request Proposal</a>
       </div>
     </header>
   </div>
@@ -70,17 +119,51 @@
           <div>
             <div class="status-badge">
               <span class="pulse-dot"></span>
-              <span class="mono" id="hero-pill">ESTÚDIO DE ENGENHARIA WEB SUB-SEGUNDO &amp; SISTEMAS 3D</span>
+              <span class="mono" id="hero-pill">SUB-SECOND WEB (&lt;0.7S) · INTERACTIVE CPQ QUOTING · CUSTOM AI &amp; B2B SAAS</span>
             </div>
             <h1 id="hero-h1">
-              Websites que abrem em <em>menos de 1 segundo</em> e configuradores 3D que fecham orçamentos.
+              Websites under <em>1 second,</em> interactive CPQ quoting tools, and AI-powered B2B systems built to close deals.
             </h1>
             <p class="hero-lead" id="hero-lead">
-              Construídos do zero diretamente por um arquiteto de software sênior — sem WordPress lento, sem plugins vulneráveis e sem mensalidade presa.
+              Direct senior engineering (ex-BTG Pactual &amp; Rock in Rio Tech Lead): sub-second AI-search-ready websites, zero-SaaS-fee parametric CAD/CPQ quoting tools, and automated B2B platforms.
             </p>
+
+            <div class="hero-founder-bar" aria-label="Verified founder identity">
+              <a href="#fundador" class="hfb-avatar-link" aria-label="View Fernando Filho photos and story">
+                <img src="./assets/photos/profile.jpg" alt="Fernando Almeida da Silva Filho" width="52" height="52" />
+                <span class="hfb-verified-dot" aria-hidden="true"></span>
+              </a>
+              <div class="hfb-body">
+                <div class="hfb-top">
+                  <strong>Fernando Almeida da Silva Filho</strong>
+                  <span class="mono hfb-meta" id="hf-role">Based in Franca &amp; São Paulo, Brazil · Tax ID (CNPJ) 55.839.541/0001-08</span>
+                </div>
+                <p class="hfb-note" id="hf-note">Real human engineer, live camera-on calls, and 100% direct code execution — zero ghost agency or outsourcing.</p>
+                <div class="hfb-links">
+                  <a href="#fundador" class="hfb-jump" id="hf-more">Real Photos, Staff Badges &amp; Story ↓</a>
+                  <a href="https://www.instagram.com/ferdnandalf/" target="_blank" rel="noopener" class="hfb-soc" aria-label="Instagram @ferdnandalf">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    <span>@ferdnandalf</span>
+                  </a>
+                  <a href="https://www.youtube.com/@ferdinandomago" target="_blank" rel="noopener" class="hfb-soc" aria-label="YouTube @ferdinandomago">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                    <span>YouTube</span>
+                  </a>
+                  <a href="https://www.linkedin.com/in/fernandofilho-9047a21a0/" target="_blank" rel="noopener" class="hfb-soc" aria-label="LinkedIn Fernando Filho">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    <span>LinkedIn</span>
+                  </a>
+                  <a href="https://github.com/Fernandoenq" target="_blank" rel="noopener" class="hfb-soc" aria-label="GitHub Fernandoenq">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <div class="hero-ctas">
               <a href="#solucoes" class="btn btn-primary" id="hero-cta-1">Ver Soluções Sob Medida</a>
-              <a href="#workbench" class="btn btn-ghost" id="hero-cta-2">Testar Laboratório 3D Abaixo</a>
+              <a href="#cases" class="btn btn-ghost" id="hero-cta-2">Testar Demos &amp; Sistemas Abaixo</a>
             </div>
 
             <div class="hero-metrics">
@@ -105,7 +188,7 @@
               <div class="af-tabs" id="af-tabs"></div>
             </div>
             <div class="af-screen">
-              <img id="af-img" src="./flagship/shots/spatial-cpq.png" alt="FF Spatial CPQ 1:50 CAD + 3D Engine" />
+              <img id="af-img" src="./flagship/shots/b2b-ai-erp.png" alt="Enterprise B2B AI Copilot & Automated Contracts Console" />
             </div>
             <div class="af-foot">
               <div class="af-meta">
@@ -136,21 +219,21 @@
       </div>
     </div>
 
-    <!-- CHAPTER 2: INTERACTIVE 3D FIBONACCI CONTINENT GLOBE (4 COUNTRIES) -->
+    <!-- CHAPTER 2: BRAZIL HQ + REMOTE INTERNATIONAL READINESS GLOBE -->
     <section class="chapter" id="globo">
       <div class="wrap">
         <div class="sec-head reveal-up">
-          <h2 id="globe-h2">Quatro mercados ativos, idiomas nativos e faturamento B2B sem burocracia.</h2>
-          <p id="globe-sub">Gire o globo 3D ou selecione um país para inspecionar o projeto real em produção e o modelo exato de nota fiscal / invoice local.</p>
+          <h2 id="globe-h2">Engenharia sediada em São Paulo — pronta para atender sua empresa no Brasil ou remotamente no exterior.</h2>
+          <p id="globe-sub">Nossa sede e histórico presencial são 100% no Brasil. Selecione uma região abaixo para testar nossas demos autorais e consultar o modelo de Nota Fiscal ou exportação remota.</p>
         </div>
 
         <div class="globe-layout reveal-up">
           <div class="globe-stage">
-            <canvas id="globe-3d-canvas" aria-label="Interactive 3D World Operations Globe"></canvas>
+            <canvas id="globe-3d-canvas" aria-label="Globo 3D: Sede em São Paulo e atendimento remoto internacional"></canvas>
             <div id="globe-pins"></div>
             <div class="globe-hint mono">
-              <span id="globe-hint-l">Arraste o globo 3D em 360° ou clique nos pinos</span>
-              <span id="globe-hint-r">São Paulo ⇄ Orlando · Porto · Barcelona</span>
+              <span id="globe-hint-l">Arraste o globo 3D (360°)</span>
+              <span id="globe-hint-r">Sede: São Paulo ⇄ Remoto EUA / UE</span>
             </div>
           </div>
 
@@ -173,27 +256,25 @@
       </div>
     </section>
 
-    <!-- CHAPTER 3: LIVE 60 FPS 3D CONFIGURATOR WORKBENCH + 4G SPEED RACE -->
+    <!-- CHAPTER 3: PRODUCTION ARCHITECTURE INSPECTOR + LIVE 4G SPEED RACE -->
     <section class="chapter" id="workbench">
       <div class="wrap">
         <div class="sec-head reveal-up">
-          <h2 id="wb-h2">Experimente agora um configurador 3D em tempo real e compare a velocidade no 4G.</h2>
-          <p id="wb-sub">Teste os 3 módulos 3D abaixo direto no navegador — zero aplicativos instalados.</p>
+          <h2 id="wb-h2">Engenharia auditável de produção e abertura abaixo de 1 segundo no 4G.</h2>
+          <p id="wb-sub">Inspecione abaixo as camadas técnicas reais que entregamos em cada projeto e dispare o comparativo de velocidade contra sites comuns.</p>
         </div>
 
         <div class="wb-grid reveal-up">
-          <div class="wb-stage-card">
+          <div class="wb-stage-card arch-inspector-card">
             <div class="wb-toolbar">
-              <div class="wb-modes" id="wb-modes"></div>
-              <button type="button" class="wb-chip mono" id="wb-wire-btn">Modo CAD Wireframe</button>
+              <div class="wb-modes" id="wb-modes" role="tablist" aria-label="Camadas de arquitetura"></div>
+              <span class="telemetry-pill mono" id="arch-pill">99 / 100 · ZERO PLUGINS</span>
             </div>
-            <div class="wb-viewport-wrap">
-              <canvas id="workbench-3d-canvas" aria-label="Interactive 3D Product & Spatial Workbench"></canvas>
-              <div class="wb-hud" id="wb-hud">60 FPS · WebGL · PBR SHADED</div>
-            </div>
-            <div class="wb-bottom">
-              <div class="swatch-group" id="wb-finishes"></div>
-              <span class="mono" style="font-size:11.5px;color:var(--ink-3);">360° Orbit · Zero App Install</span>
+            <div class="arch-body">
+              <h3 class="arch-title" id="arch-title"></h3>
+              <p class="arch-desc" id="arch-desc"></p>
+              <pre class="arch-terminal mono" id="arch-code"></pre>
+              <div class="arch-metrics" id="arch-metrics"></div>
             </div>
           </div>
 
@@ -251,32 +332,64 @@
       </div>
     </section>
 
-    <!-- CHAPTER 6: WHO BUILDS IT + BRIDGE TO FULL /engineering/ ARCHIVE -->
+    <!-- CHAPTER 6: REAL HUMAN FOUNDER STORY, DOCUMENTARY FIELD PHOTOS & ANTI-SCAM VERIFICATION -->
     <section class="chapter" id="fundador">
-      <div class="wrap founder-layout reveal-up">
-        <div class="founder-mosaic">
-          <div class="fm-main">
-            <img src="./assets/photos/profile.jpg" alt="Fernando Almeida da Silva Filho" loading="lazy" />
-          </div>
-          <div class="fm-side">
-            <div class="fm-sub">
-              <img src="./assets/photos/btg-1.jpg" alt="Fernando Filho — BTG Pactual" loading="lazy" />
+      <div class="wrap">
+        <div class="founder-layout reveal-up">
+          <div class="founder-mosaic">
+            <button type="button" class="fm-main fm-photo-trigger" data-open-photo="7" aria-label="Ampliar retrato de Fernando Almeida da Silva Filho">
+              <img src="./assets/photos/profile.jpg" alt="Fernando Almeida da Silva Filho" loading="lazy" />
+              <span class="fm-cap mono" id="fm-cap-1">Fernando Filho · Franca &amp; SP</span>
+            </button>
+            <div class="fm-side">
+              <button type="button" class="fm-sub fm-photo-trigger" data-open-photo="0" aria-label="Ampliar foto de Fernando no BTG Pactual">
+                <img src="./assets/photos/btg-1.jpg" alt="Fernando Filho — BTG Pactual São Paulo" loading="lazy" />
+                <span class="fm-cap mono" id="fm-cap-2">BTG Pactual · SP</span>
+              </button>
+              <button type="button" class="fm-sub fm-photo-trigger" data-open-photo="1" aria-label="Ampliar foto de Fernando em operação no The Town">
+                <img src="./assets/photos/picbrand-1.jpg" alt="Fernando Filho com equipe técnica no palco do The Town" loading="lazy" />
+                <span class="fm-cap mono" id="fm-cap-3">The Town · Tech Lead</span>
+              </button>
             </div>
-            <div class="fm-sub">
-              <img src="./assets/photos/rockinrio-3.jpg" alt="Operação Rock in Rio" loading="lazy" />
+          </div>
+
+          <div class="founder-text">
+            <h2 id="founder-h2">Quem está por trás de cada linha de código: história real, rosto aberto e zero agência fantasma.</h2>
+            <p id="founder-p1"></p>
+            <p id="founder-p2"></p>
+            <p id="founder-p3"></p>
+            <div class="cred-tags" id="founder-tags"></div>
+            <div class="founder-cta-row">
+              <button type="button" class="btn btn-primary" id="founder-call-btn">Agendar Videochamada de 10 min →</button>
+              <a id="eng-archive-btn" class="btn btn-ghost" href="./engineering/">Abrir Acervo Completo de Engenharia →</a>
             </div>
           </div>
         </div>
 
-        <div class="founder-text">
-          <h2 id="founder-h2">Trate direto com o arquiteto de software sênior que constrói o seu sistema.</h2>
-          <p id="founder-p1"></p>
-          <p id="founder-p2"></p>
-          <div class="cred-tags" id="founder-tags"></div>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;">
-            <a id="eng-archive-btn" class="btn btn-primary" href="./engineering/">Explorar Acervo Completo de Engenharia →</a>
-            <a id="linkedin-btn" class="btn btn-ghost" href="https://www.linkedin.com/in/fernandofilho-9047a21a0/" target="_blank" rel="noopener">Perfil Oficial no LinkedIn ↗</a>
+        <!-- DOCUMENTARY FIELD PHOTO GALLERY (12 REAL PHOTOS + FILTER + LIGHTBOX) -->
+        <div class="founder-subblock reveal-up" id="fotos-reais">
+          <div class="subblock-head">
+            <div>
+              <h3 id="gal-h3">Bastidores reais: crachás físicos com foto, bancos, megaeventos e pódio nacional.</h3>
+              <p id="gal-sub">Clique em qualquer fotografia para ampliar em alta resolução e conferir os registros reais de operação em campo.</p>
+            </div>
+            <div class="gal-filters" id="gal-filters" role="group" aria-label="Filtrar fotografias"></div>
           </div>
+          <div class="doc-gallery-grid" id="founder-gallery"></div>
+        </div>
+
+        <!-- ANTI-SCAM VERIFICATION & OFFICIAL SOCIAL FOOTPRINT HUB -->
+        <div class="founder-subblock reveal-up" id="verificacao">
+          <div class="subblock-head">
+            <div>
+              <h3 id="ver-h3">Verificação anti-golpe e presença pública: confirme que sou 100% real em 30 segundos.</h3>
+              <p id="ver-sub">Consulte meu CNPJ ativo na Receita Federal, veja meus vídeos e rotina pessoal nas redes sociais ou peça uma chamada de vídeo ao vivo antes de fechar.</p>
+            </div>
+          </div>
+
+          <div class="proof-verify-grid" id="proof-verify-grid"></div>
+
+          <div class="social-hub-grid" id="social-hub-grid"></div>
         </div>
       </div>
     </section>
@@ -331,15 +444,18 @@
           <p style="margin:6px 0 0;" id="ft-compliance"></p>
         </div>
         <div class="ft-links">
+          <a href="#fundador" id="ft-founder-link">Quem Sou &amp; Fotos</a>
           <a href="./engineering/" id="ft-eng-link">Acervo de Engenharia</a>
-          <a href="https://fernandofilho.com/skape/" target="_blank" rel="noopener">Skape 3D CAD</a>
-          <a href="https://github.com/Fernandoenq" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/ferdnandalf/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com/@ferdinandomago" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.linkedin.com/in/fernandofilho-9047a21a0/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Fernandoenq" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linktr.ee/ferdnandalf" target="_blank" rel="noopener">Linktree</a>
         </div>
       </div>
       <div class="ft-bottom">
-        <span>© Fernando Filho Studio · Brazil · USA · Portugal · España</span>
-        <span class="mono">WebGL Shaders · 3D Globe · &lt;1.0s Edge Delivery</span>
+        <span>© Fernando Filho Studio · Based in Franca &amp; São Paulo, SP — Brazil · Remote B2B Engineering</span>
+        <span class="mono">FastAPI · Next.js · Rust · &lt;1.0s Edge Delivery</span>
       </div>
     </div>
   </footer>
@@ -348,18 +464,40 @@
   <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmd-title">
     <div class="cmd-modal">
       <div class="cmd-head">
-        <strong id="cmd-title">Navegação Rápida · Fernando Filho Studio</strong>
+        <strong id="cmd-title">Quick Command Palette · Fernando Filho Studio</strong>
         <span class="mono">ESC</span>
       </div>
       <div class="cmd-list">
-        <button type="button" class="cmd-item" data-cmd-go="#globo"><span>🌍 Globo 3D — Demanda 4 Países &amp; Fiscal</span><span class="mono">↵</span></button>
-        <button type="button" class="cmd-item" data-cmd-go="#cases"><span>🚀 6 Verticais Estratégicas &amp; Demos</span><span class="mono">↵</span></button>
-        <button type="button" class="cmd-item" data-cmd-go="#solucoes"><span>🧭 Soluções Sob Medida &amp; Processo</span><span class="mono">↵</span></button>
-        <button type="button" class="cmd-item" data-cmd-go="demos/spatial-cpq/"><span>📐 Demo Ao Vivo: FF Spatial CPQ (Planta CAD 1:50 .SVG + 3D)</span><span class="mono">↗</span></button>
-        <button type="button" class="cmd-item" data-cmd-go="demos/arena-3d/"><span>🏟️ Demo Ao Vivo: Arena Sightline 3D (Digital Twin POV)</span><span class="mono">↗</span></button>
-        <button type="button" class="cmd-item" data-cmd-go="demos/b2b-ai-erp/"><span>🤖 Demo Ao Vivo: Enterprise B2B AI Copilot &amp; Contratos A4</span><span class="mono">↗</span></button>
-        <button type="button" class="cmd-item" data-cmd-go="https://fernandofilho.com/skape/"><span>🧊 Demo Ao Vivo: Skape 3D B-Rep CAD Studio</span><span class="mono">↗</span></button>
-        <button type="button" class="cmd-item" data-cmd-go="eng"><span>⚙️ Abrir Acervo Completo de Engenharia (Rust, 15 Jogos, OBR)</span><span class="mono">→</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="#fundador"><span>About Me — Real Story, 12 Field Photos &amp; Anti-Scam Verification</span><span class="mono">↵</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="#globo"><span>Brazil HQ &amp; Cross-Border Remote Billing (USD W-8BEN-E / EUR SEPA)</span><span class="mono">↵</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="#cases"><span>6 Strategic Engineering Verticals &amp; Live Demos</span><span class="mono">↵</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="#solucoes"><span>Tailored Solutions &amp; 50/50 Milestone Process</span><span class="mono">↵</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="https://www.instagram.com/ferdnandalf/"><span>Personal Instagram (@ferdnandalf)</span><span class="mono">↗</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="https://www.youtube.com/@ferdinandomago"><span>Official YouTube Channel (@ferdinandomago)</span><span class="mono">↗</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="demos/b2b-ai-erp/"><span>Live Demo: Enterprise B2B AI Copilot &amp; Paginated A4 Contracts</span><span class="mono">↗</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="demos/spatial-cpq/"><span>Live Demo: FF Spatial CPQ (1:50 .SVG CAD Blueprint &amp; Quoting)</span><span class="mono">↗</span></button>
+        <button type="button" class="cmd-item" data-cmd-go="eng"><span>Open Full Engineering Archive (Rust, 15 Games, Robotics)</span><span class="mono">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTARY PHOTO LIGHTBOX MODAL -->
+  <div class="photo-lb" id="photo-lb" role="dialog" aria-modal="true" aria-labelledby="plb-caption" hidden>
+    <div class="plb-dialog">
+      <div class="plb-head">
+        <span class="mono plb-counter" id="plb-counter">1 / 12</span>
+        <div class="plb-actions">
+          <button type="button" class="plb-nav-btn" id="plb-prev" aria-label="Foto anterior">←</button>
+          <button type="button" class="plb-nav-btn" id="plb-next" aria-label="Próxima foto">→</button>
+          <button type="button" class="plb-close-btn mono" id="plb-close">ESC ✕</button>
+        </div>
+      </div>
+      <div class="plb-stage">
+        <img id="plb-img" src="./assets/photos/btg-1.jpg" alt="Fernando Almeida da Silva Filho — BTG Pactual" loading="lazy" />
+      </div>
+      <div class="plb-foot">
+        <strong id="plb-title"></strong>
+        <p id="plb-caption"></p>
       </div>
     </div>
   </div>

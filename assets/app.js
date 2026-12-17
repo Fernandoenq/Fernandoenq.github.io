@@ -10,32 +10,7 @@ function detectInitialLang() {
     if (qLang === "en") return "en";
   } catch (_) {}
 
-  const saved = localStorage.getItem("ff_lang");
-  if (saved && PORTFOLIO_DATA.ui[saved]) return saved;
-
-  const navLang = (navigator.language || "en").toLowerCase();
-  let tz = "";
-  try {
-    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-  } catch (_) {}
-
-  if (
-    navLang === "pt-pt" ||
-    tz === "Europe/Lisbon" ||
-    tz === "Atlantic/Madeira" ||
-    tz === "Atlantic/Azores"
-  ) {
-    return "pt_pt";
-  }
-  if (
-    navLang.startsWith("es") ||
-    tz === "Europe/Madrid" ||
-    tz === "Atlantic/Canary" ||
-    tz === "Africa/Ceuta"
-  ) {
-    return "es";
-  }
-  if (navLang.startsWith("pt")) return "pt";
+  // Primary language of the site is English unless explicitly requested via ?lang=
   return "en";
 }
 
