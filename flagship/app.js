@@ -4,7 +4,7 @@
 (function () {
   var PREFIX = window.__FLAGSHIP_PREFIX || "./";
   var CONTACT = {
-    email: "fernandohenriquefilho09@gmail.com",
+    email: "fernando@fernandofilho.com",
     whatsapp: "5516993437792",
     linkedin: "https://www.linkedin.com/in/fernandofilho-9047a21a0/",
     engineeringPath: PREFIX + "engineering/"
