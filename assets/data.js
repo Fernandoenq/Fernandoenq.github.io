@@ -318,7 +318,7 @@ export const PORTFOLIO_DATA = {
       en: "Standalone 3D .skp binary reader/writer, Pure Python Zero-DLL B-Rep solid topology kernel (540+ geometry tests), ctypes bridge, FastAPI sidecar, and interactive Three.js WebGL CAD/BIM workspace with Outliner, Tags, gizmos, and OBJ/DXF/IFC export.",
       tags: ["Python 3.12", "Zero-DLL B-Rep", "ctypes", "FastAPI", "Three.js WebGL"],
       links: [
-        { primary: true, url: "https://fernandoenq.github.io/skape/", pt: "🌐 Demo 3D WebGL Ao Vivo", pt_pt: "🌐 Testar Estúdio 3D no Navegador", en: "🌐 Live 3D WebGL Demo" },
+        { primary: true, url: "https://fernandofilho.com/skape/", pt: "🌐 Demo 3D WebGL Ao Vivo", pt_pt: "🌐 Testar Estúdio 3D no Navegador", en: "🌐 Live 3D WebGL Demo" },
         { primary: false, url: "https://github.com/Fernandoenq/skape/releases/tag/v1.0.0", pt: "⬇ Release v1.0.0", en: "⬇ Release v1.0.0" },
         { primary: false, url: "https://github.com/Fernandoenq/skape", pt: "Código →", pt_pt: "Código-Fonte →", en: "Source →" }
       ]

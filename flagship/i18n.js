@@ -46,7 +46,7 @@ window.FLAGSHIP_DATA = {
       flagName: { pt_br: "🇵🇹 Portugal", pt_pt: "🇵🇹 Portugal", es: "🇵🇹 Portugal", en: "🇵🇹 Portugal" },
       shot: "assets/shots/skape.png",
       speed: "0.7 s",
-      url: "https://fernandoenq.github.io/skape/",
+      url: "https://fernandofilho.com/skape/",
       title: {
         pt_br: "Portugal & UE — Configuradores 3D Industriais & Portais Exportadores",
         pt_pt: "Portugal & UE — Configuradores 3D Industriais & Portais Exportadores",
@@ -251,7 +251,7 @@ window.FLAGSHIP_DATA = {
       id: "skape-cad",
       shot: "assets/shots/skape.png",
       badge: "ZERO-DLL · B-REP CAD",
-      url: "https://fernandoenq.github.io/skape/",
+      url: "https://fernandofilho.com/skape/",
       tag: {
         pt_br: "Engenharia CAD 3D WebGL · Modelagem de Precisão",
         pt_pt: "Engenharia CAD 3D WebGL · Modelação de Precisão",
