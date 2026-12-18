@@ -48,10 +48,10 @@ window.FLAGSHIP_DATA = {
       speed: "0.7 s",
       url: "demos/spatial-cpq/",
       title: {
-        pt_br: "Exportação Remota p/ EUA — Demo Autoral: Planta CAD 1:50 (.SVG) & CPQ",
-        pt_pt: "Exportação Remota p/ EUA — Demo Autoral: Planta CAD 1:50 (.SVG) & CPQ",
-        es: "Exportación Remota a EE. UU. — Demo Propia: Plano CAD 1:50 (.SVG) y CPQ",
-        en: "Remote Engineering for US Companies — Live Demo: 1:50 CAD (.SVG) CPQ"
+        pt_br: "Exportação Remota p/ EUA — Sites <1s, Showrooms 3D WebGL & CPQ CAD",
+        pt_pt: "Exportação Remota p/ EUA — Websites <1s, Showrooms 3D WebGL & CPQ",
+        es: "Exportación Remota a EE. UU. — Webs <1s, Showrooms 3D WebGL y CPQ",
+        en: "Remote Engineering for US Companies — Sub-Second Web, 3D WebGL & CPQ"
       },
       sector: {
         pt_br: "Disponível p/ Contratação Remota · Fuso Brasília ⇄ EST (1h–2h dif.)",
@@ -85,10 +85,10 @@ window.FLAGSHIP_DATA = {
       speed: "0.7 s",
       url: "engineering/#software",
       title: {
-        pt_br: "Exportação Remota p/ Portugal — Web <1s, Sistemas B2B & Software Rust",
-        pt_pt: "Atendimento Remoto p/ Portugal — Web <1s, Sistemas B2B & Software Rust",
-        es: "Atención Remota para Portugal — Web <1s, Sistemas B2B y Software Rust",
-        en: "Remote Engineering for Portugal — Sub-Second Web, B2B SaaS & Native Rust"
+        pt_br: "Exportação Remota p/ Portugal — Sites <1s, Showrooms 3D WebGL & Sistemas B2B",
+        pt_pt: "Atendimento Remoto p/ Portugal — Websites <1s, Showrooms 3D WebGL & Sistemas B2B",
+        es: "Atención Remota para Portugal — Webs <1s, Showrooms 3D WebGL y Sistemas B2B",
+        en: "Remote Engineering for Portugal — Sub-Second Web, 3D WebGL & B2B Systems"
       },
       sector: {
         pt_br: "Mesmo Idioma · Atendimento Remoto do Brasil no Fuso de Lisboa",
@@ -122,22 +122,22 @@ window.FLAGSHIP_DATA = {
       speed: "0.7 s",
       url: "engineering/#projects",
       title: {
-        pt_br: "Exportação Remota p/ Espanha — Web <1s, CPQ CAD & Tótens Touch 55\"",
-        pt_pt: "Atendimento Remoto p/ Espanha — Web <1s, CPQ CAD & Quiosques 55\"",
-        es: "Atención Remota desde Brasil para España — Web <1s, CPQ CAD y Tótems 55\"",
-        en: "Remote Engineering for Spain — Sub-Second Web, CAD CPQ & 55\" Kiosks"
+        pt_br: "Exportação Remota p/ Espanha — Sites <1s, Showrooms 3D WebGL & Sistemas Web",
+        pt_pt: "Atendimento Remoto p/ Espanha — Websites <1s, Showrooms 3D WebGL & Sistemas Web",
+        es: "Ingeniería Remota para España — Webs <1s, Showrooms 3D WebGL y Sistemas Web",
+        en: "Remote Engineering for Spain — Sub-Second Web, 3D WebGL Showrooms & Web Systems"
       },
       sector: {
-        pt_br: "Atendimento Remoto do Brasil · Experiência Comprovada em Megaeventos",
-        pt_pt: "Atendimento Remoto do Brasil · Experiência Comprovada em Grandes Eventos",
+        pt_br: "Atendimento Remoto do Brasil · Bagagem Real em Operações de 100k Pessoas",
+        pt_pt: "Atendimento Remoto do Brasil · Bagagem Real em Operações de Alta Pressão",
         es: "Ingeniería Directa desde São Paulo · Horario compatible con Madrid/BCN",
-        en: "Remote Delivery from Brazil · Proven Mission-Critical Event Software"
+        en: "Remote Delivery from Brazil · Battle-Tested High-Traffic Engineering"
       },
       desc: {
-        pt_br: "Bagagem real liderando tótens interativos e sistemas de alto fluxo em grandes eventos no Brasil (Rock in Rio, Lollapalooza e The Town), disponível remotamente para agências e empresas no Brasil e na Espanha.",
-        pt_pt: "Experiência real no terreno em grandes eventos no Brasil (Rock in Rio, Lollapalooza e The Town), disponível remotamente para agências e empresas ibéricas.",
-        es: "No somos una agencia fantasma con dirección falsa en Madrid: opero directamente desde São Paulo (Brasil) con experiencia real en eventos de 100.000 personas y 5 horas diarias de solapamiento con España.",
-        en: "Zero fake virtual addresses in Madrid: direct senior engineering from São Paulo backed by real 100,000-visitor festival deployments in Brazil and daily CET overlap."
+        pt_br: "Desenvolvimento remoto de sites de alta conversão <1s, configuradores 3D WebGL e sistemas web para empresas na Espanha — respaldado pela bagagem real liderando operações críticas de 100 mil pessoas no Brasil (Rock in Rio, Lollapalooza e The Town).",
+        pt_pt: "Desenvolvimento remoto de websites <1s, showrooms 3D WebGL e sistemas web para empresas ibéricas — respaldado pela experiência real no terreno liderando operações críticas em megaeventos no Brasil (Rock in Rio, Lollapalooza e The Town).",
+        es: "Sin oficinas virtuales falsas en Madrid: desarrollo remoto directo desde São Paulo (webs <1s, configuradores 3D WebGL y sistemas B2B), respaldado por experiencia real liderando infraestructura crítica en eventos de 100.000 personas y 5 h diarias de solapamiento con España.",
+        en: "Zero fake virtual addresses in Madrid: direct senior engineering from São Paulo delivering sub-second websites, 3D WebGL configurators, and B2B platforms — backed by real 100,000-visitor mission-critical deployments in Brazil and daily CET overlap."
       },
       taxBadge: {
         pt_br: "EXPORTAÇÃO BRASIL → ESPANHA · INVOICE EUR",
@@ -357,25 +357,25 @@ window.FLAGSHIP_DATA = {
     {
       id: "megaevents-iot",
       shot: "assets/photos/rockinrio-3.jpg",
-      badge: "ROCK IN RIO · ESP32 + TOUCH 55\"",
+      badge: "ROCK IN RIO · 100K PÚBLICO · 100% UPTIME",
       url: "engineering/#projects",
       tag: {
-        pt_br: "Tótens Touch 55\", Jogos Promocionais & Hardware IoT White-Label",
-        pt_pt: "Quiosques Táteis 55\", Jogos Promocionais & IoT White-Label",
-        es: "Tótems Táctiles 55\", Juegos Interactivos e IoT Marca Blanca",
-        en: "55\" Touch Kiosks, Promotional Games & Physical IoT Hardware"
+        pt_br: "Bagagem de Engenharia sob Pressão · Rock in Rio, Lollapalooza & The Town",
+        pt_pt: "Bagagem de Engenharia sob Pressão · Rock in Rio, Lollapalooza & The Town",
+        es: "Ingeniería Probada Bajo Presión · Rock in Rio, Lollapalooza y The Town",
+        en: "Battle-Tested Engineering Proof · Rock in Rio, Lollapalooza & The Town"
       },
       title: {
-        pt_br: "Ativações Físicas & Tótens Interativos em Megaeventos (100% Uptime)",
-        pt_pt: "Ativações Físicas & Quiosques Táteis em Grandes Eventos (100% Uptime)",
-        es: "Activaciones Físicas y Tótems Táctiles en Macroeventos (100% Uptime)",
-        en: "Mission-Critical Touch Kiosks & ESP32 IoT Systems at Mega-Festivals"
+        pt_br: "Engenharia de Missão Crítica Comprovada em Operações de 100.000 Pessoas",
+        pt_pt: "Engenharia de Missão Crítica Comprovada em Operações de 100.000 Pessoas",
+        es: "Ingeniería de Misión Crítica Probada en Operaciones de 100.000 Personas",
+        en: "Mission-Critical Systems Proven Across 100,000-Visitor Live Operations"
       },
       desc: {
-        pt_br: "Sistemas interativos de alto fluxo operados presencialmente em Rock in Rio, Lollapalooza e The Town: jogos touch 60 FPS de captação de leads, controle físico ESP32 e sincronização offline-first sem quedas.",
-        pt_pt: "Sistemas interativos de elevado fluxo operados no Rock in Rio e Lollapalooza: software White-Label para quiosques táteis 55\" em feiras, captação gamificada de leads e hardware ESP32.",
-        es: "Sistemas interactivos de alto tráfico desplegados en Rock in Rio y Lollapalooza: software en marca blanca para tótems de 55\" en ferias, captación gamificada y control físico ESP32.",
-        en: "High-throughput interactive software & ESP32 hardware proven on the ground at Rock in Rio, Lollapalooza, and The Town — available for agencies needing bulletproof 55\" touch installations."
+        pt_br: "Histórico real liderando infraestrutura DevOps e sistemas interativos de alto fluxo nos maiores festivais do Brasil com zero quedas — o mesmo rigor técnico aplicado hoje aos seus sites <1s, showrooms 3D WebGL e plataformas B2B.",
+        pt_pt: "Histórico real no Brasil liderando infraestrutura DevOps e sistemas de elevado tráfego no Rock in Rio e Lollapalooza sem falhas — o mesmo rigor de engenharia aplicado hoje ao vosso website <1s, showroom 3D WebGL ou sistema B2B.",
+        es: "Trayectoria real en Brasil liderando infraestructura DevOps y sistemas de alto tráfico en Rock in Rio y Lollapalooza con 100% de disponibilidad — la misma disciplina técnica aplicada hoy a su web <1s, showroom 3D WebGL o plataforma B2B.",
+        en: "Verifiable track record in Brazil leading live DevOps infrastructure and high-throughput interactive systems at Rock in Rio, Lollapalooza, and The Town — bringing zero-downtime discipline to your commercial website, 3D WebGL studio, or B2B software."
       },
       cta: {
         pt_br: "Ver fotos & cases de festivais →",
@@ -914,17 +914,17 @@ window.FLAGSHIP_DATA = {
         {
           time: "Entrega: 10 a 15 dias úteis",
           pop: "Maior ROI Comercial",
-          name: "Orçador Visual CPQ, Planta CAD (.SVG) ou Totem Interativo",
-          desc: "Para indústrias, construtoras, arquitetura, mobiliário, franquias e agências de feiras/eventos.",
+          name: "Showroom 3D WebGL, Orçador Visual CPQ & Planta CAD (.SVG)",
+          desc: "Para construtoras, reformas, marcenarias, caixilharias, arquitetura, indústrias e mobiliário sob medida.",
           from: "MODELO DE PROJETO",
           val: "Sob medida · Escopo conforme projeto",
           terms: "50% início · 50% aprovação · Sem licença SaaS mensal",
-          cta: "Solicitar Orçador CPQ / Totem",
+          cta: "Solicitar Showroom 3D / CPQ",
           feats: [
-            "Simulador comercial paramétrico, Planta CAD 1:50 (.SVG) ou jogo promocional",
-            "Regras reais de engenharia/produto e cálculo instantâneo de orçamento (CPQ)",
-            "Roda direto no celular e desktop sem instalar aplicativo",
-            "Opção de modo Kiosk Touch 55\" offline-first ou integração IoT ESP32",
+            "Showroom 3D WebGL interativo em tempo real (materiais, cotas e luz)",
+            "Planta técnica CAD 1:50 (.SVG) e cálculo instantâneo de escopo/orçamento (CPQ)",
+            "Roda direto no celular e desktop a 60 FPS sem instalar aplicativo",
+            "Integração direta do escopo 3D configurado ao e-mail/CRM de vendas",
             "100% do código entregue à sua empresa (disponível também White-Label)"
           ]
         },
@@ -1118,17 +1118,17 @@ window.FLAGSHIP_DATA = {
         {
           time: "Prazo: 10 a 15 dias úteis",
           pop: "Maior Retorno Comercial",
-          name: "Orçador Visual CPQ, Planta CAD (.SVG) ou Quiosque Tátil",
-          desc: "Para fabricantes industriais, construção, mobiliário, stands feriais e agências de ativação.",
+          name: "Showroom 3D WebGL, Configurador Visual CPQ & Planta CAD (.SVG)",
+          desc: "Para fabricantes industriais, construção, caixilharia, mobiliário por medida e arquitetura.",
           from: "MODELO DE ADJUDICAÇÃO",
           val: "À medida · Engenharia personalizada",
           terms: "50% início · 50% aprovação · Zero licenças SaaS mensais",
-          cta: "Solicitar Projeto CPQ / Quiosque",
+          cta: "Solicitar Showroom 3D / CPQ",
           feats: [
-            "Configurador paramétrico CPQ, gerador CAD 1:50 (.SVG) ou sistema interativo",
-            "Regras de compatibilidade técnica e cálculo automático de orçamento",
+            "Showroom 3D WebGL interativo em tempo real (acabamentos, cotas e luz solar)",
+            "Gerador CAD 1:50 (.SVG), regras técnicas e cálculo automático de orçamento",
             "Execução fluida em telemóvel e computador sem instalar aplicações",
-            "Modo Quiosque Tátil 55\" offline-first para feiras e eventos",
+            "Envio automático da configuração 3D diretamente para a equipa comercial",
             "Titularidade integral do código (disponível também em White-Label)"
           ]
         },
@@ -1322,17 +1322,17 @@ window.FLAGSHIP_DATA = {
         {
           time: "Entrega: 10 a 15 días laborables",
           pop: "Mayor Conversión B2B",
-          name: "Presupuestador Visual CPQ, Plano CAD (.SVG) o Tótem Táctil",
-          desc: "Para fabricantes industriales, arquitectura ferial, construcción y agencias de eventos.",
+          name: "Showroom 3D WebGL, Presupuestador Visual CPQ y Plano CAD (.SVG)",
+          desc: "Para fabricantes, cerramientos, reformas, carpintería a medida, arquitectura ferial e industria.",
           from: "MODELO DE PROYECTO",
           val: "A medida · Ingeniería personalizada",
           terms: "50% inicio · 50% tras aprobación · Sin licencias SaaS",
-          cta: "Solicitar Proyecto CPQ / Tótem",
+          cta: "Solicitar Showroom 3D / CPQ",
           feats: [
-            "Simulador comercial paramétrico, planificador CAD 1:50 (.SVG) o app interactiva",
-            "Reglas técnicas de ingeniería y presupuesto instantáneo (Visual CPQ)",
-            "Ejecución directa en móvil y escritorio sin instalar aplicaciones",
-            "Modo tótem táctil 55\" offline-first o integración IoT ESP32 para ferias",
+            "Configurador espacial 3D WebGL en tiempo real (acabados, cotas y soleamiento)",
+            "Planificador CAD 1:50 (.SVG), reglas técnicas y presupuesto instantáneo (CPQ)",
+            "Ejecución fluida en móvil y escritorio sin instalar aplicaciones",
+            "Integración directa de la configuración 3D con el formulario comercial/CRM",
             "100% del código en propiedad (disponible también en marca blanca)"
           ]
         },
@@ -1526,17 +1526,17 @@ window.FLAGSHIP_DATA = {
         {
           time: "Turnaround: 10 to 15 business days",
           pop: "Highest B2B Conversion Lift",
-          name: "Interactive Visual CPQ, Parametric CAD Quoting or Touch Kiosk",
-          desc: "For custom manufacturers, builders, spatial architects, franchises, and live-event agencies.",
+          name: "Interactive 3D WebGL Showroom, Visual CPQ & CAD Quoting",
+          desc: "For custom builders, remodelers, cabinetry & glazing manufacturers, architects, and B2B brands.",
           from: "ENGAGEMENT MODEL",
           val: "Tailored Scope · Custom Engineering",
           terms: "50% start · 50% on approval · Zero SaaS per-seat fees",
-          cta: "Request CPQ / Interactive Scope",
+          cta: "Request 3D Showroom / CPQ Scope",
           feats: [
-            "Parametric Visual CPQ calculator, 1:50 .SVG CAD blueprint generator, or promo game",
-            "Hard-linked engineering compatibility rules & instant price quoting",
+            "Real-time 3D WebGL configurator (custom finishes, dimensions, joinery & lighting)",
+            "Parametric 1:50 .SVG CAD blueprint generator & instant scope/CPQ quoting",
             "Runs smoothly inside mobile & desktop browsers with zero app downloads",
-            "Optional offline-first 55\" touchscreen kiosk mode or ESP32 hardware bridge",
+            "Attaches the visitor's exact 3D configuration directly into your sales intake",
             "100% proprietary codebase (also available White-Label for agencies)"
           ]
         },
