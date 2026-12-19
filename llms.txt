@@ -1,0 +1,34 @@
+# Fernando Filho Studio
+
+> Senior software engineering studio based in Franca and São Paulo, Brazil (CNPJ 55.839.541/0001-08), led by Fernando Almeida da Silva Filho (ex-BTG Pactual & Rock in Rio Tech Lead). Builds sub-second commercial websites (<0.7s LCP), interactive 3D WebGL / parametric 1:50 .SVG CAD & CPQ quoting engines, and custom FastAPI + Next.js AI B2B platforms for companies in the US, EU (Portugal & Spain), and Brazil under a 50/50 milestone payment model with 100% source-code ownership.
+
+## Core Services & Architecture
+
+- **Sub-Second Commercial Websites & Bespoke 3D WebGL Showrooms (<0.7s on 4G):** Zero-bloat, AI-search-ready (GEO/AEO + JSON-LD Schema) commercial websites and interactive Three.js / GLSL WebGL product & venue showcases engineered to maximize paid-traffic conversion without recurring platform lock-in.
+- **Interactive Parametric CAD (.SVG 1:50) & CPQ Quoting Engines:** Browser-native Configure-Price-Quote calculators with live bill-of-materials (BOM), engineering rules, and automated A4 commercial proposal generation.
+- **Custom AI & B2B Operational Platforms (FastAPI + Next.js + PostgreSQL):** Production-grade multi-tenant SaaS, ERP/CRM automation, WhatsApp/payment webhooks, and AI agent workflows delivered with automated test suites and clean layered architecture.
+
+## Engagement & Trust Model
+
+- **Legal Entity:** `55.839.541 Fernando Almeida da Silva Filho` (Brazilian CNPJ `55.839.541/0001-08`, registered in São Paulo, Brazil; W-8BEN-E compliant for 0% US withholding on cross-border software export).
+- **Payment Structure:** 50% upfront upon kickoff / approved interactive preview + 50% upon production delivery. Full IP and repository ownership transferred to the client.
+- **Languages Served:** English (`en`, primary), Portuguese — Brazil (`pt-BR`), Portuguese — Portugal (`pt-PT`), and Spanish (`es`).
+- **Official Contact:** `mailto:fernando@fernandofilho.com` | LinkedIn: `https://www.linkedin.com/in/fernandofilho-9047a21a0/` | GitHub: `https://github.com/Fernandoenq`
+
+## Primary Pages & Interactive Live Demos
+
+- [Fernando Filho Studio — Flagship Home (EN)](https://fernandofilho.com/): Main studio overview, 4G Core Web Vitals benchmark, architecture workbench, pricing/milestones, and verified founder identity.
+- [Português (Brasil)](https://fernandofilho.com/?lang=pt-br): Versão completa em português para empresas no Brasil.
+- [Português (Portugal)](https://fernandofilho.com/?lang=pt-pt): Versão dedicada para empresas em Portugal.
+- [Español (España)](https://fernandofilho.com/?lang=es): Versión dedicada para empresas en España y mercados hispanohablantes.
+- [Engineering Archive & Open-Source / Game Engines Portfolio](https://fernandofilho.com/engineering/): Complete archive of production systems, Rust desktop tools (SenseDeck, Media Catcher Studio, HEIC Converter), Unity 6 engines, robotics awards (OBR), and enterprise deliveries (BTG Pactual, Rock in Rio, SESI-SP).
+- [Live Demo — Spatial 1:50 Parametric CAD & CPQ Quoting Engine](https://fernandofilho.com/demos/spatial-cpq/): Interactive browser-native architectural/industrial CPQ configurator with live .SVG technical blueprint export.
+- [Live Demo — AI-Powered B2B Proposal & ERP Automation](https://fernandofilho.com/demos/b2b-ai-erp/): Interactive simulation of automated BOM extraction, paginated A4 contract generation, and milestone billing.
+- [Live Demo — Arena Sightline 3D WebGL Virtual Ticketing POV](https://fernandofilho.com/demos/arena-3d/): GPU-instanced 3D sports arena digital twin with first-person seat sightline inspection.
+
+## Verified Profiles
+
+- [GitHub (@Fernandoenq)](https://github.com/Fernandoenq)
+- [LinkedIn (Fernando Filho)](https://www.linkedin.com/in/fernandofilho-9047a21a0/)
+- [Instagram (@ferdnandalf)](https://www.instagram.com/ferdnandalf/)
+- [YouTube (@ferdinandomago)](https://www.youtube.com/@ferdinandomago)

@@ -439,8 +439,11 @@ if (avatarBox) {
 
 renderAll();
 if (window.location.hash) {
-  const target = document.querySelector(window.location.hash);
-  if (target) target.scrollIntoView({ behavior: "instant" });
+  try {
+    const rawId = decodeURIComponent(window.location.hash.slice(1));
+    const target = rawId ? document.getElementById(rawId) : null;
+    if (target) target.scrollIntoView({ behavior: "instant" });
+  } catch (_) {}
 }
 
 // Interactive 60 FPS 3D Multi-Model Stage (0: B-Rep Architectural Pavilion, 1: OBR Rescue Rover, 2: Toroidal Mesh)

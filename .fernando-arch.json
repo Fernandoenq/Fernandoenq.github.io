@@ -1,0 +1,31 @@
+{
+  "fernando_arch": "1.1",
+  "generated_at": "2026-12-19T14:00:00Z",
+  "project_name": "Fernando Filho Studio — Flagship & Engineering Portfolio",
+  "project_slug": "fernandofilho-studio",
+  "responsible_dev": "Fernando Almeida da Silva Filho",
+  "github_repo": "Fernandoenq/Fernandoenq.github.io",
+  "frontend": "none",
+  "backend": "none",
+  "database": "none",
+  "storage": "none",
+  "deploy": "vercel",
+  "infrastructure_required": false,
+  "architecture": "mvc",
+  "theme": "fernando",
+  "admin": false,
+  "metrics": false,
+  "mocks": false,
+  "domains": {
+    "public": "https://fernandofilho.com",
+    "api": ""
+  },
+  "ports": {
+    "frontend": 8080,
+    "backend": 0
+  },
+  "network": {
+    "name": "static-github-pages",
+    "cross_host": "https"
+  }
+}
