@@ -51,8 +51,8 @@ export function applySpanishLocalization(PORTFOLIO_DATA) {
       title: "Plataformas Empresariales y Activaciones para Ferias y Festivales",
       sub: "Arquitecturas B2B/SaaS entregadas a empresas y agencias en marca blanca, junto con más de 15 operaciones críticas lideradas para marcas globales (Rock in Rio, Coca-Cola, FedEx, AWS Summit) con cero caídas.",
       filters: [
-        { id: "all", label: "Todos (21)" },
-        { id: "b2b", label: "Plataformas B2B y SaaS (6)" },
+        { id: "all", label: "Todos (23)" },
+        { id: "b2b", label: "Plataformas B2B y SaaS (8)" },
         { id: "festival", label: "Festivales e IA Generativa (6)" },
         { id: "iot", label: "Hardware, RFID e IoT (4)" },
         { id: "advergame", label: "Advergames y Tótem Táctil (5)" }
@@ -61,7 +61,7 @@ export function applySpanishLocalization(PORTFOLIO_DATA) {
     secCareer: {
       eyebrow: "Trayectoria Profesional",
       title: "Experiencia y Liderazgo Técnico",
-      sub: "8 etapas profesionales combinando arquitectura de software B2B internacional, dirección de equipos DevOps en grandes eventos, banca de inversión (BTG Pactual), producción 3D y docencia en robótica."
+      sub: "9 etapas profesionales combinando arquitectura de software B2B internacional, recontratación sénior por antiguo empleador, dirección DevOps en grandes eventos, BTG Pactual (Summer Intern) y robótica."
     },
     secRobotics: {
       eyebrow: "Raíces en la Ingeniería, Academia y Stack Vertical",
@@ -83,10 +83,10 @@ export function applySpanishLocalization(PORTFOLIO_DATA) {
       eduP1: "Titulado por la Facultad de Tecnología de Franca (CEETEPS, 2020–2024). Seleccionado en el Programa de Intercambio Cultural de CEETEPS (2022) por expediente académico sobresaliente.",
       eduP2: "Trabajo Fin de Grado: FATEC Simulator / FatecGame — simulación 3D interactiva en Unity con Realidad Aumentada y mando arcade físico propio, catalogada permanentemente en el repositorio académico oficial RIC-CPS.",
       eduSteps: [
-        { k: "FATEC São Paulo", v: "Análisis y Desarrollo de Sistemas (2020–2024)" },
+        { k: "FATEC São Paulo", v: "Análisis y Desarrollo de Sistemas · Diploma n.º 202451030" },
         { k: "Tesis RIC-CPS", v: "Proyecto Unity + Realidad Aumentada en archivo estatal" },
-        { k: "Mérito Académico", v: "Becado en el programa estatal de mérito (2022)" },
-        { k: "+250h Certificaciones", v: "AWS Cloud, Python, Blender (144h), C#/.NET, React e Industria 4.0" }
+        { k: "Cyber y RGPD/LGPD", v: "Cisco Cybersecurity · FIAP Blockchain (40h) · Privacidad Datos" },
+        { k: "+300h Certificaciones", v: "AWS Cloud, Python, Blender (144h), C#/.NET, Industria 4.0 y 5G" }
       ]
     },
     secTrust: {
@@ -161,6 +161,8 @@ export function applySpanishLocalization(PORTFOLIO_DATA) {
   });
 
   const casesEs = [
+    ["EdTech Corporativa · Recontratado como Arquitecto B2B", "Plataforma Marca Blanca con 20 Agentes IA y Clean Architecture NestJS 11", "Invitado a regresar años después por un antiguo empleador como arquitecto B2B externo para definir la arquitectura global (NestJS 11 + Prisma 6 + PostgreSQL + Redis) y una plataforma con 20 agentes IA encadenados.", "Monorepo React 19 + Vite 8 + NestJS 11 con SSO transparente y validación estricta Zod."],
+    ["Gráficos en Tiempo Real · Shaders GPU Deterministas", "18 Pipelines Procedurales WebGL2 y Renderizado GPU Rust/Bevy", "Suite de ingeniería gráfica combinando shaders GLSL WebGL2 puros y composición GPU determinista (Rust/Bevy ECS) para simulaciones físicas, cáusticas ópticas y visualización científica a 60 FPS.", "Cero vídeos MP4 pesados: escenas matemáticas en GPU que cargan en milisegundos."],
     ["Plataforma B2B · Industria y Venta Técnica", "Sistema Comercial B2B y Motor 3D en Navegador (250 MB GLB/FBX)", "Plataforma corporativa de presupuestos, ingeniería de producto y visualización 3D en navegador capaz de transmitir mallas CAD pesadas de hasta 250 MB a 60 FPS con LOD dinámico.", "Respaldada por 274 pruebas automatizadas en Pytest cubriendo reglas comerciales, seguridad y pipeline 3D."],
     ["EdTech y Simulación · Consultoría B2B", "Metaverso Educativo 3D WebGL y App Móvil", "Showroom y campus virtual 3D multijugador en el navegador integrado con aplicación móvil React Native/Expo para grandes ferias educativas.", "Comunicación en tiempo real vía WebSockets y compresión avanzada de activos para WebGL."],
     ["Producto Propio · Gráficos 3D en Tiempo Real", "Arena POV 3D — Gemelo Digital de Estadios (20.000+ Asientos)", "Plataforma de venta de entradas con gemelo digital 3D completo del recinto, renderizando más de 20.000 localidades a 60 FPS con vuelo de cámara y vista en primera persona desde cada butaca.", "Elimina la incertidumbre de visibilidad al comprar entradas desde el móvil u ordenador."],
@@ -193,7 +195,8 @@ export function applySpanishLocalization(PORTFOLIO_DATA) {
   });
 
   const careerEs = [
-    ["Jul 2024 — Actualidad", "Fundador, Arquitecto de Software y Consultor B2B Internacional", "Fernando Filho — Ingeniería de Software y Sistemas 3D · Remoto (España, UE, EE. UU. y Brasil)", "Práctica independiente B2B diseñando y entregando plataformas empresariales full-stack, configuradores y visores 3D/CAD en navegador (mallas GLB de 250 MB y núcleos B-Rep Zero-DLL), experiencias WebAR, automatización con IA, aplicaciones nativas en Rust y motores comerciales en Unity Asset Store."],
+    ["Oct 2026 — Actualidad", "Arquitecto de Software Full-Stack y WebGL (Consultor B2B Recontratado)", "Ecosistema TWE / CFD Educación · Remoto (Arquitectura B2B Externa)", "Invitado a regresar años después de mi primera etapa (2022–2023), ahora como arquitecto B2B independiente, definiendo el estándar Clean Architecture (NestJS 11, Prisma 6, PostgreSQL 15, Redis 7), hub SSO de juegos/LMS, plataforma con 20 agentes IA encadenados (React 19 + Vite 8) y showroom 3D WebGL en Unity 6 URP + Cloudflare R2."],
+    ["Jul 2024 — Actualidad", "Fundador, Arquitecto de Software y Consultor B2B Internacional", "Fernando Filho — Ingeniería de Software y Sistemas 3D · Remoto (España, UE, EE. UU. y Brasil)", "Estudio B2B independiente (CNPJ 55.839.541/0001-08) diseñando webs <1s, plataformas empresariales full-stack (274 tests Pytest), configuradores 3D/CAD en navegador, suites nativas en Rust (~6 MB), motores en Unity Asset Store y código de seguridad fusionado en repositorios internacionales Stellar."],
     ["Jun 2024 — Sep 2026", "DevOps Tech Lead", "PICBRAND · São Paulo", "Dirigí el departamento de tecnología y un equipo de más de 5 desarrolladores desde la arquitectura hasta la operación presencial crítica. Desplegué infraestructuras AWS/Docker, pipelines de IA generativa en GPU local, videojuegos Unity 3D e integraciones de hardware (ESP32, RFID/NFC, células de carga) en más de 20 activaciones para Coca-Cola, Bradesco, FedEx, Braskem, Latam y Sky TV en Rock in Rio, Lollapalooza y The Town."],
     ["Oct 2023 — Mar 2024", "Profesor de Tecnología, Robótica y Entrenador OBR", "Ip Control Tecnologias y Colegio Samaritano", "Docencia en programación, electrónica embebida (Arduino/sensores) y robótica educativa, entrenando a equipos estudiantiles para la Olimpiada Nacional de Robótica (Niveles 1 y 2)."],
     ["Jul 2023 — Oct 2023", "Software Developer (Summer Intern)", "Banco de Inversión BTG Pactual · São Paulo", "Desarrollo de automatizaciones internas, interfaces web en React.js y APIs en Python/Flask en el mayor banco de inversión de América Latina, optimizando flujos críticos en producción junto al equipo de Discovery."],

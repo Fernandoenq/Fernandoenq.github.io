@@ -52,8 +52,8 @@ export const PORTFOLIO_DATA = {
         title: "Plataformas Corporativas & Ativações em Festivais",
         sub: "Arquiteturas B2B/SaaS entregues via consultoria PJ e 15+ operações tecnológicas presenciais lideradas para marcas globais com zero downtime.",
         filters: [
-          { id: "all", label: "Todos (21)" },
-          { id: "b2b", label: "Plataformas B2B & SaaS (6)" },
+          { id: "all", label: "Todos (23)" },
+          { id: "b2b", label: "Plataformas B2B & SaaS (8)" },
           { id: "festival", label: "Festivais & IA Generativa (6)" },
           { id: "iot", label: "Hardware, RFID & IoT (4)" },
           { id: "advergame", label: "Advergames & Totens 3D (5)" }
@@ -62,7 +62,7 @@ export const PORTFOLIO_DATA = {
       secCareer: {
         eyebrow: "Trajetória Profissional",
         title: "Experiência & Liderança Técnica",
-        sub: "8 experiências conectando consultoria de arquitetura B2B, liderança de DevOps em grandes festivais, mercado financeiro (BTG Pactual), produção 3D e docência em robótica."
+        sub: "9 marcos conectando consultoria de arquitetura B2B, recontratação sênior por ex-empregador, liderança DevOps em grandes festivais, BTG Pactual (Summer Intern), produção 3D e docência em robótica."
       },
       secRobotics: {
         eyebrow: "Origens na Engenharia, Academia & Stack Completa",
@@ -84,10 +84,10 @@ export const PORTFOLIO_DATA = {
         eduP1: "Graduado pela Faculdade de Tecnologia de Franca (CEETEPS, 2020–2024). Selecionado no Edital do Programa de Intercâmbio Cultural do Centro Paula Souza (2022) por índice de rendimento acadêmico de topo.",
         eduP2: "Trabalho de Graduação (TCC): FATEC Simulator / FatecGame — simulação universitária gamificada em Unity com Realidade Aumentada e joystick físico customizado, catalogada definitivamente no Repositório Institucional do Conhecimento (RIC-CPS).",
         eduSteps: [
-          { k: "FATEC Franca", v: "Tecnólogo em ADS · Colação Ago/2024" },
-          { k: "RIC-CPS Oficial", v: "TCC com hardware customizado publicado no acervo estadual" },
-          { k: "Mérito CEETEPS", v: "Aprovado no Intercâmbio Cultural 2022 por IRA de destaque" },
-          { k: "+250h Trilhas", v: "AWS Cloud, Python, Blender (144h), C#/.NET, React & Indústria 4.0" }
+          { k: "FATEC Franca", v: "Tecnólogo em ADS · Diploma nº 202451030 (Ago/2024)" },
+          { k: "RIC-CPS Oficial", v: "TCC 3D + Realidade Aumentada publicado no acervo estadual" },
+          { k: "Cyber & LGPD", v: "Cisco Cybersecurity (FATEC) · FIAP Blockchain (40h) · SENAI LGPD" },
+          { k: "+300h Trilhas", v: "AWS Cloud, Python, Blender (144h), C#/.NET, Indústria 4.0 & 5G" }
         ]
       },
       secTrust: {
@@ -154,8 +154,8 @@ export const PORTFOLIO_DATA = {
         title: "Plataformas Empresariais & Ativações para Feiras e Festivais",
         sub: "Arquiteturas B2B/SaaS entregues a empresas e parceiros white-label, somadas a mais de 15 operações críticas lideradas para marcas internacionais (Rock in Rio, Coca-Cola, FedEx, AWS Summit) sem falhas.",
         filters: [
-          { id: "all", label: "Todos (21)" },
-          { id: "b2b", label: "Plataformas B2B & SaaS (6)" },
+          { id: "all", label: "Todos (23)" },
+          { id: "b2b", label: "Plataformas B2B & SaaS (8)" },
           { id: "festival", label: "Festivais & IA Generativa (6)" },
           { id: "iot", label: "Hardware, RFID & IoT (4)" },
           { id: "advergame", label: "Advergames & Quiosques Touch (5)" }
@@ -164,7 +164,7 @@ export const PORTFOLIO_DATA = {
       secCareer: {
         eyebrow: "Percurso Profissional",
         title: "Experiência & Liderança Técnica",
-        sub: "8 funções unindo arquitetura de software B2B internacional, liderança de equipas DevOps em grandes eventos, banca de investimento (BTG Pactual), modelação 3D e ensino de robótica."
+        sub: "9 funções unindo arquitetura de software B2B internacional, recontratação sénior por antigo empregador, liderança DevOps em grandes eventos, BTG Pactual (Summer Intern) e ensino de robótica."
       },
       secRobotics: {
         eyebrow: "Raízes na Engenharia, Academia & Stack Vertical",
@@ -186,10 +186,10 @@ export const PORTFOLIO_DATA = {
         eduP1: "Diplomado pela Faculdade de Tecnologia de Franca (CEETEPS, 2020–2024). Distinguido no Programa de Intercâmbio Cultural do Centro Paula Souza (2022) pela média académica de topo.",
         eduP2: "Projeto Final de Curso: FATEC Simulator / FatecGame — simulação 3D interativa em Unity com Realidade Aumentada e comando arcade físico construído de raiz, arquivada permanentemente no repositório científico oficial RIC-CPS.",
         eduSteps: [
-          { k: "FATEC São Paulo", v: "Análise e Desenvolvimento de Sistemas (2020–2024)" },
+          { k: "FATEC São Paulo", v: "Análise e Desenvolvimento de Sistemas · Diploma n.º 202451030" },
           { k: "Tese RIC-CPS", v: "Projeto Unity + Realidade Aumentada publicado em arquivo oficial" },
-          { k: "Mérito Académico", v: "Selecionado no programa estadual de mérito (2022)" },
-          { k: "+250h Certificações", v: "AWS Cloud, Python, Blender (144h), C#/.NET, React & Indústria 4.0" }
+          { k: "Cyber & RGPD/LGPD", v: "Cisco Cybersecurity · FIAP Blockchain (40h) · Proteção de Dados" },
+          { k: "+300h Certificações", v: "AWS Cloud, Python, Blender (144h), C#/.NET, Indústria 4.0 & 5G" }
         ]
       },
       secTrust: {
@@ -256,8 +256,8 @@ export const PORTFOLIO_DATA = {
         title: "B2B Cloud Platforms & Mission-Critical Festival Systems",
         sub: "B2B/SaaS platforms architected through independent consulting plus 15+ high-traffic live festival activations delivered for global brands with zero downtime.",
         filters: [
-          { id: "all", label: "All (21)" },
-          { id: "b2b", label: "B2B & SaaS Platforms (6)" },
+          { id: "all", label: "All (23)" },
+          { id: "b2b", label: "B2B & SaaS Platforms (8)" },
           { id: "festival", label: "Festivals & GenAI (6)" },
           { id: "iot", label: "Hardware, RFID & IoT (4)" },
           { id: "advergame", label: "Advergames & 3D Kiosks (5)" }
@@ -266,7 +266,7 @@ export const PORTFOLIO_DATA = {
       secCareer: {
         eyebrow: "Professional Trajectory",
         title: "Work Experience & Technical Leadership",
-        sub: "8 roles bridging independent B2B software architecture, DevOps leadership at major festivals, investment banking (BTG Pactual), 3D production, and robotics teaching."
+        sub: "9 milestones bridging independent B2B software architecture, rehire by a former employer as senior architect, festival DevOps leadership, BTG Pactual (Summer Intern), 3D production, and robotics teaching."
       },
       secRobotics: {
         eyebrow: "Engineering Roots, Academia & Full Stack",
@@ -288,10 +288,10 @@ export const PORTFOLIO_DATA = {
         eduP1: "Graduated from FATEC Franca / CEETEPS (2020–2024). Awarded placement in the CEETEPS Cultural Exchange Program (2022) for top-tier academic GPA.",
         eduP2: "Capstone Thesis: FATEC Simulator / FatecGame — gamified campus simulation in Unity featuring Augmented Reality and a custom hardware arcade joystick, permanently cataloged in the RIC-CPS Academic Repository.",
         eduSteps: [
-          { k: "FATEC Franca", v: "Systems Analysis & Development (2020–2024)" },
+          { k: "FATEC Franca", v: "B.Tech in ADS · Diploma #202451030 (2020–2024)" },
           { k: "RIC-CPS Thesis", v: "Custom-hardware Unity AR thesis published in state archive" },
-          { k: "Academic Merit", v: "Selected in CEETEPS 2022 Exchange Program for top GPA" },
-          { k: "250+ Hrs Certs", v: "AWS Cloud, Python, Blender (144h), C#/.NET, React & Industry 4.0" }
+          { k: "Security & Privacy", v: "Cisco Cybersecurity · FIAP Blockchain (40h) · SENAI Data Privacy" },
+          { k: "300+ Hrs Certs", v: "AWS Cloud, Python, Blender (144h), C#/.NET, Industry 4.0 & 5G" }
         ]
       },
       secTrust: {
@@ -423,7 +423,17 @@ export const PORTFOLIO_DATA = {
       shot: "./assets/shots/games/brick-breaker.png",
       pt: "Publicado oficialmente na Unity Asset Store! Kit arcade 2D modular (52 KB de C# puro) com física de colisão determinística a 60Hz, múltiplos tipos de blocos blindados, 4 power-ups empilháveis e síntese de áudio retrô 100% procedural.",
       en: "Officially published on the Unity Asset Store! Modular 2D arcade starter kit (52 KB pure C#) featuring deterministic 60Hz bounce physics, armored brick tiers, 4 stackable power-ups, and procedural retro audio synthesis.",
-      tags: ["Unity Asset Store", "Published v1.0", "60Hz Arcade", "Procedural Audio", "C#"]
+      tags: ["Unity Asset Store", "Published v1.0", "60Hz Arcade", "Procedural Audio", "C#"],
+      links: [
+        {
+          primary: true,
+          url: "https://assetstore.unity.com/packages/slug/retro-brick-breaker-engine-modular-2d-arcade-starter-kit-427810",
+          pt: "🛒 Abrir na Unity Asset Store ↗",
+          pt_pt: "🛒 Abrir na Unity Asset Store ↗",
+          es: "🛒 Ver en Unity Asset Store ↗",
+          en: "🛒 Verify on Unity Asset Store ↗"
+        }
+      ]
     },
     {
       cat: "asset",
@@ -433,7 +443,17 @@ export const PORTFOLIO_DATA = {
       shot: "./assets/shots/games/pixel-runner.png",
       pt: "Publicado oficialmente na Unity Asset Store! Reconstrução fiel 1:1 da física clássica de endless runner pixelado (49 KB C# puro), com geração procedural de sprites, nuvens, obstáculos e efeitos sonoros PCM sem nenhum asset externo.",
       en: "Officially published on the Unity Asset Store! Faithful 1:1 endless pixel runner engine (49 KB pure C#) with exact gravity/ducking physics and 100% code-generated pixel sprites and synthesized PCM sound effects.",
-      tags: ["Unity Asset Store", "Published v1.0", "Procedural Sprites", "Win / Linux / WebGL"]
+      tags: ["Unity Asset Store", "Published v1.0", "Procedural Sprites", "Win / Linux / WebGL"],
+      links: [
+        {
+          primary: true,
+          url: "https://assetstore.unity.com/packages/templates/packs/retro-pixel-runner-engine-427668",
+          pt: "🛒 Abrir na Unity Asset Store ↗",
+          pt_pt: "🛒 Abrir na Unity Asset Store ↗",
+          es: "🛒 Ver en Unity Asset Store ↗",
+          en: "🛒 Verify on Unity Asset Store ↗"
+        }
+      ]
     },
     {
       cat: "game",
@@ -535,8 +555,111 @@ export const PORTFOLIO_DATA = {
     }
   ],
 
+  openSourceAudits: [
+    {
+      repo: "enliven17/talos-stellar",
+      badge: "MERGED PR #1834 · 1,544 TESTS",
+      badgeClass: "sector",
+      url: "https://github.com/enliven17/talos-stellar/pull/1834",
+      titlePt: "Blindagem Financeira Exata em Stroops & Verificação de Ativo USDC",
+      titlePtPt: "Blindagem Financeira Exata em Stroops & Validação de Ativo USDC",
+      titleEs: "Blindaje Financiero Exacto en Stroops y Verificación de Activo USDC",
+      titleEn: "Exact Integer-Stroop Payment Verification & Asset Identity Guard",
+      descPt: "Eliminação de vulnerabilidades de ponto flutuante e spoofing de ativo na compra de tokens Stellar Horizon, validando emissor USDC, destinatário exato e aritmética inteira em stroops.",
+      descPtPt: "Eliminação de vulnerabilidades de vírgula flutuante e falsificação de ativo na rede Stellar Horizon, validando emissor USDC, destinatário exato e aritmética inteira em stroops.",
+      descEs: "Eliminación de vulnerabilidades de coma flotante y suplantación de activos en Stellar Horizon, validando emisor USDC, destinatario exacto y aritmética entera en stroops.",
+      descEn: "Eliminated floating-point rounding drift and asset-spoofing vectors in Stellar Horizon token purchases by enforcing integer stroop arithmetic and strict USDC issuer identity.",
+      impactPt: "Aprovado e mergeado pelos mantenedores com 1.544 testes automatizados passando sem regressão.",
+      impactPtPt: "Revisto e integrado pelos mantenedores com 1.544 testes automatizados aprovados.",
+      impactEs: "Revisado y fusionado por los mantenedores con 1.544 tests automatizados superados.",
+      impactEn: "Reviewed and merged upstream with all 1,544 automated tests passing cleanly.",
+      ctaPt: "Auditar PR #1834 no GitHub ↗",
+      ctaPtPt: "Auditar PR #1834 no GitHub ↗",
+      ctaEs: "Auditar PR #1834 en GitHub ↗",
+      ctaEn: "Verify Merged PR #1834 on GitHub ↗",
+      tags: ["TypeScript", "Stellar Horizon", "Payment Security", "1,544 Tests"]
+    },
+    {
+      repo: "davz7/MananaSeguro",
+      badge: "MERGED PR #160 · SOROBAN DAPP",
+      badgeClass: "sector",
+      url: "https://github.com/davz7/MananaSeguro/pull/160",
+      titlePt: "Arquitetura Multilíngue Completa (EN / ES / PT) sem Hydration Mismatch",
+      titlePtPt: "Arquitetura Multilingue Completa (EN / ES / PT) sem Hydration Mismatch",
+      titleEs: "Arquitectura Multilingüe Completa (EN / ES / PT) sin Hydration Mismatch",
+      titleEn: "Full 3-Locale SSR Internationalization Architecture (EN / ES / PT)",
+      descPt: "Implementação completa de internacionalização reativa em plataforma descentralizada de microsseguros (Next.js + Soroban), cobrindo fluxos de apólice, carteira e sinistros.",
+      descPtPt: "Implementação completa de internacionalização reativa em plataforma descentralizada de microsseguros (Next.js + Soroban), cobrindo apólices, carteira e sinistros.",
+      descEs: "Implementación integral de internacionalización reactiva en plataforma de microseguros (Next.js + Soroban), cubriendo pólizas, billetera y reclamaciones.",
+      descEn: "End-to-end reactive i18n architecture across policy quoting, wallet connection, and claims workflows for a Stellar Soroban micro-insurance platform.",
+      impactPt: "Revisado e mergeado em produção pelo mantenedor oficial com build Next.js estrito limpo.",
+      impactPtPt: "Revisto e integrado em produção pelo mantenedor oficial com build Next.js limpo.",
+      impactEs: "Revisado y fusionado en producción por el mantenedor oficial sin errores SSR.",
+      impactEn: "Reviewed and merged into main by upstream maintainers with zero SSR hydration issues.",
+      ctaPt: "Auditar PR #160 no GitHub ↗",
+      ctaPtPt: "Auditar PR #160 no GitHub ↗",
+      ctaEs: "Auditar PR #160 en GitHub ↗",
+      ctaEn: "Verify Merged PR #160 on GitHub ↗",
+      tags: ["Next.js", "TypeScript", "Stellar Soroban", "SSR i18n"]
+    },
+    {
+      repo: "nextellarlabs/nextellar",
+      badge: "CI SECURITY · PR #1638 & #1639",
+      badgeClass: "hw",
+      url: "https://github.com/nextellarlabs/nextellar/pull/1639",
+      url2: "https://github.com/nextellarlabs/nextellar/pull/1638",
+      titlePt: "Scanner Criptográfico StrKey CRC16 & Pipeline CodeQL Multi-Template",
+      titlePtPt: "Scanner Criptográfico StrKey CRC16 & Pipeline CodeQL Multi-Template",
+      titleEs: "Escáner Criptográfico StrKey CRC16 y Pipeline CodeQL Multi-Plantilla",
+      titleEn: "CRC16 StrKey Stellar Secret Scanner & CodeQL CLI Security Pipeline",
+      descPt: "Detector CI de chaves privadas Stellar (`S...`) validando versão `18 << 3` e checksum CRC16-XModem (zero falsos positivos em Base32 comum) + separação de auditoria CodeQL AST.",
+      descPtPt: "Detetor CI de chaves privadas Stellar (`S...`) com validação binária CRC16-XModem (zero falsos positivos) + separação de auditoria estática CodeQL AST.",
+      descEs: "Detector CI de semillas secretas Stellar (`S...`) con validación binaria CRC16-XModem (cero falsos positivos) + pipeline dedicado CodeQL AST.",
+      descEn: "Built a cryptographic Stellar secret-seed detector validating version byte `18 << 3` and CRC16-XModem checksums (18/18 Jest tests) plus dedicated CodeQL AST source scanning.",
+      impactPt: "Aprovado na avaliação automatizada de qualidade técnica do ecossistema Drips Wave.",
+      impactPtPt: "Aprovado na avaliação automatizada de qualidade técnica do ecossistema Drips Wave.",
+      impactEs: "Superó la auditoría automatizada de calidad técnica del ecosistema Drips Wave.",
+      impactEn: "Passed automated Drips Wave engineering quality verification with 18/18 unit tests.",
+      ctaPt: "Scanner StrKey (#1639) ↗",
+      ctaPtPt: "Scanner StrKey (#1639) ↗",
+      ctaEs: "Escáner StrKey (#1639) ↗",
+      ctaEn: "StrKey Scanner (#1639) ↗",
+      cta2Pt: "CodeQL (#1638) ↗",
+      cta2PtPt: "CodeQL (#1638) ↗",
+      cta2Es: "CodeQL (#1638) ↗",
+      cta2En: "CodeQL (#1638) ↗",
+      tags: ["Node.js", "CRC16 StrKey", "GitHub CodeQL", "Jest (18/18)"]
+    }
+  ],
+
   cases: [
-    // 6 Anonymized Sovereign B2B / Proprietary Systems
+    // 8 Anonymized Sovereign B2B / Proprietary Systems
+    {
+      cat: "b2b",
+      badgeClass: "sector",
+      metaPt: "EdTech Corporativa · Recontratado como Arquiteto PJ",
+      metaEn: "Enterprise EdTech · Rehired as External B2B Architect",
+      titlePt: "Plataforma White-Label com 20 Agentes IA & Clean Architecture NestJS 11",
+      titleEn: "20-Agent Chained AI Sales Platform & NestJS 11 Clean Architecture",
+      descPt: "Recontratado anos depois por ex-empregador para liderar como arquiteto PJ externo o padrão global de backend (NestJS 11 + Prisma 6 + PostgreSQL 15 + Redis 7) e cápsula embarcável com 20 robôs de IA encadeados em 4 trilhas.",
+      descEn: "Invited back years later by a former employer as an external B2B Software Architect to establish organization-wide NestJS 11 + Prisma 6 Clean Architecture and a white-label monorepo orchestrating 20 chained AI agents.",
+      impactPt: "Monorepo React 19 + Vite 8 + NestJS 11 com SSO transparente, WebViews unificadas e validação Zod.",
+      impactEn: "Full-stack npm-workspaces monorepo (React 19 + Vite 8 + NestJS 11) with SSO and strict Zod schemas.",
+      tags: ["NestJS 11", "Prisma 6", "React 19", "Clean Architecture", "20 AI Agents"]
+    },
+    {
+      cat: "b2b",
+      badgeClass: "sector",
+      metaPt: "Computação Gráfica · Shaders Determinísticos GPU",
+      metaEn: "Real-Time Graphics · Deterministic GPU Shaders",
+      titlePt: "18 Pipelines Procedurais WebGL2 & Renderização GPU Rust/Bevy",
+      titleEn: "18 Deterministic WebGL2 & Rust/Bevy GPU Shader Pipelines",
+      descPt: "Suíte de engenharia visual em tempo real combinando shaders GLSL WebGL2 puros e composição GPU determinística (Rust/Bevy ECS) para simulações físicas, cáusticas ópticas e visualização científica a 60 FPS.",
+      descEn: "Real-time graphics engineering suite combining custom GLSL WebGL2 shaders and deterministic Rust/Bevy GPU scene pipelines for physical simulations, optical caustics, and 60 FPS scientific visualization.",
+      impactPt: "Zero vídeos pré-renderizados pesados: cenas matemáticas puras carregando instantaneamente no browser.",
+      impactEn: "Zero heavy pre-rendered MP4 bloat: pure mathematical GPU scenes loading in milliseconds.",
+      tags: ["WebGL2 / GLSL", "Rust / Bevy ECS", "Three.js", "60 FPS Deterministic"]
+    },
     {
       cat: "b2b",
       badgeClass: "sector",
@@ -826,15 +949,26 @@ export const PORTFOLIO_DATA = {
 
   career: [
     {
+      periodPt: "Out 2026 — Presente",
+      periodEn: "Oct 2026 — Present",
+      rolePt: "Arquiteto de Software Full-Stack & WebGL (Consultor PJ Recontratado)",
+      roleEn: "External B2B Software & WebGL Architect (Rehired by Former Employer)",
+      companyPt: "Ecossistema TWE / CFD Educação · Remoto (Contrato B2B / PJ)",
+      companyEn: "TWE / CFD Education Ecosystem · Remote (External B2B Architecture)",
+      descPt: "Convidado a retornar anos após minha primeira passagem (2022–2023), agora como arquiteto PJ externo, definindo o padrão oficial de backend em Clean Architecture (NestJS 11, Prisma 6, PostgreSQL 15, Redis 7), hub SSO WebView de jogos/cursos, plataforma White-Label com 20 robôs de IA encadeados e showroom 3D WebGL em Unity 6 URP + Cloudflare R2.",
+      descEn: "Invited back years after my 2022–2023 role—now as an independent B2B Software Architect—establishing organization-wide NestJS 11 + Prisma 6 Clean Architecture standards, unified SSO game/LMS hubs, a 20-agent white-label AI sales monorepo (React 19 + Vite 8), and a Unity 6 URP WebGL 3D showroom on Cloudflare R2.",
+      tags: ["NestJS 11", "Prisma 6", "React 19", "Unity 6 WebGL", "Cloudflare R2", "Clean Architecture"]
+    },
+    {
       periodPt: "Jul 2024 — Presente",
       periodEn: "Jul 2024 — Present",
       rolePt: "Fundador, Arquiteto de Software & Consultor B2B (PJ)",
       roleEn: "Founder, Principal Software Architect & B2B Consultant",
       companyPt: "Fernando Filho — Engenharia de Software & Sistemas · Remoto (Brasil & Exterior)",
       companyEn: "Fernando Filho Software Engineering · Remote (Brazil & International)",
-      descPt: "Atuação direta via PJ própria projetando e entregando plataformas B2B full-stack, motores de visualização 3D/CAD no navegador (streaming de 250 MB GLB e kernels B-Rep Zero-DLL), metaversos WebGL, esteiras de automação com IA, ferramentas desktop nativas em Rust e kits comerciais na Unity Asset Store.",
-      descEn: "Independent B2B engineering practice architecting full-stack cloud platforms, browser-native 3D/CAD engines (250 MB GLB streaming & Zero-DLL B-Rep kernels), WebGL metaverses, AI content pipelines, native Rust desktop suites, and commercial Unity Asset Store toolkits.",
-      tags: ["Rust", "Python / FastAPI", "Next.js / TypeScript", "Three.js / WebGL", "Unity 6", "PostgreSQL", "Docker"]
+      descPt: "Atuação direta via PJ própria (CNPJ 55.839.541/0001-08) projetando e entregando websites sub-segundo (<1s), plataformas B2B full-stack (274 testes Pytest), motores 3D/CAD no navegador (250 MB GLB e kernels B-Rep Zero-DLL), ferramentas desktop nativas em Rust (~6 MB), kits comerciais na Unity Asset Store e contribuições auditadas no ecossistema internacional Stellar.",
+      descEn: "Independent B2B engineering studio (Tax ID 55.839.541/0001-08) delivering sub-second websites (<1s), full-stack cloud platforms (274 Pytest suite), browser-native 3D/CAD engines, ~6 MB native Rust desktop tools, commercial Unity Asset Store packages, and third-party-reviewed PRs in international Stellar repositories.",
+      tags: ["Rust", "Python / FastAPI", "Next.js / TypeScript", "Three.js / WebGL", "Unity 6", "Stellar Open-Source"]
     },
     {
       periodPt: "Jun 2024 — Set 2026",

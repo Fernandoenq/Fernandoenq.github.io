@@ -1,16 +1,34 @@
 import { PORTFOLIO_DATA } from "./data.js";
 
+function normalizeArchiveLang(raw) {
+  const v = (raw || "").toLowerCase().replace("-", "_");
+  if (v === "pt_pt" || v === "ptpt") return "pt_pt";
+  if (v === "pt" || v === "pt_br" || v === "ptbr" || v.startsWith("pt_")) return "pt";
+  if (v === "es" || v === "es_es" || v === "eses" || v.startsWith("es_")) return "es";
+  if (v === "en" || v === "us" || v.startsWith("en_")) return "en";
+  return "";
+}
+
 function detectInitialLang() {
   try {
     const params = new URLSearchParams(window.location.search);
-    const qLang = (params.get("lang") || "").toLowerCase().replace("-", "_");
-    if (qLang === "pt_pt" || qLang === "ptpt") return "pt_pt";
-    if (qLang === "pt" || qLang === "pt_br" || qLang === "ptbr") return "pt";
-    if (qLang === "es" || qLang === "es_es" || qLang === "eses") return "es";
-    if (qLang === "en") return "en";
+    const fromQuery = normalizeArchiveLang(params.get("lang"));
+    if (fromQuery) return fromQuery;
   } catch (_) {}
 
-  // Primary language of the site is English unless explicitly requested via ?lang=
+  try {
+    const saved = normalizeArchiveLang(window.localStorage && window.localStorage.getItem("ff_lang"));
+    if (saved) return saved;
+  } catch (_) {}
+
+  try {
+    const navList = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (const item of navList) {
+      const detected = normalizeArchiveLang(item);
+      if (detected) return detected;
+    }
+  } catch (_) {}
+
   return "en";
 }
 
@@ -79,6 +97,43 @@ function renderAll() {
         : L === "en"
         ? "Hire Web & 3D Studio →"
         : "Contratar Site / Configurador 3D →";
+  }
+  const cvHref = `${studioBase}cv/?lang=${studioLang}`;
+  const navCvEl = document.getElementById("nav-cv");
+  if (navCvEl) {
+    navCvEl.href = cvHref;
+    navCvEl.textContent =
+      L === "es" ? "📄 Currículum / CV (PDF)" : L === "en" ? "📄 Resume / CV (PDF)" : "📄 Currículo / CV (PDF)";
+  }
+  const heroCvEl = document.getElementById("hero-cv-btn");
+  if (heroCvEl) {
+    heroCvEl.href = cvHref;
+    heroCvEl.textContent =
+      L === "es"
+        ? "📄 Abrir Currículum Imprimible (PDF A4) →"
+        : L === "en"
+        ? "📄 Printable Resume / CV (PDF A4) →"
+        : "📄 Abrir Currículo / CV Imprimível (PDF) →";
+  }
+  const ftCvEl = document.getElementById("ft-cv-btn");
+  if (ftCvEl) {
+    ftCvEl.href = cvHref;
+    ftCvEl.textContent =
+      L === "es" ? "Currículum / CV (PDF)" : L === "en" ? "Resume / CV (PDF)" : "Currículo / CV (PDF)";
+  }
+  const eduRicEl = document.getElementById("edu-link-ric");
+  if (eduRicEl) {
+    eduRicEl.textContent =
+      L === "es"
+        ? "Tesis Oficial RIC-CPS ↗"
+        : L === "en"
+        ? "RIC-CPS Official Thesis ↗"
+        : "Consultar Tese RIC-CPS ↗";
+  }
+  const eduWebglEl = document.getElementById("edu-link-webgl");
+  if (eduWebglEl) {
+    eduWebglEl.textContent =
+      L === "es" ? "Probar Tesis WebGL ↗" : L === "en" ? "Play WebGL Thesis ↗" : "Jogar TCC em WebGL ↗";
   }
   setText("nav-software", t.nav.software);
   setText("nav-games", t.nav.games);
@@ -151,6 +206,61 @@ function renderAll() {
     swGrid.appendChild(card);
   });
 
+  // Section 2B: Third-Party Audited International Open-Source PRs
+  setText(
+    "oss-eyebrow",
+    L === "es"
+      ? "Open-Source Internacional Auditado por Terceros (2026)"
+      : L === "en"
+      ? "Third-Party Audited Global Open-Source (2026)"
+      : "Open-Source Internacional Auditado por Terceiros (2026)"
+  );
+  setText(
+    "oss-heading",
+    L === "es"
+      ? "PRs Públicos Aprobados y Fusionados en Repositorios Internacionales (Ecosistema Stellar)"
+      : L === "en"
+      ? "Merged & Reviewed PRs in International Repositories (Stellar Ecosystem)"
+      : L === "pt_pt"
+      ? "PRs Públicos Revistos e Integrados em Repositórios Internacionais (Rede Stellar)"
+      : "PRs Públicos Revisados e Mergeados em Repositórios Internacionais (Rede Stellar)"
+  );
+  setText(
+    "oss-gh-link",
+    L === "es" ? "Verificar Commits en GitHub ↗" : L === "en" ? "Verify Commits on GitHub ↗" : "Verificar Commits no GitHub ↗"
+  );
+  const ossGrid = document.getElementById("oss-audits-grid");
+  if (ossGrid && PORTFOLIO_DATA.openSourceAudits) {
+    ossGrid.innerHTML = "";
+    PORTFOLIO_DATA.openSourceAudits.forEach((o) => {
+      const title = pick(o, L, "title");
+      const desc = pick(o, L, "desc");
+      const imp = pick(o, L, "impact");
+      const cta1 = pick(o, L, "cta");
+      const cta2 = o.url2
+        ? `<a class="act-link act-secondary" href="${o.url2}" target="_blank" rel="noopener">${pick(o, L, "cta2")}</a>`
+        : "";
+      const tagsHtml = (o.tags || []).map((x) => `<span class="tag">${x}</span>`).join("");
+      const card = document.createElement("article");
+      card.className = "case-card";
+      card.innerHTML = `
+        <div class="case-meta">
+          <span>${o.repo}</span>
+          <span class="${o.badgeClass}">${o.badge}</span>
+        </div>
+        <h4>${title}</h4>
+        <p>${desc}</p>
+        <div class="case-impact">${imp}</div>
+        <div class="tag-row">${tagsHtml}</div>
+        <div class="proj-actions">
+          <a class="act-link act-primary" href="${o.url}" target="_blank" rel="noopener">${cta1}</a>
+          ${cta2}
+        </div>
+      `;
+      ossGrid.appendChild(card);
+    });
+  }
+
   // Section 3: Games, Unity Asset Store & 3D
   setText("gm-eyebrow", t.secGames.eyebrow);
   setText("gm-title", t.secGames.title);
@@ -178,6 +288,15 @@ function renderAll() {
       const card = document.createElement("article");
       card.className = "proj-card";
       const tagsHtml = g.tags.map((x) => `<span class="tag">${x}</span>`).join("");
+      const linksHtml =
+        g.links && g.links.length
+          ? `<div class="proj-actions">${g.links
+              .map(
+                (lk) =>
+                  `<a class="act-link ${lk.primary ? "act-primary" : "act-secondary"}" href="${lk.url}" target="_blank" rel="noopener">${lk[L] || lk.pt || lk.en}</a>`
+              )
+              .join("")}</div>`
+          : "";
       card.innerHTML = `
         <div class="proj-shot">
           <img src="${resolveAsset(g.shot)}" alt="${g.title}" loading="eager" />
@@ -189,6 +308,7 @@ function renderAll() {
           </div>
           <p class="proj-desc">${g[L] || g.pt}</p>
           <div class="tag-row">${tagsHtml}</div>
+          ${linksHtml}
         </div>
       `;
       card.querySelector(".proj-shot").addEventListener("click", () => openLightbox(g.shot, g.title));
@@ -417,7 +537,12 @@ function renderAll() {
 document.querySelectorAll(".lang-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     state.lang = btn.dataset.lang;
-    localStorage.setItem("ff_lang", state.lang);
+    try {
+      localStorage.setItem("ff_lang", state.lang === "pt" ? "pt_br" : state.lang);
+      const u = new URL(window.location.href);
+      u.searchParams.set("lang", state.lang === "pt" ? "pt-br" : state.lang.replace("_", "-"));
+      window.history.replaceState({}, "", u.toString());
+    } catch (_) {}
     renderAll();
   });
 });

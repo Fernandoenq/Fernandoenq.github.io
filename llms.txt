@@ -1,6 +1,6 @@
 # Fernando Filho Studio
 
-> Senior software engineering studio based in Franca and São Paulo, Brazil (CNPJ 55.839.541/0001-08), led by Fernando Almeida da Silva Filho (ex-BTG Pactual & Rock in Rio Tech Lead). Builds sub-second commercial websites (<0.7s LCP), interactive 3D WebGL / parametric 1:50 .SVG CAD & CPQ quoting engines, and custom FastAPI + Next.js AI B2B platforms for companies in the US, EU (Portugal & Spain), and Brazil under a 50/50 milestone payment model with 100% source-code ownership.
+> Senior software engineering studio based in Franca and São Paulo, Brazil (CNPJ 55.839.541/0001-08), led by Fernando Almeida da Silva Filho (Rock in Rio Tech Lead, Official Unity Asset Store Publisher, Audited Stellar Open-Source Contributor & BTG Pactual Software Dev Summer Intern Alum). Builds sub-second commercial websites (<0.7s LCP), interactive 3D WebGL / parametric 1:50 .SVG CAD & CPQ quoting engines, and custom FastAPI + Next.js / NestJS AI B2B platforms for companies in the US, EU (Portugal & Spain), and Brazil under a 50/50 milestone payment model with 100% source-code ownership.
 
 ## Core Services & Architecture
 
@@ -21,7 +21,8 @@
 - [Português (Brasil)](https://fernandofilho.com/?lang=pt-br): Versão completa em português para empresas no Brasil.
 - [Português (Portugal)](https://fernandofilho.com/?lang=pt-pt): Versão dedicada para empresas em Portugal.
 - [Español (España)](https://fernandofilho.com/?lang=es): Versión dedicada para empresas en España y mercados hispanohablantes.
-- [Engineering Archive & Open-Source / Game Engines Portfolio](https://fernandofilho.com/engineering/): Complete archive of production systems, Rust desktop tools (SenseDeck, Media Catcher Studio, HEIC Converter), Unity 6 engines, robotics awards (OBR), and enterprise deliveries (BTG Pactual, Rock in Rio, SESI-SP).
+- [Engineering Portfolio & Open-Source / Game Engines / Career](https://fernandofilho.com/engineering/): Complete portfolio of production systems, Rust desktop tools (SenseDeck, Media Catcher Studio, HEIC Converter), third-party-reviewed PRs merged into international Stellar repositories (`enliven17/talos-stellar#1834`, `davz7/MananaSeguro#160`, `nextellarlabs/nextellar#1638/#1639`), Unity Asset Store commercial engines, 1st Place National Robotics (OBR), and enterprise deliveries (Rock in Rio, Lollapalooza, The Town, TWE/CFD Clean Architecture, BTG Pactual Summer Internship).
+- [Printable Curriculum Vitae / Resume (A4 / PDF — EN, PT-BR, PT-PT, ES)](https://fernandofilho.com/cv/): Verifiable printable resume supporting both Job Application mode (`fernandoasfilho74@gmail.com`) and B2B Consulting mode (`fernando@fernandofilho.com`, Tax ID `55.839.541/0001-08`).
 - [Live Demo — Spatial 1:50 Parametric CAD & CPQ Quoting Engine](https://fernandofilho.com/demos/spatial-cpq/): Interactive browser-native architectural/industrial CPQ configurator with live .SVG technical blueprint export.
 - [Live Demo — AI-Powered B2B Proposal & ERP Automation](https://fernandofilho.com/demos/b2b-ai-erp/): Interactive simulation of automated BOM extraction, paginated A4 contract generation, and milestone billing.
 - [Live Demo — Arena Sightline 3D WebGL Virtual Ticketing POV](https://fernandofilho.com/demos/arena-3d/): GPU-instanced 3D sports arena digital twin with first-person seat sightline inspection.
@@ -29,6 +30,9 @@
 ## Verified Profiles
 
 - [GitHub (@Fernandoenq)](https://github.com/Fernandoenq)
+- [Unity Asset Store — Retro Brick Breaker Engine](https://assetstore.unity.com/packages/slug/retro-brick-breaker-engine-modular-2d-arcade-starter-kit-427810)
+- [Unity Asset Store — Retro Pixel Runner Engine](https://assetstore.unity.com/packages/templates/packs/retro-pixel-runner-engine-427668)
 - [LinkedIn (Fernando Filho)](https://www.linkedin.com/in/fernandofilho-9047a21a0/)
+- [FATEC Thesis — Official State Repository RIC-CPS](https://ric.cps.sp.gov.br/handle/123456789/29449)
 - [Instagram (@ferdnandalf)](https://www.instagram.com/ferdnandalf/)
 - [YouTube (@ferdinandomago)](https://www.youtube.com/@ferdinandomago)

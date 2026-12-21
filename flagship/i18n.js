@@ -722,6 +722,98 @@ window.FLAGSHIP_DATA = {
         es: "Mi base en geometría 3D, algoritmos en tiempo real y C/C++ suma más de 7 años construyendo sistemas donde la precisión técnica lo decide todo.",
         en: "Over seven years of hands-on geometry, C/C++, real-time sensors, and software craftsmanship standing behind every web and 3D product I deliver today."
       }
+    },
+    {
+      src: "assets/photos/obr-5.jpg",
+      cat: "robotics",
+      pos: "center 35%",
+      tag: {
+        pt_br: "Robô Físico · Impressão 3D & C++",
+        pt_pt: "Robô Físico · Impressão 3D & C++",
+        es: "Robot Físico · Impresión 3D y C++",
+        en: "Physical Rover · 3D-Printed & C++"
+      },
+      title: {
+        pt_br: "Robô autônomo de resgate Fran Robots projetado e construído em bancada",
+        pt_pt: "Robô autónomo de salvamento Fran Robots projetado e construído em bancada",
+        es: "Robot autónomo de rescate Fran Robots diseñado y construido en laboratorio",
+        en: "Autonomous rescue rover Fran Robots custom-built with 3D-printed chassis & sensors"
+      },
+      caption: {
+        pt_br: "Chassi impresso em 3D, matriz de sensores ópticos/ultrassônicos e atuadores calibrados em C/C++ para resgate autônomo sem controle remoto.",
+        pt_pt: "Chassi impresso em 3D, matriz de sensores óticos/ultrassónicos e atuadores calibrados em C/C++ para salvamento 100% autónomo.",
+        es: "Chasis impreso en 3D, matriz de sensores ópticos/ultrasónicos y actuadores calibrados en C/C++ para rescate 100% autónomo.",
+        en: "3D-printed chassis, multi-sensor array, and C/C++ real-time motor control built for 100% autonomous obstacle and victim rescue."
+      }
+    },
+    {
+      src: "assets/photos/obr-6.jpg",
+      cat: "robotics",
+      pos: "center 38%",
+      tag: {
+        pt_br: "Mecatrônica · Sensores HC-SR04",
+        pt_pt: "Mecatrónica · Sensores HC-SR04",
+        es: "Mecatrónica · Sensores HC-SR04",
+        en: "Mechatronics · Ultrasonic Array"
+      },
+      title: {
+        pt_br: "Detalhe mecânico da caçamba elevatória e sensores ultrassônicos HC-SR04",
+        pt_pt: "Detalhe mecânico da caçamba elevatória e sensores ultrassónicos HC-SR04",
+        es: "Detalle mecánico de la pala elevadora y sensores ultrasónicos HC-SR04",
+        en: "Close-up of the motorized rescue scoop and HC-SR04 ultrasonic sensor array"
+      },
+      caption: {
+        pt_br: "Engenharia física real testada em campeonato nacional — zero simulações teóricas de papel.",
+        pt_pt: "Engenharia física real validada em competição nacional — zero simulações apenas no papel.",
+        es: "Ingeniería física real validada en campeonato nacional — cero teoría sin hardware.",
+        en: "Real hardware wiring, kinematics, and sensor fusion engineered and proven on the national competition floor."
+      }
+    },
+    {
+      src: "assets/photos/ipcontrol-2.jpg",
+      cat: "career",
+      pos: "center 28%",
+      tag: {
+        pt_br: "Bancada VR & Robótica · Docência",
+        pt_pt: "Bancada VR & Robótica · Ensino",
+        es: "Laboratorio VR y Robótica · Docencia",
+        en: "VR & Embedded Lab · Coaching"
+      },
+      title: {
+        pt_br: "Bancada de robôs embarcados e Realidade Virtual preparando equipes OBR",
+        pt_pt: "Bancada de robôs embebidos e Realidade Virtual na preparação de equipas",
+        es: "Mesa de robótica embebida y Realidad Virtual entrenando equipos OBR",
+        en: "Embedded robotics and Virtual Reality workbench coaching student OBR teams"
+      },
+      caption: {
+        pt_br: "Atuação como professor de programação e técnico preparador de equipes estudantis de robótica e sistemas imersivos.",
+        pt_pt: "Atuação como formador de programação e treinador técnico de equipas estudantis de robótica e VR.",
+        es: "Labor como profesor de programación y entrenador técnico de equipos estudiantiles de robótica y VR.",
+        en: "Hands-on instruction in embedded C++, Arduino electronics, and Virtual Reality systems."
+      }
+    },
+    {
+      src: "assets/photos/rockinrio-4.jpg",
+      cat: "festivals",
+      pos: "center 32%",
+      tag: {
+        pt_br: "Rock in Rio · Público Real nos Totens",
+        pt_pt: "Rock in Rio · Público Real nos Quiosques",
+        es: "Rock in Rio · Público Real en Tótems",
+        en: "Rock in Rio · Crowd Live on Kiosks"
+      },
+      title: {
+        pt_br: "Público interagindo ao vivo nos totens gamificados na Cidade do Rock",
+        pt_pt: "Público a interagir ao vivo nos quiosques gamificados na Cidade do Rock",
+        es: "Público interactuando en directo con los tótems gamificados en Rock in Rio",
+        en: "Festival attendees playing live on our gamified touch kiosks at Rock in Rio"
+      },
+      caption: {
+        pt_br: "Software em produção real sendo usado por milhares de pessoas simultaneamente durante os 7 dias do Rock in Rio.",
+        pt_pt: "Software em produção real utilizado por milhares de visitantes durante os 7 dias do Rock in Rio.",
+        es: "Software en producción real utilizado por miles de asistentes durante las 7 jornadas de Rock in Rio.",
+        en: "Production touch software and cloud telemetry handling thousands of live players across 7 days at City of Rock."
+      }
     }
   ],
 
@@ -811,15 +903,15 @@ window.FLAGSHIP_DATA = {
       }
     },
     {
-      id: "linktree",
-      name: "Linktree Oficial",
-      handle: "linktr.ee/ferdnandalf",
-      url: "https://linktr.ee/ferdnandalf",
+      id: "unity",
+      name: "Unity Asset Store",
+      handle: "Official Commercial Publisher",
+      url: "https://assetstore.unity.com/packages/slug/retro-brick-breaker-engine-modular-2d-arcade-starter-kit-427810",
       desc: {
-        pt_br: "Central pública unificando todas as minhas redes, projetos e contatos.",
-        pt_pt: " Diretório público unificando todas as minhas redes, jogos e contactos.",
-        es: "Directorio central con todas mis redes oficiales, proyectos y contacto.",
-        en: "Central verified hub connecting every public profile, game & contact channel."
+        pt_br: "Engines C# aprovadas na curadoria técnica oficial da Unity Asset Store global.",
+        pt_pt: "Motores C# aprovados na curadoria técnica oficial da Unity Asset Store global.",
+        es: "Motores C# aprobados en la revisión técnica oficial de Unity Asset Store.",
+        en: "Commercial C# engines reviewed and published on the official Unity Asset Store."
       }
     }
   ],
@@ -833,16 +925,16 @@ window.FLAGSHIP_DATA = {
       navCases: "Verticais & Demos",
       navPricing: "Soluções",
       navFounder: "Quem Sou",
-      navEng: "Acervo",
+      navEng: "Portfólio & CV",
       headerCta: "Solicitar Proposta",
       heroPill: "WEB SUB-SEGUNDO (<0.7S) · ORÇADORES VISUAIS CPQ · SAAS B2B · AUTOMAÇÃO IA",
       heroH1Plain: "Websites abaixo de 1 segundo, orçadores visuais CPQ e sistemas B2B com IA que fecham vendas.",
       heroH1Html: "Websites em <em>menos de 1 segundo,</em> orçadores visuais CPQ e sistemas B2B com IA que fecham vendas.",
-      heroLead: "Engenharia direta com arquiteto de software sênior (ex-BTG Pactual & Tech Lead Rock in Rio): sites comerciais ultrarrápidos (ou lapidação de protótipos IA), orçadores paramétricos com planta CAD (.SVG) e plataformas B2B automatizadas.",
+      heroLead: "Engenharia direta com arquiteto de software sênior (Tech Lead no Rock in Rio, Publisher na Unity Asset Store & passagem em Engenharia de Software no BTG Pactual): sites comerciais ultrarrápidos, orçadores paramétricos com planta CAD (.SVG) e plataformas B2B automatizadas.",
       hfRole: "Franca & São Paulo, SP · CNPJ 55.839.541/0001-08",
-      hfNote: "Pessoa real, videochamada de câmera aberta e código feito 100% por mim — zero agência fantasma.",
+      hfNote: "Pessoa real, prévia interativa ao vivo antes de fechar (ou videochamada rápida) e código 100% feito por mim — zero agência fantasma.",
       hfMore: "Fotos, Crachás & História ↓",
-      heroCta1: "Ver Soluções Sob Medida",
+      heroCta1: "Pedir Prévia ou Falar Comigo",
       heroCta2: "Testar Demos & Sistemas Abaixo",
       hm1T: "+20% a +40% conversão",
       hm1S: "Com CPQ visual instantâneo e abertura <0.7s no 4G.",
@@ -899,8 +991,8 @@ window.FLAGSHIP_DATA = {
           pop: "",
           name: "Website Sub-Segundo (<1s) & AI-Ready",
           desc: "Criação do zero ou lapidação profissional (AI-to-Production) para empresas, clínicas, imobiliárias e startups.",
-          from: "MODELO DE PROJETO",
-          val: "Sob medida · Proposta personalizada",
+          from: "INVESTIMENTO BASE (BRASIL)",
+          val: "A partir de R$ 1.900 · Escopo fechado",
           terms: "50% início · 50% aprovação · Sem mensalidade presa",
           cta: "Solicitar Website <1s",
           feats: [
@@ -916,8 +1008,8 @@ window.FLAGSHIP_DATA = {
           pop: "Maior ROI Comercial",
           name: "Showroom 3D WebGL, Orçador Visual CPQ & Planta CAD (.SVG)",
           desc: "Para construtoras, reformas, marcenarias, caixilharias, arquitetura, indústrias e mobiliário sob medida.",
-          from: "MODELO DE PROJETO",
-          val: "Sob medida · Escopo conforme projeto",
+          from: "INVESTIMENTO BASE (BRASIL)",
+          val: "A partir de R$ 3.900 · Escopo sob medida",
           terms: "50% início · 50% aprovação · Sem licença SaaS mensal",
           cta: "Solicitar Showroom 3D / CPQ",
           feats: [
@@ -933,8 +1025,8 @@ window.FLAGSHIP_DATA = {
           pop: "",
           name: "Sistema B2B Custom, SaaS & Automação IA",
           desc: "Substitua planilhas e tarefas manuais (~5h/dia) por uma plataforma própria com IA, contratos e cobrança.",
-          from: "MODELO DE PROJETO",
-          val: "Sob medida · Arquitetura dedicada",
+          from: "INVESTIMENTO BASE (BRASIL)",
+          val: "A partir de R$ 5.900 · Arquitetura dedicada",
           terms: "Marcos 50/50 · Arquitetura FastAPI + Next.js + PostgreSQL",
           cta: "Solicitar Escopo de Sistema / IA",
           feats: [
@@ -948,24 +1040,25 @@ window.FLAGSHIP_DATA = {
       ],
       founderH2: "Quem está por trás de cada linha de código: história real, rosto aberto e zero agência fantasma.",
       founderP1: "Na internet qualquer um sobe um template bonito e finge ser uma grande agência. Aqui eu faço questão do oposto: meu nome completo é Fernando Almeida da Silva Filho, moro entre Franca e São Paulo (SP), mostro meu rosto, meus crachás físicos de trabalho, minhas redes pessoais e meu CNPJ ativo. Quem atende você em vídeo é exatamente quem arquiteta e programa o seu projeto.",
-      founderP2: "Minha base começou construindo robôs autônomos de resgate em laboratório — conquistando o 1º Lugar Nacional na Olimpíada Brasileira de Robótica (OBR 2019) e a indicação para representar o Brasil na RoboCup na França —, lecionando robótica no SESI, me graduando em Análise e Desenvolvimento de Sistemas pela FATEC Franca (com tese 3D publicada no repositório oficial RIC-CPS) e atuando em tecnologia no banco de investimentos BTG Pactual em São Paulo.",
-      founderP3: "Depois do mercado financeiro, liderei em campo a infraestrutura DevOps, tótens touch de 55\" e sistemas IoT nos maiores eventos do país (Rock in Rio 40 Anos, Lollapalooza 2025/2026, The Town, FEBRABAN Tech e Salão do Automóvel), além de publicar engines comerciais na Unity Asset Store e softwares open-source em Rust. É essa bagagem real que coloco a favor da sua empresa.",
-      founderTags: ["Ex-BTG Pactual (SP)", "Tech Lead Rock in Rio, Lolla & The Town", "Graduado FATEC · Diploma nº 202451030", "Publisher Unity Asset Store", "1º Lugar Nacional OBR Robótica", "CNPJ Ativo · 50/50 em Contrato"],
-      founderCallBtn: "Agendar Videochamada de 10 min →",
-      engArchiveBtn: "Abrir Acervo Completo (Rust, 15 Jogos & Carreira) →",
+      founderP2: "Minha base começou construindo robôs autônomos de resgate em laboratório — conquistando o 1º Lugar Nacional na Olimpíada Brasileira de Robótica (OBR 2019) e a convocação para representar o Brasil na RoboCup na França —, lecionando robótica no SESI, me graduando em Análise e Desenvolvimento de Sistemas pela FATEC Franca (com tese 3D publicada no repositório oficial RIC-CPS) e atuando como Summer Intern em Engenharia de Software no banco de investimentos BTG Pactual em São Paulo.",
+      founderP3: "Depois do mercado financeiro, liderei em campo a infraestrutura DevOps, tótens touch de 55\" e sistemas IoT nos maiores eventos do país (Rock in Rio 40 Anos, Lollapalooza 2025/2026, The Town, FEBRABAN Tech e Salão do Automóvel), fui recontratado anos depois como Arquiteto de Software B2B independente por ex-empregador (ecossistemas NestJS 11, 20 agentes IA e Metaverso WebGL), publiquei engines comerciais na Unity Asset Store e tive código de segurança aprovado em repositórios internacionais da rede Stellar.",
+      founderTags: ["Tech Lead Rock in Rio, Lolla & The Town", "BTG Pactual (Summer Intern · Software)", "Recontratado como Arquiteto PJ por Ex-Empregador", "Publisher Oficial Unity Asset Store", "Open-Source Internacional (Stellar)", "Diploma FATEC nº 202451030 · 1º Lugar OBR"],
+      founderCallBtn: "Pedir Prévia Interativa ou Call de 10 min →",
+      engArchiveBtn: "Abrir Portfólio Completo de Engenharia →",
+      cvBtnLabel: "Currículo / CV (PDF A4) ↗",
       fmCap1: "Fernando Filho · Franca & SP",
       fmCap2: "BTG Pactual · São Paulo",
       fmCap3: "The Town · Tech Lead em Campo",
-      galH3: "Provas em campo: crachás físicos com foto, BTG Pactual, megaeventos e pódio nacional.",
-      galSub: "Zero fotos de banco de imagens: clique em qualquer registro abaixo para ampliar em tela cheia e ver minha trajetória real.",
+      galH3: "Provas em campo: crachás físicos com foto, BTG Pactual, megaeventos, robô físico e pódio nacional.",
+      galSub: "Zero fotos de banco de imagens: clique em qualquer um dos 16 registros reais abaixo para ampliar em tela cheia.",
       galFilters: [
-        { id: "all", label: "Todas as Fotos (12)" },
+        { id: "all", label: "Todas as Fotos (16)" },
         { id: "festivals", label: "Festivais & Crachás Reais" },
         { id: "career", label: "BTG Pactual & Ensino" },
         { id: "robotics", label: "Robótica Campeã Nacional" }
       ],
-      verH3: "Verificação anti-golpe e redes oficiais: confirme que sou 100% real em 30 segundos.",
-      verSub: "Cheque meu registro empresarial no governo, visite meu Instagram e YouTube pessoais ou marque uma chamada rápida com câmera aberta antes de pagar qualquer sinal.",
+      verH3: "Verificação anti-golpe em 6 provas públicas: confirme que sou 100% real em 30 segundos.",
+      verSub: "Cheque meu CNPJ ativo, veja meus PRs públicos aprovados por engenheiros internacionais no GitHub, minhas engines oficiais na Unity Asset Store ou peça uma prévia interativa antes de fechar.",
       verifyCards: [
         {
           id: "cnpj",
@@ -978,20 +1071,44 @@ window.FLAGSHIP_DATA = {
         },
         {
           id: "video",
-          badge: "PROVA DE VIDA AO VIVO",
-          title: "Videochamada de 10 min com câmera aberta",
-          desc: "Desconfia de fechar negócio pela internet? Me chame para 10 minutos no Google Meet ou WhatsApp Vídeo. Mostro meu estúdio, projetos rodando ao vivo e tiramos dúvidas cara a cara.",
+          badge: "SHOW, DON'T TELL · PROVA AO VIVO",
+          title: "Prévia Interativa + Vídeo ou Call de 10 min",
+          desc: "Quer ter certeza absoluta antes de fechar? Monto uma prévia navegável para o seu caso (ou fazemos 10 min no Google Meet / WhatsApp) para você validar direto comigo.",
           actionType: "video-call",
-          actionLabel: "Pedir chamada de vídeo agora →"
+          actionLabel: "Pedir prévia ou conversa rápida →"
+        },
+        {
+          id: "oss",
+          badge: "CÓDIGO AUDITADO POR TERCEIROS · 2026",
+          title: "PRs Aprovados no Ecossistema Stellar",
+          desc: "Código-fonte real revisado e mergeado em repositórios internacionais (blindagem financeira em stroops com 1.544 testes em talos-stellar, scanners StrKey CRC16 e i18n Soroban).",
+          actionType: "link",
+          actionUrl: "https://github.com/enliven17/talos-stellar/pull/1834",
+          actionLabel: "Ver PR #1834 no GitHub ↗",
+          actionUrl2: "engineering/#opensource",
+          actionLabel2: "Todos os PRs →"
+        },
+        {
+          id: "unity",
+          badge: "PUBLISHER COMERCIAL VERIFICADO",
+          title: "Publicado na Unity Asset Store Oficial",
+          desc: "Engines C# comerciais aprovadas pela curadoria técnica global da Unity Technologies (Retro Brick Breaker Engine e Retro Pixel Runner Engine).",
+          actionType: "link",
+          actionUrl: "https://assetstore.unity.com/packages/slug/retro-brick-breaker-engine-modular-2d-arcade-starter-kit-427810",
+          actionLabel: "Brick Breaker ↗",
+          actionUrl2: "https://assetstore.unity.com/packages/templates/packs/retro-pixel-runner-engine-427668",
+          actionLabel2: "Pixel Runner ↗"
         },
         {
           id: "fatec",
           badge: "REGISTRO PÚBLICO ESTADUAL · SP",
           title: "Diploma FATEC nº 202451030 & Tese RIC-CPS",
-          desc: "Graduado em Análise e Desenvolvimento de Sistemas pela FATEC Franca, com trabalho de graduação (FATEC Simulator 3D) arquivado permanentemente na biblioteca estadual RIC-CPS.",
+          desc: "Graduado em Análise e Desenvolvimento de Sistemas pela FATEC Franca, com TCC 3D + Realidade Aumentada catalogado na biblioteca RIC-CPS e jogável no navegador.",
           actionType: "link",
-          actionUrl: "http://ric.cps.sp.gov.br/handle/123456789/29449",
-          actionLabel: "Consultar tese oficial no RIC-CPS ↗"
+          actionUrl: "https://ric.cps.sp.gov.br/handle/123456789/29449",
+          actionLabel: "Acervo RIC-CPS ↗",
+          actionUrl2: "https://ferdnando.itch.io/fatec-game-web",
+          actionLabel2: "Jogar TCC WebGL ↗"
         },
         {
           id: "escrow",
@@ -1003,8 +1120,10 @@ window.FLAGSHIP_DATA = {
           actionLabel: "Solicitar proposta protegida →"
         }
       ],
-      videoCallMsg: "Olá Fernando! Vi sua história e fotos em fernandofilho.com e gostaria de agendar uma videochamada rápida de 10 minutos para nos conhecermos e alinhar um projeto.",
+      videoCallMsg: "Olá Fernando! Vi seu portfólio e provas reais em fernandofilho.com e gostaria de solicitar uma prévia interativa / alinhar um projeto.",
       ftFounderLink: "Quem Sou & Fotos",
+      ftCvLink: "Currículo / CV (PDF)",
+      ftLegalBtn: "Aviso Legal & Privacidade (LGPD)",
       faqH2: "Perguntas frequentes sobre propriedade do código, nota fiscal e suporte.",
       faqs: [
         { q: "Por que um Configurador 3D próprio ou Sistema Custom vale mais a pena que assinar um SaaS pronto?", a: "Plataformas SaaS de 3D/CPQ cobram mensalidades recorrentes perpétuas por usuário e prendem seus modelos em servidores de terceiros. No nosso modelo você contrata apenas o desenvolvimento sob medida e é dono vitalício do código-fonte no seu domínio." },
@@ -1037,16 +1156,16 @@ window.FLAGSHIP_DATA = {
       navCases: "Verticais & Demos",
       navPricing: "Soluções",
       navFounder: "Quem Sou",
-      navEng: "Acervo",
+      navEng: "Portefólio & CV",
       headerCta: "Solicitar Proposta",
       heroPill: "WEBSITES <0.7S · ORÇADORES VISUAIS CPQ · PLATAFORMAS B2B · AUTOMAÇÃO IA",
       heroH1Plain: "Websites abaixo de 1 segundo, orçadores visuais CPQ e sistemas B2B com IA para vender mais.",
       heroH1Html: "Websites em <em>menos de 1 segundo,</em> orçadores visuais CPQ e sistemas B2B com IA para vender mais.",
-      heroLead: "Engenharia direta com arquiteto de software sénior (ex-BTG Pactual & Tech Lead Rock in Rio): portais comerciais <0.7s, orçadores paramétricos com planta CAD (.SVG) sem licenças SaaS e automação B2B com IA.",
+      heroLead: "Engenharia direta com arquiteto de software sénior (Tech Lead no Rock in Rio, Publisher na Unity Asset Store & passagem em Engenharia de Software no BTG Pactual): portais comerciais <0.7s, orçadores paramétricos com planta CAD (.SVG) sem licenças SaaS e automação B2B com IA.",
       hfRole: "Sede: Franca & São Paulo, Brasil · Registo CNPJ 55.839.541/0001-08",
-      hfNote: "Pessoa real, videochamada direta no fuso de Lisboa e código desenvolvido 100% por mim — zero subcontratação oculta.",
+      hfNote: "Pessoa real, maquete interativa ao vivo antes de adjudicar (ou reunião rápida no fuso de Lisboa) e código 100% meu — zero subcontratação oculta.",
       hfMore: "Fotografias, Crachás & Percurso ↓",
-      heroCta1: "Consultar Soluções à Medida",
+      heroCta1: "Pedir Maquete ou Contactar",
       heroCta2: "Experimentar Demos & Sistemas Abaixo",
       hm1T: "+20% a +40% conversão",
       hm1S: "Com CPQ visual no browser e abertura <0.7s em 4G.",
@@ -1103,8 +1222,8 @@ window.FLAGSHIP_DATA = {
           pop: "",
           name: "Website Exportador <1s & AI-Ready",
           desc: "Desenvolvimento de raiz ou profissionalização técnica (AI-to-Production) para PMEs, indústrias e serviços.",
-          from: "MODELO DE ADJUDICAÇÃO",
-          val: "À medida · Proposta ajustada ao escopo",
+          from: "INVESTIMENTO BASE (PORTUGAL / UE)",
+          val: "Desde € 690 · Proposta fechada",
           terms: "50% início · 50% aprovação · Sem avença mensal",
           cta: "Solicitar Website <1s",
           feats: [
@@ -1120,8 +1239,8 @@ window.FLAGSHIP_DATA = {
           pop: "Maior Retorno Comercial",
           name: "Showroom 3D WebGL, Configurador Visual CPQ & Planta CAD (.SVG)",
           desc: "Para fabricantes industriais, construção, caixilharia, mobiliário por medida e arquitetura.",
-          from: "MODELO DE ADJUDICAÇÃO",
-          val: "À medida · Engenharia personalizada",
+          from: "INVESTIMENTO BASE (PORTUGAL / UE)",
+          val: "Desde € 1.650 · Engenharia à medida",
           terms: "50% início · 50% aprovação · Zero licenças SaaS mensais",
           cta: "Solicitar Showroom 3D / CPQ",
           feats: [
@@ -1137,8 +1256,8 @@ window.FLAGSHIP_DATA = {
           pop: "",
           name: "Plataforma B2B à Medida, ERP & Automação IA",
           desc: "Elimine até 5h/dia de tarefas manuais em folhas de cálculo com um sistema web próprio e agentes de IA.",
-          from: "MODELO DE ADJUDICAÇÃO",
-          val: "À medida · Arquitetura dedicada",
+          from: "INVESTIMENTO BASE (PORTUGAL / UE)",
+          val: "Desde € 2.900 · Arquitetura dedicada",
           terms: "Marcos 50/50 · FastAPI + Next.js + PostgreSQL",
           cta: "Solicitar Arquitetura B2B / IA",
           feats: [
@@ -1152,24 +1271,25 @@ window.FLAGSHIP_DATA = {
       ],
       founderH2: "Quem está por trás de cada linha de código: rosto real, credenciais verificáveis e trato direto.",
       founderP1: "Na internet é fácil encontrar supostas agências que escondem quem realmente executa o trabalho. Aqui faço questão de transparência absoluta: chamo-me Fernando Almeida da Silva Filho, apresento o meu rosto, os meus crachás físicos de operações críticas, as minhas redes sociais pessoais e o meu registo empresarial ativo. Quem reúne consigo por videochamada é exatamente quem arquiteta e programa o vosso sistema.",
-      founderP2: "O meu percurso começou na robótica autónoma de competição — conquistando o 1.º Lugar Nacional na Olimpíada Brasileira de Robótica (OBR 2019) e a qualificação para o Mundial RoboCup em Bordéus, França —, lecionando programação no SESI, licenciando-me em Análise e Desenvolvimento de Sistemas pela FATEC (com tese 3D arquivada no repositório público RIC-CPS) e trabalhando em engenharia no banco de investimento BTG Pactual.",
-      founderP3: "Em seguida, liderei no terreno a infraestrutura DevOps, quiosques táteis de 55\" e hardware IoT nos maiores festivais da América Latina (Rock in Rio 40 Anos, Lollapalooza 2025/2026, The Town e FEBRABAN Tech), além de publicar motores comerciais na Unity Asset Store e software nativo open-source em Rust.",
-      founderTags: ["Ex-BTG Pactual", "Tech Lead Rock in Rio & Lollapalooza", "Diplomado FATEC · Registo n.º 202451030", "Publisher Unity Asset Store", "1.º Lugar Nacional Robótica", "Faturação SEPA (€) · 50/50"],
-      founderCallBtn: "Marcar Videochamada de 10 min →",
-      engArchiveBtn: "Consultar Acervo Completo (Rust, 15 Jogos & Robótica) →",
+      founderP2: "O meu percurso começou na robótica autónoma de competição — conquistando o 1.º Lugar Nacional na Olimpíada Brasileira de Robótica (OBR 2019) e a qualificação para o Mundial RoboCup em Bordéus, França —, lecionando programação no SESI, diplomando-me em Análise e Desenvolvimento de Sistemas pela FATEC (com tese 3D arquivada no repositório público RIC-CPS) e atuando como Summer Intern em Engenharia de Software no banco de investimento BTG Pactual.",
+      founderP3: "Em seguida, liderei no terreno a infraestrutura DevOps, quiosques táteis de 55\" e hardware IoT nos maiores festivais da América Latina (Rock in Rio 40 Anos, Lollapalooza 2025/2026, The Town e FEBRABAN Tech), voltei a ser contratado anos depois como Arquiteto B2B externo por antigo empregador, publiquei motores comerciais na Unity Asset Store e tive código de segurança aprovado em repositórios internacionais da rede Stellar.",
+      founderTags: ["Tech Lead Rock in Rio & Lollapalooza", "BTG Pactual (Summer Intern · Software)", "Recontratado como Arquiteto B2B", "Publisher Oficial Unity Asset Store", "Open-Source Internacional (Stellar)", "Faturação SEPA (€) · 50/50"],
+      founderCallBtn: "Pedir Maquete Interativa ou Reunião 10 min →",
+      engArchiveBtn: "Consultar Portefólio Completo de Engenharia →",
+      cvBtnLabel: "Currículo / CV (PDF A4) ↗",
       fmCap1: "Fernando Filho · Arquiteto Sénior",
       fmCap2: "BTG Pactual · São Paulo",
       fmCap3: "The Town · Liderança no Terreno",
-      galH3: "Registos reais no terreno: crachás oficiais com fotografia, banca, festivais e pódio nacional.",
-      galSub: "Zero fotografias genéricas de arquivo: prima qualquer imagem abaixo para ampliar em alta resolução e validar o percurso real.",
+      galH3: "Registos reais no terreno: crachás oficiais com fotografia, banca, festivais, robô físico e pódio nacional.",
+      galSub: "Zero fotografias genéricas de arquivo: prima qualquer um dos 16 registos reais abaixo para ampliar em alta resolução.",
       galFilters: [
-        { id: "all", label: "Todas as Fotos (12)" },
+        { id: "all", label: "Todas as Fotos (16)" },
         { id: "festivals", label: "Festivais & Crachás Reais" },
         { id: "career", label: "BTG Pactual & Ensino" },
         { id: "robotics", label: "Robótica Campeã Nacional" }
       ],
-      verH3: "Verificação de identidade e presença pública: confirme que sou 100% real em 30 segundos.",
-      verSub: "Valide o meu registo fiscal oficial, consulte os meus vídeos e perfil pessoal no Instagram/YouTube ou agende uma videochamada de 10 minutos no horário de Lisboa antes de adjudicar.",
+      verH3: "Verificação de identidade em 6 provas públicas: confirme que sou 100% real em 30 segundos.",
+      verSub: "Valide o meu registo fiscal oficial, PRs públicos auditados no GitHub internacional, pacotes oficiais na Unity Asset Store ou peça uma maquete funcional antes de adjudicar.",
       verifyCards: [
         {
           id: "cnpj",
@@ -1182,20 +1302,44 @@ window.FLAGSHIP_DATA = {
         },
         {
           id: "video",
-          badge: "PROVA DE VIDA POR VIDEOCHAMADA",
-          title: "Reunião de 10 min com câmara ligada",
-          desc: "Prefere conhecer pessoalmente quem vai construir o sistema antes de adjudicar? Marcamos 10 minutos no Google Meet ou Teams no fuso horário de Lisboa/Porto para conversar cara a cara.",
+          badge: "MAQUETE INTERATIVA & REUNIÃO",
+          title: "Prévia Funcional + Vídeo ou Call 10 min",
+          desc: "Prefere validar a qualidade antes de adjudicar? Preparo uma demonstração interativa aplicada ao vosso negócio ou reunimos 10 minutos no horário de Lisboa/Porto.",
           actionType: "video-call",
-          actionLabel: "Agendar videochamada rápida →"
+          actionLabel: "Pedir maquete ou reunião →"
+        },
+        {
+          id: "oss",
+          badge: "CÓDIGO AUDITADO EM PÚBLICO · 2026",
+          title: "PRs Aprovados na Rede Internacional Stellar",
+          desc: "Contribuições reais de segurança e engenharia revistas por mantenedores internacionais no GitHub (verificação financeira com 1.544 testes em talos-stellar e scanners StrKey).",
+          actionType: "link",
+          actionUrl: "https://github.com/enliven17/talos-stellar/pull/1834",
+          actionLabel: "Ver PR #1834 GitHub ↗",
+          actionUrl2: "engineering/#opensource",
+          actionLabel2: "Ver Auditorias →"
+        },
+        {
+          id: "unity",
+          badge: "PUBLISHER OFICIAL VERIFICADO",
+          title: "Publicado na Unity Asset Store Global",
+          desc: "Motores comerciais em C# aprovados pela revisão técnica oficial da Unity Technologies (Retro Brick Breaker Engine e Retro Pixel Runner Engine).",
+          actionType: "link",
+          actionUrl: "https://assetstore.unity.com/packages/slug/retro-brick-breaker-engine-modular-2d-arcade-starter-kit-427810",
+          actionLabel: "Brick Breaker ↗",
+          actionUrl2: "https://assetstore.unity.com/packages/templates/packs/retro-pixel-runner-engine-427668",
+          actionLabel2: "Pixel Runner ↗"
         },
         {
           id: "fatec",
           badge: "REPOSITÓRIO ACADÉMICO PÚBLICO",
           title: "Diploma FATEC n.º 202451030 & Tese RIC-CPS",
-          desc: "Diplomado em Análise e Desenvolvimento de Sistemas pela FATEC Franca, com trabalho final em 3D (FATEC Simulator) arquivado permanentemente no repositório institucional RIC-CPS.",
+          desc: "Diplomado em Análise e Desenvolvimento de Sistemas pela FATEC Franca, com tese 3D arquivada no repositório estatal RIC-CPS e versão WebGL jogável no browser.",
           actionType: "link",
-          actionUrl: "http://ric.cps.sp.gov.br/handle/123456789/29449",
-          actionLabel: "Consultar tese oficial no RIC-CPS ↗"
+          actionUrl: "https://ric.cps.sp.gov.br/handle/123456789/29449",
+          actionLabel: "Arquivo RIC-CPS ↗",
+          actionUrl2: "https://ferdnando.itch.io/fatec-game-web",
+          actionLabel2: "Testar Tese WebGL ↗"
         },
         {
           id: "escrow",
@@ -1207,8 +1351,10 @@ window.FLAGSHIP_DATA = {
           actionLabel: "Solicitar proposta segura →"
         }
       ],
-      videoCallMsg: "Olá Fernando, consultei o seu percurso e fotografias em fernandofilho.com e gostaria de agendar uma breve videochamada de 10 minutos para alinharmos um projeto.",
+      videoCallMsg: "Olá Fernando, consultei o seu portefólio e provas reais em fernandofilho.com e gostaria de solicitar uma maquete interativa / proposta para um projeto.",
       ftFounderLink: "Quem Sou & Fotos",
+      ftCvLink: "Currículo / CV (PDF)",
+      ftLegalBtn: "Informação Legal & RGPD (DL 7/2004)",
       faqH2: "Questões frequentes sobre código próprio, faturação SEPA e suporte.",
       faqs: [
         { q: "Qual a vantagem de um Configurador 3D / CPQ próprio face a plataformas SaaS?", a: "As ferramentas SaaS de configuração 3D impõem subscrições mensais perpétuas e dependência externa. Connosco adjudica o motor à medida num projeto único e detém 100% do código no vosso domínio." },
@@ -1241,16 +1387,16 @@ window.FLAGSHIP_DATA = {
       navCases: "Verticales y Demos",
       navPricing: "Soluciones",
       navFounder: "Quién Soy",
-      navEng: "Archivo",
+      navEng: "Portafolio y CV",
       headerCta: "Solicitar Propuesta",
       heroPill: "WEBS <0.7S · PRESUPUESTADORES VISUALES CPQ · SAAS B2B · AUTOMATIZACIÓN IA",
       heroH1Plain: "Webs en menos de 1 segundo, presupuestadores visuales CPQ y sistemas B2B con IA que cierran ventas.",
       heroH1Html: "Webs en <em>menos de 1 segundo,</em> presupuestadores visuales CPQ y sistemas B2B con IA que cierran ventas.",
-      heroLead: "Ingeniería directa con arquitecto de software sénior (ex-BTG Pactual & Tech Lead Rock in Rio): portales <0.7s preparados para buscadores IA, herramientas CPQ con plano CAD (.SVG) sin cuotas SaaS y plataformas B2B automatizadas.",
+      heroLead: "Ingeniería directa con arquitecto de software sénior (Tech Lead en Rock in Rio, Publisher en Unity Asset Store y etapa en Ingeniería de Software en BTG Pactual): portales <0.7s preparados para buscadores IA, herramientas CPQ con plano CAD (.SVG) sin cuotas SaaS y plataformas B2B automatizadas.",
       hfRole: "Sede: Franca y São Paulo, Brasil · Registro CNPJ 55.839.541/0001-08",
-      hfNote: "Persona real, videollamada con cámara abierta y código escrito 100% por mí — cero agencias fantasma.",
+      hfNote: "Persona real, vista previa interactiva a medida antes de contratar (con vídeo explicativo) y código escrito 100% por mí — cero agencias fantasma.",
       hfMore: "Fotos Reales, Acreditaciones e Historia ↓",
-      heroCta1: "Ver Soluciones a Medida",
+      heroCta1: "Solicitar Vista Previa o Contacto",
       heroCta2: "Probar Demos y Sistemas Abajo",
       hm1T: "+20% a +40% conversión",
       hm1S: "Con CPQ visual en navegador y carga <0.7s en 4G.",
@@ -1307,8 +1453,8 @@ window.FLAGSHIP_DATA = {
           pop: "",
           name: "Web Corporativa <1s y AI-Search Ready",
           desc: "Desarrollo a medida o refactorización profesional (AI-to-Production) para pymes, estudios técnicos y startups.",
-          from: "MODELO DE PROYECTO",
-          val: "A medida · Propuesta según alcance",
+          from: "INVERSIÓN BASE (ESPAÑA / UE)",
+          val: "Desde 750 € · Alcance cerrado",
           terms: "50% inicio · 50% tras aprobación · Sin cuota mensual",
           cta: "Solicitar Web <1s",
           feats: [
@@ -1324,8 +1470,8 @@ window.FLAGSHIP_DATA = {
           pop: "Mayor Conversión B2B",
           name: "Showroom 3D WebGL, Presupuestador Visual CPQ y Plano CAD (.SVG)",
           desc: "Para fabricantes, cerramientos, reformas, carpintería a medida, arquitectura ferial e industria.",
-          from: "MODELO DE PROYECTO",
-          val: "A medida · Ingeniería personalizada",
+          from: "INVERSIÓN BASE (ESPAÑA / UE)",
+          val: "Desde 1.750 € · Ingeniería a medida",
           terms: "50% inicio · 50% tras aprobación · Sin licencias SaaS",
           cta: "Solicitar Showroom 3D / CPQ",
           feats: [
@@ -1341,8 +1487,8 @@ window.FLAGSHIP_DATA = {
           pop: "",
           name: "Sistema B2B a Medida, SaaS y Automatización IA",
           desc: "Ahorre ~5h/día de gestión manual en hojas de cálculo con una plataforma propia, contratos y agentes IA.",
-          from: "MODELO DE PROYECTO",
-          val: "A medida · Arquitectura dedicada",
+          from: "INVERSIÓN BASE (ESPAÑA / UE)",
+          val: "Desde 2.950 € · Arquitectura dedicada",
           terms: "Hitos 50/50 · FastAPI + Next.js + PostgreSQL",
           cta: "Solicitar Alcance B2B / IA",
           feats: [
@@ -1356,24 +1502,25 @@ window.FLAGSHIP_DATA = {
       ],
       founderH2: "Quién está detrás de cada línea de código: historia real, rostro visible y cero agencias fantasma.",
       founderP1: "En internet abundan supuestas agencias anónimas que subcontratan plantillas sin dar la cara. Aquí hago exactamente lo contrario: me llamo Fernando Almeida da Silva Filho, muestro mi rostro, mis acreditaciones físicas con foto en macroeventos, mis redes personales y mi registro fiscal activo. Quien se reúne con usted en videollamada es exactamente quien diseña y programa su sistema.",
-      founderP2: "Mi trayectoria comenzó construyendo robots autónomos de rescate — logrando el 1.er Puesto Nacional en la Olimpiada Brasileña de Robótica (OBR 2019) y la clasificación al Mundial RoboCup en Burdeos, Francia —, impartiendo clases de robótica en SESI, graduándome en Análisis y Desarrollo de Sistemas en FATEC (con tesis 3D publicada en el repositorio oficial RIC-CPS) y trabajando en tecnología dentro del banco de inversión BTG Pactual.",
-      founderP3: "Posteriormente lideré en pista la infraestructura DevOps, tótems táctiles de 55\" y hardware IoT en los mayores festivales de Latinoamérica (Rock in Rio 40 Años, Lollapalooza 2025/2026, The Town y FEBRABAN Tech), además de publicar motores comerciales en Unity Asset Store y software nativo open-source en Rust.",
-      founderTags: ["Ex-BTG Pactual", "Tech Lead Rock in Rio & Lollapalooza", "Titulado FATEC · Diploma n.º 202451030", "Publisher Unity Asset Store", "Campeón Nacional Robótica", "Facturación SEPA (€) · 50/50"],
-      founderCallBtn: "Agendar Videollamada de 10 min →",
-      engArchiveBtn: "Ver Archivo Completo (Rust, 15 Juegos y Robótica) →",
+      founderP2: "Mi trayectoria comenzó construyendo robots autónomos de rescate — logrando el 1.er Puesto Nacional en la Olimpiada Brasileña de Robótica (OBR 2019) y la clasificación al Mundial RoboCup en Burdeos, Francia —, impartiendo clases de robótica en SESI, graduándome en Análisis y Desarrollo de Sistemas en FATEC (con tesis 3D publicada en el repositorio oficial RIC-CPS) y participando como Summer Intern de Desarrollo de Software en el banco de inversión BTG Pactual.",
+      founderP3: "Posteriormente lideré en pista la infraestructura DevOps, tótems táctiles de 55\" y hardware IoT en los mayores festivales de Latinoamérica (Rock in Rio 40 Años, Lollapalooza 2025/2026, The Town y FEBRABAN Tech), volví a ser contratado años después como Arquitecto B2B externo por un antiguo empleador, publiqué motores comerciales en Unity Asset Store y aporté código de seguridad auditado en repositorios internacionales del ecosistema Stellar.",
+      founderTags: ["Tech Lead Rock in Rio & Lollapalooza", "BTG Pactual (Summer Intern · Software)", "Recontratado como Arquitecto B2B", "Publisher Oficial Unity Asset Store", "Open-Source Internacional (Stellar)", "Facturación SEPA (€) · 50/50"],
+      founderCallBtn: "Pedir Vista Previa Interactiva a Medida →",
+      engArchiveBtn: "Ver Portafolio Completo de Ingeniería →",
+      cvBtnLabel: "Currículum / CV (PDF A4) ↗",
       fmCap1: "Fernando Filho · Arquitecto Sénior",
       fmCap2: "BTG Pactual · São Paulo",
       fmCap3: "The Town · Tech Lead en Campo",
-      galH3: "Pruebas en campo: acreditaciones físicas con foto, banca de inversión, festivales y podio nacional.",
-      galSub: "Cero fotos de stock: pulse cualquier fotografía para ampliarla a pantalla completa y comprobar mi trayectoria real.",
+      galH3: "Pruebas en campo: acreditaciones físicas con foto, banca de inversión, festivales, robot físico y podio nacional.",
+      galSub: "Cero fotos de stock: pulse cualquiera de las 16 fotografías documentales abajo para ampliarla a pantalla completa.",
       galFilters: [
-        { id: "all", label: "Todas las Fotos (12)" },
+        { id: "all", label: "Todas las Fotos (16)" },
         { id: "festivals", label: "Festivales y Acreditaciones" },
         { id: "career", label: "BTG Pactual y Docencia" },
         { id: "robotics", label: "Robótica Campeón Nacional" }
       ],
-      verH3: "Verificación antifraude y huella pública: compruebe que soy 100% real en 30 segundos.",
-      verSub: "Verifique mi registro empresarial activo, revise mis vídeos y perfil personal en Instagram/YouTube o solicite una videollamada de 10 minutos en horario peninsular antes de contratar.",
+      verH3: "Verificación antifraude en 6 pruebas públicas: compruebe que soy 100% real en 30 segundos.",
+      verSub: "Verifique mi registro mercantil activo, mis PRs públicos auditados en GitHub internacional, mis motores en Unity Asset Store o solicite una vista previa funcional antes de contratar.",
       verifyCards: [
         {
           id: "cnpj",
@@ -1386,20 +1533,44 @@ window.FLAGSHIP_DATA = {
         },
         {
           id: "video",
-          badge: "PRUEBA DE VIDA EN DIRECTO",
-          title: "Videollamada de 10 min con cámara abierta",
-          desc: "¿Quiere conocer cara a cara al ingeniero antes de iniciar? Agendamos 10 minutos por Google Meet o WhatsApp Vídeo en horario de Madrid/Barcelona sin ningún compromiso.",
+          badge: "SHOW, DON'T TELL · DEMO PREVIA",
+          title: "Vista Previa Interactiva + Vídeo Explicativo",
+          desc: "¿Quiere evaluar cómo trabajamos antes de comprometerse? Preparamos una vista previa navegable adaptada a su empresa con recorrido técnico grabado (o llamada opcional en horario CET).",
           actionType: "video-call",
-          actionLabel: "Solicitar videollamada rápida →"
+          actionLabel: "Solicitar vista previa a medida →"
+        },
+        {
+          id: "oss",
+          badge: "CÓDIGO AUDITADO POR TERCEROS · 2026",
+          title: "PRs Aprobados en Ecosistema Stellar",
+          desc: "Código fuente real revisado y fusionado por ingenieros externos en GitHub (verificación financiera exacta con 1.544 tests en talos-stellar, escáneres StrKey CRC16 e i18n Soroban).",
+          actionType: "link",
+          actionUrl: "https://github.com/enliven17/talos-stellar/pull/1834",
+          actionLabel: "Ver PR #1834 GitHub ↗",
+          actionUrl2: "engineering/#opensource",
+          actionLabel2: "Ver Auditorías →"
+        },
+        {
+          id: "unity",
+          badge: "PUBLISHER OFICIAL VERIFICADO",
+          title: "Publicado en Unity Asset Store Global",
+          desc: "Motores comerciales en C# revisados y aprobados oficialmente por Unity Technologies (Retro Brick Breaker Engine y Retro Pixel Runner Engine).",
+          actionType: "link",
+          actionUrl: "https://assetstore.unity.com/packages/slug/retro-brick-breaker-engine-modular-2d-arcade-starter-kit-427810",
+          actionLabel: "Brick Breaker ↗",
+          actionUrl2: "https://assetstore.unity.com/packages/templates/packs/retro-pixel-runner-engine-427668",
+          actionLabel2: "Pixel Runner ↗"
         },
         {
           id: "fatec",
           badge: "REPOSITORIO UNIVERSITARIO OFICIAL",
           title: "Diploma FATEC n.º 202451030 y Tesis RIC-CPS",
-          desc: "Titulado en Análisis y Desarrollo de Sistemas por FATEC Franca, con proyecto final en 3D (FATEC Simulator) archivado públicamente en el repositorio estatal RIC-CPS.",
+          desc: "Titulado en Análisis y Desarrollo de Sistemas por FATEC Franca, con proyecto final en 3D archivado en el repositorio estatal RIC-CPS y jugable en WebGL.",
           actionType: "link",
-          actionUrl: "http://ric.cps.sp.gov.br/handle/123456789/29449",
-          actionLabel: "Ver tesis oficial en RIC-CPS ↗"
+          actionUrl: "https://ric.cps.sp.gov.br/handle/123456789/29449",
+          actionLabel: "Archivo RIC-CPS ↗",
+          actionUrl2: "https://ferdnando.itch.io/fatec-game-web",
+          actionLabel2: "Probar Tesis WebGL ↗"
         },
         {
           id: "escrow",
@@ -1411,8 +1582,10 @@ window.FLAGSHIP_DATA = {
           actionLabel: "Solicitar propuesta protegida →"
         }
       ],
-      videoCallMsg: "Hola Fernando, he visto tu trayectoria y fotos reales en fernandofilho.com y me gustaría agendar una breve videollamada de 10 minutos para comentar un proyecto.",
+      videoCallMsg: "Hola Fernando, he visto tu portafolio y pruebas reales en fernandofilho.com y me gustaría solicitar una vista previa interactiva / propuesta para un proyecto.",
       ftFounderLink: "Quién Soy y Fotos",
+      ftCvLink: "Currículum / CV (PDF)",
+      ftLegalBtn: "Aviso Legal (LSSI-CE Art. 10 & RGPD)",
       faqH2: "Preguntas frecuentes sobre propiedad del código, facturación SEPA y soporte.",
       faqs: [
         { q: "¿Por qué desarrollar un Configurador 3D / CPQ propio frente a alquilar un SaaS?", a: "Los SaaS de configuración 3D exigen cuotas mensuales de por vida y retienen su catálogo. Con nuestro estudio contrata un proyecto cerrado a medida y su empresa es dueña al 100% del código en su propio dominio." },
@@ -1445,16 +1618,16 @@ window.FLAGSHIP_DATA = {
       navCases: "Verticals & Demos",
       navPricing: "Solutions",
       navFounder: "About Me",
-      navEng: "Archive",
+      navEng: "Portfolio & CV",
       headerCta: "Request Proposal",
       heroPill: "SUB-SECOND WEB (<0.7S) · INTERACTIVE CPQ QUOTING · CUSTOM AI & B2B SAAS",
       heroH1Plain: "Sub-second websites, interactive CPQ quoting engines, and AI-powered B2B systems built to close deals.",
       heroH1Html: "Websites under <em>1 second,</em> interactive CPQ quoting tools, and AI-powered B2B systems built to close deals.",
-      heroLead: "Direct senior engineering (ex-BTG Pactual & Rock in Rio Tech Lead): sub-second AI-search-ready websites (including AI-prototype hardening), zero-SaaS-fee parametric CAD/CPQ quoting tools, and automated B2B platforms.",
+      heroLead: "Direct senior engineering (Rock in Rio Tech Lead, Unity Asset Store Publisher & BTG Pactual Software Dev Alum): sub-second AI-search-ready websites (including AI-prototype hardening), zero-SaaS-fee parametric CAD/CPQ quoting tools, and automated B2B platforms.",
       hfRole: "Based in Franca & São Paulo, Brazil · Tax ID (CNPJ) 55.839.541/0001-08",
-      hfNote: "Real human engineer, live camera-on calls, and 100% direct code execution — zero ghost agency or outsourcing.",
+      hfNote: "Real human engineer, tailored live interactive previews before commitment, and 100% direct code execution — zero ghost agency.",
       hfMore: "Real Photos, Staff Badges & Story ↓",
-      heroCta1: "Explore Tailored Solutions",
+      heroCta1: "Request Preview or Contact",
       heroCta2: "Test Live Demos & Systems Below",
       hm1T: "+20% to +40% Conversion",
       hm1S: "Driven by instant Visual CPQ and 0.7s mobile speed.",
@@ -1511,13 +1684,13 @@ window.FLAGSHIP_DATA = {
           pop: "",
           name: "Sub-Second (<1s) & AI-Ready Website",
           desc: "Bespoke build from scratch or AI-to-Production hardening (refactoring Lovable/Bolt/v0/WordPress into clean production code).",
-          from: "ENGAGEMENT MODEL",
-          val: "Tailored Scope · Custom Proposal",
+          from: "STARTING INVESTMENT (USD)",
+          val: "From $1,200 USD · Fixed-Scope Build",
           terms: "50% start · 50% on approval · Zero monthly retainer",
           cta: "Select Sub-Second Web",
           feats: [
             "Custom art-directed UI or full cleanup of slow WordPress / AI prototypes",
-            "Sub-second load (<1s) on 4G + strict iPhone Safari viewport QA",
+            "Sub-second load (<1s) on 4G + WCAG 2.2 AA Accessibility & iPhone Safari QA",
             "Technical SEO + AI-Engine Optimization (AEO Schema for ChatGPT/Perplexity)",
             "Direct lead capture to CRM, business email, and click-to-WhatsApp/call",
             "Optional multilingual switching (EN, ES, PT, FR) on your .com domain"
@@ -1528,8 +1701,8 @@ window.FLAGSHIP_DATA = {
           pop: "Highest B2B Conversion Lift",
           name: "Interactive 3D WebGL Showroom, Visual CPQ & CAD Quoting",
           desc: "For custom builders, remodelers, cabinetry & glazing manufacturers, architects, and B2B brands.",
-          from: "ENGAGEMENT MODEL",
-          val: "Tailored Scope · Custom Engineering",
+          from: "STARTING INVESTMENT (USD)",
+          val: "From $2,400 USD · Custom 3D/CPQ Build",
           terms: "50% start · 50% on approval · Zero SaaS per-seat fees",
           cta: "Request 3D Showroom / CPQ Scope",
           feats: [
@@ -1545,8 +1718,8 @@ window.FLAGSHIP_DATA = {
           pop: "",
           name: "Custom B2B Platform, SaaS & AI Automation",
           desc: "Eliminate ~5 hrs/day of manual spreadsheet & quoting work with an owned web platform and AI agents.",
-          from: "ENGAGEMENT MODEL",
-          val: "Tailored Scope · Dedicated Architecture",
+          from: "STARTING INVESTMENT (USD)",
+          val: "From $3,800 USD · Dedicated Architecture",
           terms: "50/50 Milestones · FastAPI + Next.js + PostgreSQL",
           cta: "Request Custom SaaS / AI Scope",
           feats: [
@@ -1559,25 +1732,26 @@ window.FLAGSHIP_DATA = {
         }
       ],
       founderH2: "Who actually writes your code: real human story, verifiable field badges, and zero ghost-agency layers.",
-      founderP1: "Anyone online can spin up a slick landing page and pretend to be an agency while silently outsourcing your project. I believe in total transparency: my full legal name is Fernando Almeida da Silva Filho, based in Franca & São Paulo, Brazil (aligned with US Eastern and European hours). Here you can inspect my face, my physical photo-ID festival credentials, my personal social profiles, and my active corporate registration. The engineer you meet on video is the exact person building your system.",
-      founderP2: "My foundation began building autonomous rescue robots — winning 1st Place in Brazil at the Brazilian National Robotics Olympiad (OBR 2019) and earning an official nomination to represent Brazil at RoboCup in Bordeaux, France — followed by teaching robotics and coding at SESI, earning my Systems Analysis & Development degree from FATEC Franca (Diploma #202451030, with my 3D thesis permanently archived in the state repository RIC-CPS), and working inside Latin America's largest investment bank, BTG Pactual.",
-      founderP3: "From investment banking, I went on the ground as DevOps & IoT Tech Lead for 100,000-person mega-festivals (Rock in Rio 40th Anniversary, Lollapalooza 2025 & 2026, The Town, FEBRABAN Tech, and the International Auto Show), published commercial game engines on the Unity Asset Store, and shipped native open-source Rust tools and 15 playable games.",
-      founderTags: ["Ex-BTG Pactual", "Tech Lead Rock in Rio, Lolla & The Town", "FATEC Degree #202451030", "Unity Asset Store Publisher", "1st Place National Robotics Champion", "IRS W-8BEN-E & EU SEPA · 50/50"],
-      founderCallBtn: "Book a 10-Min Camera-On Intro Call →",
-      engArchiveBtn: "Explore Full Engineering Archive (Rust, 15 Games & Robotics) →",
+      founderP1: "Anyone online can spin up a slick landing page and pretend to be an agency while silently outsourcing your project. I believe in total transparency: my full legal name is Fernando Almeida da Silva Filho, based in Franca & São Paulo, Brazil (aligned with US Eastern and European hours). Here you can inspect my face, my physical photo-ID festival credentials, my third-party-reviewed open-source commits, my personal social profiles, and my active corporate registration. The engineer who sends your live interactive preview is the exact person building your system.",
+      founderP2: "My foundation began building autonomous rescue robots — winning 1st Place in Brazil at the Brazilian National Robotics Olympiad (OBR 2019) and earning an official nomination to represent Brazil at RoboCup in Bordeaux, France — followed by teaching robotics and coding at SESI, earning my Systems Analysis & Development degree from FATEC Franca (Diploma #202451030, with my 3D thesis archived in the state repository RIC-CPS), and serving as a Software Development Summer Intern inside Latin America's largest investment bank, BTG Pactual.",
+      founderP3: "From there, I went on the ground as DevOps & IoT Tech Lead for 100,000-person mega-festivals (Rock in Rio 40th Anniversary, Lollapalooza 2025 & 2026, The Town, FEBRABAN Tech, and the International Auto Show), was rehired years later by a former employer as an external B2B Software Architect (NestJS 11 Clean Architecture, 20-agent AI workflows & WebGL Metaverse), published commercial engines on the official Unity Asset Store, and merged security & payment PRs into international Stellar open-source repositories.",
+      founderTags: ["Tech Lead Rock in Rio, Lolla & The Town", "BTG Pactual (Summer Intern · Software)", "Rehired as External B2B Architect", "Official Unity Asset Store Publisher", "Audited Stellar Open-Source PRs", "IRS W-8BEN-E & EU SEPA · 50/50"],
+      founderCallBtn: "Request a Tailored Live Interactive Preview →",
+      engArchiveBtn: "Explore Full Engineering Portfolio (Rust, Stellar OSS, 15 Games) →",
+      cvBtnLabel: "Printable Resume / CV (PDF) ↗",
       fmCap1: "Fernando Filho · Senior Architect",
       fmCap2: "BTG Pactual · São Paulo",
       fmCap3: "The Town · On-Site Tech Lead",
-      galH3: "Field proof: physical photo-ID staff badges, BTG Pactual, mega-festivals, and the national podium.",
-      galSub: "Zero stock photography: click any real documentary photograph below to open high-resolution proof from the field.",
+      galH3: "Field proof: physical photo-ID staff badges, BTG Pactual, mega-festivals, rescue rover hardware, and the national podium.",
+      galSub: "Zero stock photography: click any of the 16 real documentary photographs below to open high-resolution proof from the field.",
       galFilters: [
-        { id: "all", label: "All Photos (12)" },
+        { id: "all", label: "All Photos (16)" },
         { id: "festivals", label: "Festivals & Photo-ID Badges" },
         { id: "career", label: "BTG Pactual & Teaching" },
         { id: "robotics", label: "National Robotics Champion" }
       ],
-      verH3: "Anti-scam verification & public footprint: verify I'm 100% real in under 30 seconds.",
-      verSub: "Check my active corporate tax registration, browse years of real videos, personal posts, 3D models, and commits across 8 public platforms, or jump on a live 10-minute Google Meet call before paying a cent.",
+      verH3: "Anti-scam verification across 6 public proofs: verify I'm 100% real in under 30 seconds.",
+      verSub: "Check my active corporate tax ID, inspect third-party-reviewed GitHub PRs in international repositories, verify my official Unity Asset Store listings, or request a live interactive preview before committing.",
       verifyCards: [
         {
           id: "cnpj",
@@ -1590,20 +1764,44 @@ window.FLAGSHIP_DATA = {
         },
         {
           id: "video",
-          badge: "LIVE CAMERA-ON PROOF OF LIFE",
-          title: "10-minute live Google Meet / WhatsApp Video",
-          desc: "Cautious about hiring an engineer online? Book a quick 10-minute camera-on call with me first. I'll screen-share live codebases, walk through your scope, and answer everything face-to-face.",
+          badge: "SHOW, DON'T TELL · LIVE PREVIEW",
+          title: "Tailored Interactive Preview + Walkthrough",
+          desc: "Cautious about hiring online? Before you commit, I can share a live interactive browser preview tailored to your scope + a recorded screen walkthrough (or optional 10-min intro call).",
           actionType: "video-call",
-          actionLabel: "Request a 10-min live video call →"
+          actionLabel: "Request a live interactive preview →"
+        },
+        {
+          id: "oss",
+          badge: "THIRD-PARTY AUDITED CODE · 2026",
+          title: "Merged PRs in International Stellar Repos",
+          desc: "Public production code reviewed and merged by external maintainers on GitHub (exact stroop payment security across 1,544 tests in talos-stellar, CRC16 StrKey secret scanners & Soroban i18n).",
+          actionType: "link",
+          actionUrl: "https://github.com/enliven17/talos-stellar/pull/1834",
+          actionLabel: "Inspect PR #1834 ↗",
+          actionUrl2: "engineering/#opensource",
+          actionLabel2: "All Audited PRs →"
+        },
+        {
+          id: "unity",
+          badge: "VERIFIED COMMERCIAL PUBLISHER",
+          title: "Official Unity Asset Store Listings",
+          desc: "Commercial pure-C# game engines reviewed and approved by Unity Technologies' official curation team (Retro Brick Breaker Engine & Retro Pixel Runner Engine).",
+          actionType: "link",
+          actionUrl: "https://assetstore.unity.com/packages/slug/retro-brick-breaker-engine-modular-2d-arcade-starter-kit-427810",
+          actionLabel: "Brick Breaker ↗",
+          actionUrl2: "https://assetstore.unity.com/packages/templates/packs/retro-pixel-runner-engine-427668",
+          actionLabel2: "Pixel Runner ↗"
         },
         {
           id: "fatec",
           badge: "STATE ACADEMIC REPOSITORY",
           title: "FATEC Diploma #202451030 & RIC-CPS Thesis",
-          desc: "B.Tech in Systems Analysis & Development from FATEC Franca, with my 3D interactive thesis (FATEC Simulator) permanently published in São Paulo's official state repository RIC-CPS.",
+          desc: "B.Tech in Systems Analysis & Development from FATEC Franca, with my 3D/AR thesis cataloged in São Paulo's state archive RIC-CPS and playable directly in WebGL.",
           actionType: "link",
-          actionUrl: "http://ric.cps.sp.gov.br/handle/123456789/29449",
-          actionLabel: "Verify published thesis on RIC-CPS ↗"
+          actionUrl: "https://ric.cps.sp.gov.br/handle/123456789/29449",
+          actionLabel: "RIC-CPS Archive ↗",
+          actionUrl2: "https://ferdnando.itch.io/fatec-game-web",
+          actionLabel2: "Play WebGL Thesis ↗"
         },
         {
           id: "escrow",
@@ -1615,8 +1813,10 @@ window.FLAGSHIP_DATA = {
           actionLabel: "Request a protected 50/50 quote →"
         }
       ],
-      videoCallMsg: "Hi Fernando! I checked out your story and field photos on fernandofilho.com and would love to schedule a quick 10-minute camera-on intro call about a project.",
+      videoCallMsg: "Hi Fernando! I checked out your engineering portfolio and proofs on fernandofilho.com and would like to request a tailored live interactive preview / quote for our project.",
       ftFounderLink: "About Me & Photos",
+      ftCvLink: "Resume / CV (PDF)",
+      ftLegalBtn: "Legal Notice & Privacy (GDPR / W-8BEN-E)",
       faqH2: "Frequently asked questions on code ownership, AI refactoring, and US/EU billing.",
       faqs: [
         { q: "Why build a proprietary 3D Configurator / CPQ instead of renting an off-the-shelf SaaS?", a: "SaaS 3D CPQ platforms charge recurring monthly per-seat fees forever and lock in your 3D catalog. With our studio, you commission a tailored one-time build and own 100% of the source code on your own domain." },

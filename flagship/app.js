@@ -7,7 +7,8 @@
     email: "fernando@fernandofilho.com",
     whatsapp: "5516993437792",
     linkedin: "https://www.linkedin.com/in/fernandofilho-9047a21a0/",
-    engineeringPath: PREFIX + "engineering/"
+    engineeringPath: PREFIX + "engineering/",
+    cvPath: PREFIX + "cv/"
   };
 
   var DB = window.FLAGSHIP_DATA;
@@ -22,17 +23,35 @@
     return PREFIX + rel.replace(/^\.\//, "");
   }
 
+  function normalizeFlagshipLang(raw) {
+    var v = (raw || "").toLowerCase().replace("-", "_");
+    if (v === "pt_pt" || v === "ptpt") return "pt_pt";
+    if (v === "pt_br" || v === "pt" || v === "br" || v.indexOf("pt_") === 0) return "pt_br";
+    if (v === "es" || v === "es_es" || v.indexOf("es_") === 0) return "es";
+    if (v === "en" || v === "us" || v.indexOf("en_") === 0) return "en";
+    return "";
+  }
+
   function detectLang() {
     try {
       var p = new URLSearchParams(window.location.search);
-      var q = (p.get("lang") || "").toLowerCase().replace("-", "_");
-      if (q === "pt_pt" || q === "ptpt") return "pt_pt";
-      if (q === "pt_br" || q === "pt" || q === "br") return "pt_br";
-      if (q === "es" || q === "es_es") return "es";
-      if (q === "en" || q === "us") return "en";
+      var fromQuery = normalizeFlagshipLang(p.get("lang"));
+      if (fromQuery) return fromQuery;
     } catch (_) {}
 
-    // Primary language of the site is English unless explicitly requested via ?lang=
+    try {
+      var saved = normalizeFlagshipLang(window.localStorage && window.localStorage.getItem("ff_lang"));
+      if (saved) return saved;
+    } catch (_) {}
+
+    try {
+      var navList = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < navList.length; i++) {
+        var detected = normalizeFlagshipLang(navList[i]);
+        if (detected) return detected;
+      }
+    } catch (_) {}
+
     return "en";
   }
 
@@ -74,6 +93,12 @@
     if (id === "fatec") {
       return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>';
     }
+    if (id === "oss") {
+      return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>';
+    }
+    if (id === "unity") {
+      return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>';
+    }
     return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
   }
 
@@ -99,14 +124,22 @@
     if (id === "artstation") {
       return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 2 20 22 20 12 3"/><line x1="6.5" y1="15" x2="17.5" y2="15"/></svg>';
     }
+    if (id === "unity") {
+      return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 12l9-5"/><path d="M12 12v10"/><path d="M12 12L3 7"/></svg>';
+    }
     return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
   }
 
   function openVideoCallInvite() {
     var t = DB.ui[state.lang];
-    var msg = (t && t.videoCallMsg) || "Olá Fernando! Gostaria de agendar uma videochamada rápida de 10 minutos.";
-    if (state.lang === "pt_pt" || state.lang === "es") {
-      var subj = state.lang === "es" ? "Videollamada de 10 min — Fernando Filho Studio" : "Videochamada de 10 min — Fernando Filho Studio";
+    var msg = (t && t.videoCallMsg) || "Olá Fernando! Gostaria de solicitar uma prévia interativa do nosso projeto.";
+    if (state.lang === "pt_pt" || state.lang === "es" || state.lang === "en") {
+      var subj =
+        state.lang === "es"
+          ? "Solicitud de Vista Previa Interactiva — Fernando Filho Studio"
+          : state.lang === "pt_pt"
+          ? "Pedido de Maquete Interativa / Reunião — Fernando Filho Studio"
+          : "Interactive Live Preview Request — Fernando Filho Studio";
       window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(msg);
       return;
     }
@@ -191,8 +224,10 @@
 
     var verifyGrid = document.getElementById("proof-verify-grid");
     if (verifyGrid && t.verifyCards) {
+      var engQuery = "?lang=" + (L === "pt_br" ? "pt" : L);
       verifyGrid.innerHTML = t.verifyCards.map(function (c) {
         var actionHtml = "";
+        var footClass = "vc-foot";
         if (c.actionType === "copy-cnpj") {
           actionHtml = '<button type="button" class="vc-action mono" data-copy-cnpj="55.839.541/0001-08" data-copied-txt="' + c.copiedLabel + '">' + c.actionLabel + "</button>";
         } else if (c.actionType === "video-call") {
@@ -200,7 +235,28 @@
         } else if (c.actionType === "scroll") {
           actionHtml = '<a class="vc-action" href="' + c.actionTarget + '">' + c.actionLabel + "</a>";
         } else {
-          actionHtml = '<a class="vc-action" href="' + c.actionUrl + '" target="_blank" rel="noopener">' + c.actionLabel + "</a>";
+          var url1 = c.actionUrl;
+          var ext1 = ' target="_blank" rel="noopener"';
+          if (url1 && url1.indexOf("engineering/#") === 0) {
+            var p1 = url1.split("#");
+            url1 = resolvePath(p1[0]) + engQuery + "#" + p1[1];
+            ext1 = "";
+          }
+          if (c.actionUrl2) {
+            footClass = "vc-foot vc-foot-split";
+            var url2 = c.actionUrl2;
+            var ext2 = ' target="_blank" rel="noopener"';
+            if (url2 && url2.indexOf("engineering/#") === 0) {
+              var p2 = url2.split("#");
+              url2 = resolvePath(p2[0]) + engQuery + "#" + p2[1];
+              ext2 = "";
+            }
+            actionHtml =
+              '<a class="vc-action" href="' + url1 + '"' + ext1 + '>' + c.actionLabel + "</a>" +
+              '<a class="vc-action" href="' + url2 + '"' + ext2 + '>' + c.actionLabel2 + "</a>";
+          } else {
+            actionHtml = '<a class="vc-action" href="' + url1 + '"' + ext1 + '>' + c.actionLabel + "</a>";
+          }
         }
         return (
           '<article class="verify-card">' +
@@ -210,7 +266,7 @@
             "</div>" +
             "<h4>" + c.title + "</h4>" +
             "<p>" + c.desc + "</p>" +
-            '<div class="vc-foot">' + actionHtml + "</div>" +
+            '<div class="' + footClass + '">' + actionHtml + "</div>" +
           "</article>"
         );
       }).join("");
@@ -562,9 +618,17 @@
 
     var planSel = document.getElementById("f-plan");
     if (planSel) {
-      planSel.innerHTML = t.plans.map(function (p, idx) {
-        return '<option value="' + idx + '">' + p.name + "</option>";
-      }).join("");
+      var extraOptLabel =
+        L === "es"
+          ? "Consultoría de Arquitectura / Oportunidad Técnica"
+          : L === "en"
+          ? "Architecture Consulting / Technical Opportunity"
+          : "Consultoria de Arquitetura / Oportunidade Técnica";
+      planSel.innerHTML =
+        t.plans.map(function (p, idx) {
+          return '<option value="' + idx + '">' + p.name + "</option>";
+        }).join("") +
+        '<option value="custom">' + extraOptLabel + "</option>";
     }
 
     setHTML("plans-3", t.plans.map(function (p, idx) {
@@ -616,6 +680,11 @@
     if (engBtn) {
       engBtn.textContent = t.engArchiveBtn;
       engBtn.href = CONTACT.engineeringPath + engQuery;
+    }
+    var cvBtn = document.getElementById("cv-pdf-btn");
+    if (cvBtn) {
+      cvBtn.textContent = t.cvBtnLabel || "Resume / CV (PDF) ↗";
+      cvBtn.href = CONTACT.cvPath + engQuery;
     }
 
     setText("gal-h3", t.galH3);
@@ -670,6 +739,15 @@
       ftEng.textContent = t.navEng;
       ftEng.href = CONTACT.engineeringPath + engQuery;
     }
+    var ftCv = document.getElementById("ft-cv-link");
+    if (ftCv) {
+      ftCv.textContent = t.ftCvLink || "Resume / CV (PDF)";
+      ftCv.href = CONTACT.cvPath + engQuery;
+    }
+    var ftLegal = document.getElementById("ft-legal-btn");
+    if (ftLegal) {
+      ftLegal.textContent = t.ftLegalBtn || "Aviso Legal & Privacy";
+    }
     setText("cmd-title", t.cmdTitle);
   }
 
@@ -677,8 +755,16 @@
     var t = DB.ui[state.lang];
     var company = (document.getElementById("f-company").value || "").trim() || "-";
     var site = (document.getElementById("f-site").value || "").trim() || "-";
-    var pIdx = parseInt(document.getElementById("f-plan").value, 10) || 0;
-    var plan = t.plans[pIdx] ? t.plans[pIdx].name : "-";
+    var rawPlanVal = document.getElementById("f-plan").value;
+    var pIdx = parseInt(rawPlanVal, 10);
+    var plan =
+      rawPlanVal === "custom"
+        ? (state.lang === "es"
+            ? "Consultoría de Arquitectura / Oportunidad Técnica"
+            : state.lang === "en"
+            ? "Architecture Consulting / Technical Opportunity"
+            : "Consultoria de Arquitetura / Oportunidade Técnica")
+        : (!isNaN(pIdx) && t.plans[pIdx] ? t.plans[pIdx].name : "-");
     var goal = (document.getElementById("f-goal").value || "").trim() || "-";
 
     if (state.lang === "es") {
@@ -757,6 +843,7 @@
         state.globeHub = defaultHubByLang[next] || "es";
         if (globeCtrl) globeCtrl.focusHub(state.globeHub);
         try {
+          if (window.localStorage) window.localStorage.setItem("ff_lang", next);
           var u = new URL(window.location.href);
           u.searchParams.set("lang", next.replace("_", "-"));
           window.history.replaceState({}, "", u.toString());
@@ -806,6 +893,23 @@
     });
   }
 
+  // Legal Notice Modal (Aviso Legal LSSI-CE / DL 7/2004 / RGPD / LGPD)
+  var legalBackdrop = document.getElementById("legal-backdrop");
+  var ftLegalBtn = document.getElementById("ft-legal-btn");
+  var legalClose = document.getElementById("legal-close");
+  function toggleLegal(force) {
+    if (!legalBackdrop) return;
+    var next = typeof force === "boolean" ? force : !legalBackdrop.classList.contains("open");
+    legalBackdrop.classList.toggle("open", next);
+  }
+  if (ftLegalBtn) ftLegalBtn.addEventListener("click", function () { toggleLegal(true); });
+  if (legalClose) legalClose.addEventListener("click", function () { toggleLegal(false); });
+  if (legalBackdrop) {
+    legalBackdrop.addEventListener("click", function (e) {
+      if (e.target === legalBackdrop) toggleLegal(false);
+    });
+  }
+
   // Instant Zero-Latency Command Palette (Ctrl+K / Cmd+K)
   var cmdBackdrop = document.getElementById("cmd-backdrop");
   function toggleCmd(force) {
@@ -826,12 +930,15 @@
     cmdBackdrop.querySelectorAll("[data-cmd-go]").forEach(function (item) {
       item.addEventListener("click", function () {
         var act = item.getAttribute("data-cmd-go");
+        var q = "?lang=" + (state.lang === "pt_br" ? "pt" : state.lang);
         toggleCmd(false);
         if (act.indexOf("#") === 0) {
           var el = document.querySelector(act);
           if (el) el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
         } else if (act === "eng") {
-          window.location.href = CONTACT.engineeringPath;
+          window.location.href = CONTACT.engineeringPath + q;
+        } else if (act === "cv") {
+          window.location.href = CONTACT.cvPath + q;
         } else {
           window.open(resolvePath(act), "_blank", "noopener");
         }
@@ -839,6 +946,11 @@
     });
   }
   window.addEventListener("keydown", function (e) {
+    if (legalBackdrop && legalBackdrop.classList.contains("open") && e.key === "Escape") {
+      e.preventDefault();
+      toggleLegal(false);
+      return;
+    }
     if (photoLb && photoLb.classList.contains("open")) {
       if (e.key === "Escape") {
         e.preventDefault();
